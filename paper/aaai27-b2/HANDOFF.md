@@ -88,6 +88,15 @@ results**. Running AssetOpsBench locally is future work.
 
 ## 5. Next actions
 
+**Pending: clean speed rerun** (plan frozen: `results/replicated/m4-4bit-clean-20261202`, seed
+20261202, same prompts, settings and weight hashes as the October study). Restart the Mac, plug it in,
+open only Terminal, check that `python3 sysinfo.py` prints no CAVEATS, then run:
+```bash
+caffeinate -ims sh -c 'for b in 1 2 3 4 5; do .venv-mlxlm/bin/python replicated.py run results/replicated/m4-4bit-clean-20261202 --block $b --condition clean || exit 1; done'
+```
+Afterwards: `replicated.py validate` and `report`, then update `evidence_card.py --all`, the ladder table,
+Figure 1, the paper text and `EVIDENCE.md`. Report it as a separate study; never pool it with the October one.
+
 **Dec 2-3**
 - Finish reading the preview and give a verdict.
 - Read the B2 call for papers (anonymity, page limit, remote option).
