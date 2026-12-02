@@ -74,9 +74,11 @@ results**. Running AssetOpsBench locally is future work.
 
 ## 4. Decisions still open (only Imad can make them)
 
-1. **Anonymity.** If review is double-blind, anonymize the author block, the `mlxbench`
-   citation and the GitHub URL. Also hold the AssetOpsBench issue until decisions are out.
-2. **Affiliation.** Turku UAS / CoRe or independent. Clear it with the manager before submitting.
+1. **Anonymity.** Done: author block and `mlxbench` citation anonymized; the camera-ready values
+   are kept as comments in `main.tex` and `references.bib`. Optional: an anonymous mirror
+   (anonymous.4open.science) would let reviewers check the evidence; put its URL in `mlxbench`.
+   Hold the AssetOpsBench issue until decisions are out (Dec 13).
+2. **Affiliation.** Decided: independent researcher (camera-ready only).
 3. **AI-assistance statement.** Recommended: one line saying AI tools assisted drafting and
    checking, and that the author verified every claim and number against the committed evidence.
 4. **AssetOpsBench citation title.** Resolved: arXiv v1-v4 all carry "Benchmarking AI Agents for Task Automation in Industrial Asset Operations and Maintenance"; the bib now uses it.
