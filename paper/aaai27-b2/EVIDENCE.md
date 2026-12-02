@@ -40,3 +40,10 @@ changes in the paper, change it here in the same commit.
 | CI scope | regenerates `results/COMPARE.md` and `audit_p3_numeric.py --check` totals | `.github/workflows/offline-tests.yml` |
 | Prefix cache found by inspection, then fixed | "valid after cache-bust fix" | `AGENTS.md` Status, P2 |
 | Related work | 6 citations | `references.bib`; all six checked by web search 2026-12-02: HELM (TMLR 2023), MLPerf Inference (ISCA 2020), Madaan et al. (arXiv 2024), Miller (arXiv 2024), Wang et al. (ACL 2024, pp. 9440-9450), ABC (NeurIPS 2025 D&B) |
+| Figure 1 values | session medians, e.g. LFM 1.943 / 3.203 / 12.632 s | `python3 paper/aaai27-b2/make_figure.py` (prints them); matches `REPLICATED_STUDY.md` |
+| LFM medium generated tokens | 189 | `REPLICATED_STUDY.md`, main table |
+| Ladder status column | 4-bit rows: met, met, partly met, not met x4 | `python3 evidence_card.py --all`; asserted in `tests/test_evidence_card.py` |
+| AOB scoring and reporting practice | strict exact-match `static_json` scorer; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |
+| CODS execution correlation | r = -0.13 public vs hidden execution | AOB README (verbatim) and arXiv 2605.08518 abstract |
+| CODS planning correlation | r = 0.69 | arXiv 2605.08518 abstract via search snippet; **verify on arXiv** |
+| CODS composite-score sensitivity | "changing the scaling of one composite-score term would exchange the top two teams" | AOB README (verbatim) |

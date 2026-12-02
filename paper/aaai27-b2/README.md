@@ -16,5 +16,9 @@ Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its 
 - [ ] Verify both bibliography entries against the live pages.
 - [ ] Re-check every number against `EVIDENCE.md`.
 - [ ] Run `python3 paper/aaai27-b2/style_check.py`; it must report 0 hits after any edit.
-- [ ] Optional figure if space allows: replicated response-end time by prompt length, one line per model (shows the endpoint reversal).
+- [ ] Verify the CODS retrospective (arXiv 2605.08518): r = 0.69 planning, r = -0.13 execution, author list.
+- [ ] If the 4-page limit includes references, trim (current preview: body plus references fill 4 pages).
+- [ ] Regenerate evidence: `python3 paper/aaai27-b2/make_figure.py` and `python3 evidence_card.py --all`.
+- [ ] At submission, tag the exact commit the paper cites:
+      `git tag -a aaai27-b2-submission -m "AAAI-27 Bridge B2 submission" && git push origin aaai27-b2-submission`
 - [ ] Submit by Dec 5 AoE. Aim for Dec 4 evening Helsinki time.
