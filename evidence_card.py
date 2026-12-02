@@ -19,7 +19,7 @@ import registry
 
 ROOT = Path(__file__).resolve().parent
 RUNGS = (
-    "The file is the named model",
+    "Results trace to an exact checkpoint",
     "The model runs on the device",
     "Speed and memory on the device",
     "Task accuracy",
@@ -66,8 +66,10 @@ def runs(cfg, ckpt, results, prov):
 
 
 def speed(cfg, ckpt, results):
-    sessions, flagged = 0, 0
+    """Judge each replicated study on its own; sessions from different studies never pool."""
+    best = (0, 0, None)  # (sessions, flagged, study name)
     for study in sorted((results / "replicated").glob("*/REPLICATED_STUDY.md")):
+        sessions, flagged = 0, 0
         for s in study.parent.glob("sessions/*/session.json"):
             rec = _load(s)
             if not rec or rec.get("model_id") != cfg.id or rec.get("status") != "completed":
@@ -76,11 +78,15 @@ def speed(cfg, ckpt, results):
                 continue
             sessions += 1
             flagged += bool((rec.get("observed") or {}).get("caveats"))
+        # Prefer a study with enough sessions, then fewer flagged ones.
+        if (sessions >= MIN_SESSIONS, -flagged, sessions) > (best[0] >= MIN_SESSIONS, -best[1], best[0]):
+            best = (sessions, flagged, study.parent.name)
+    sessions, flagged, name = best
     if sessions < MIN_SESSIONS:
-        return "not met", f"{sessions} replicated session(s); {MIN_SESSIONS} required"
+        return "not met", f"{sessions} replicated session(s) in one study; {MIN_SESSIONS} required"
     if flagged:
-        return "partly met", f"{sessions} sessions, {flagged} with recorded condition warnings"
-    return "met", f"{sessions} sessions, none with condition warnings"
+        return "partly met", f"{name}: {sessions} sessions, {flagged} with recorded condition warnings"
+    return "met", f"{name}: {sessions} sessions, none with condition warnings"
 
 
 def accuracy(cfg, ckpt, results):

@@ -33,8 +33,8 @@ class EvidenceCardTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def sessions(self, n, caveats):
-        study = self.res / "replicated" / "study"
+    def sessions(self, n, caveats, name="study"):
+        study = self.res / "replicated" / name
         write(study / "REPLICATED_STUDY.md", {})
         for i in range(n):
             s = study / "sessions" / f"b{i}"
@@ -74,6 +74,14 @@ class EvidenceCardTest(unittest.TestCase):
               json.loads((saved / CFG.id / "p0" / f"{CKPT.tag}.json").read_text()))
         self.sessions(4, caveats=False)
         self.assertEqual(self.statuses()[2], "not met")
+
+    def test_studies_never_pool(self):
+        self.sessions(5, caveats=True, name="old")
+        self.sessions(3, caveats=False, name="new")
+        self.assertEqual(self.statuses()[2], "partly met")
+        self.sessions(5, caveats=False, name="clean")
+        self.assertEqual(self.statuses()[2], "met")
+        self.assertIn("clean:", evidence_card.card(CFG, CKPT, self.res)[2][2])
 
     def test_unvalidated_agent_pilot_is_not_met(self):
         write(self.res / "p4-round1" / CFG.id / "p4" / f"{CKPT.tag}-results.json",

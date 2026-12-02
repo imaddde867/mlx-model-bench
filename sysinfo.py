@@ -70,7 +70,11 @@ def parse_low_power_mode(text):
 def parse_cpu_speed_limit(text):
     """`pmset -g therm` -> CPU_Speed_Limit percent (100 = not throttled), None if unreported."""
     m = re.search(r"CPU_Speed_Limit\s*=\s*(\d+)", text or "")
-    return int(m.group(1)) if m else None
+    if m:
+        return int(m.group(1))
+    # macOS prints this note instead of a limit when no CPU power event has been recorded
+    # since boot, i.e. the CPU has not been limited. Any other missing line stays unknown.
+    return 100 if "No CPU power status has been recorded" in (text or "") else None
 
 
 def parse_top_cpu(text, own_pid=None, n=5, min_pct=1.0):
