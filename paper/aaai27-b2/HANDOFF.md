@@ -1,0 +1,156 @@
+# Handoff: AAAI-27 Bridge B2 short paper
+
+State as of **2026-12-02, about 15:30 Helsinki**. Everything needed to continue is in this
+branch (`paper/aaai27-b2`, PR #43). Read this file first in any new session.
+
+## 1. Situation
+
+- **Trigger:** an email from Dhaval Patel (IBM Research; first author of AssetOpsBench, arXiv
+  2506.03828, and of the CODS 2025 retrospective, arXiv 2605.08518). It invited participation in
+  **AAAI-27 Bridge B2, "From Agent Benchmarks to Deployment Evidence"**.
+- **Venue facts (confirmed via search of the official AAAI bridge list):**
+  - Montréal, Feb 16-17 2027, **in person**.
+  - Submission through OpenReview. The link is on bench-to-evidence.github.io.
+  - Short paper: 2-4 pages, AAAI-27 format, non-archival. Published work is welcome.
+  - Registration is required on acceptance: Bridge-only about US$95, early rate until **Dec 15**.
+  - No travel funding.
+- **Deadline: Dec 5 2026 AoE**, which is Dec 6 around 14:00 Helsinki. **Target: submit Dec 4 evening.**
+- **Unverified, check on the bridge site:**
+  - whether review is anonymous;
+  - whether the 4-page limit includes references;
+  - one search snippet said people who cannot travel may submit a statement of interest instead.
+- **AAAI policy:** the general publication policy says AI use must be documented in the
+  manuscript. No AAAI-27-specific rule was found.
+
+## 2. What exists (all committed here)
+
+| Path | What |
+|---|---|
+| `paper/aaai27-b2/main.tex` | the paper (AAAI style line is a placeholder, see section 4) |
+| `paper/aaai27-b2/references.bib` | 9 entries, all checked by web search on 2026-12-02 |
+| `paper/aaai27-b2/fig_endpoint.pdf` | Figure 1, built by `make_figure.py` from the replicated trial files |
+| `paper/aaai27-b2/make_figure.py` | regenerates Figure 1; prints the plotted values |
+| `paper/aaai27-b2/EVIDENCE.md` | every number in the paper mapped to its source file |
+| `paper/aaai27-b2/README.md` | submission checklist |
+| `paper/aaai27-b2/style_check.py` | flags promotional or formulaic phrasing; must report 0 hits |
+| `paper/aaai27-b2/build_preview.py` | approximate preview PDF without the AAAI kit |
+| `paper/aaai27-b2/preview/main.pdf` | latest preview (4 pages) |
+| `evidence_card.py` | prints which ladder rungs each checkpoint's records support; produces the paper's table column |
+| `tests/test_evidence_card.py` | 7 offline tests, including the committed 4-bit status |
+
+Also fixed on this branch: the stale bits-per-weight ranges in `registry.py` and `AGENTS.md`
+(now 4.50-8.53 across 12 checkpoints), and `README.md` now lists `evidence_card.py`.
+
+**Verification at handoff:**
+- 263 offline tests pass (`python3 -m unittest discover -s tests`).
+- `style_check.py` reports 0 hits.
+- `audit_p3_numeric.py --check` passes.
+- CI is green on PR #43, and the PR has no merge conflict.
+
+## 3. The paper in one paragraph
+
+The paper proposes a **claim-evidence ladder** for deploying local models. Its rungs are:
+file identity, runs on device, speed and memory, task accuracy, assistant quality, agent
+reliability, and deployment for a task. It places the 4-bit checkpoints on the ladder using
+`evidence_card.py`. It then describes the measurement checks the harness enforces, and the
+problems that motivated each one: the template default, the prefix cache (about 150x), the
+OptiQ engine allocation, incomplete runs, and rater position bias. Five cases show a
+measurement choice changing or limiting a conclusion:
+1. **Endpoint:** LFM2.5 is fastest at long prompts and slowest at short ones (Figure 1).
+2. **Grader:** strict 4/12 vs audited 12/12, with the 1,024-token budget disclosed.
+3. **Ceiling:** function-call JSON scores of 10/10 are not tool execution.
+4. **Unit of analysis:** a +21% same-checkpoint repeat, which ran faster under load.
+5. **Human ratings:** a position-bias spread of 1.37, and a 4x token cap for LFM2.5.
+
+It also covers recorded machine conditions and related work (HELM, MLPerf Inference,
+Madaan et al., Miller, Wang et al., ABC). It relates the ladder to AssetOpsBench's
+scoring practice and to the CODS retrospective: planning r = 0.69 and execution r = -0.13,
+and rescaling one composite-score term swaps the top two teams. It reports **no agent
+results**. Running AssetOpsBench locally is future work.
+
+## 4. Decisions still open (only Imad can make them)
+
+1. **Anonymity.** If review is double-blind, anonymize the author block, the `mlxbench`
+   citation and the GitHub URL. Also hold the AssetOpsBench issue until decisions are out.
+2. **Affiliation.** Turku UAS / CoRe or independent. Clear it with the manager before submitting.
+3. **AI-assistance statement.** Recommended: one line saying AI tools assisted drafting and
+   checking, and that the author verified every claim and number against the committed evidence.
+4. **AssetOpsBench citation title.** The arXiv versions have different titles; the bib uses the latest.
+5. **Travel go/no-go before Dec 15.** It likely costs €1,200-2,000 with no funding, and a Canadian
+   visitor visa (TRV) is likely required for a Moroccan passport. Check IRCC's processing time for
+   applications made from Finland. If the event is in person only and there is no funding,
+   withdraw early and politely.
+6. **Final verdict on the wording.** Imad's read-through was in progress at handoff.
+
+## 5. Next actions
+
+**Dec 2-3**
+- Finish reading the preview and give a verdict.
+- Read the B2 call for papers (anonymity, page limit, remote option).
+- Create or check the OpenReview profile (use the institutional email).
+- Email the manager about affiliation.
+- Send the reply to Dhaval (draft kept outside this public repo).
+
+**Dec 3**
+- Download the AAAI-27 Author Kit and open it in Overleaf.
+- Replace `\usepackage[submission]{aaai2026}` with the kit's style file.
+- Upload `main.tex`, `references.bib` and `fig_endpoint.pdf`, then compile.
+- Check the page count in the real template.
+
+**Dec 4**
+- Apply the verdict edits.
+- Run `python3 paper/aaai27-b2/style_check.py`.
+- Re-check numbers against `EVIDENCE.md`.
+- Merge PR #43, tag the merge commit, push the tag, and submit on OpenReview in the evening:
+  ```bash
+  git tag -a aaai27-b2-submission -m "AAAI-27 Bridge B2 submission"
+  ```
+  ```bash
+  git push origin aaai27-b2-submission
+  ```
+
+**After submission**
+- Open the AssetOpsBench issue (proposal only; draft kept outside this public repo).
+- Delete the leftover remote branch:
+  ```bash
+  git push origin --delete claude/nice-knuth-wzqqs3
+  ```
+- Make the travel decision before Dec 15.
+
+## 6. Rules that held throughout
+
+- Commits are authored and committed by `imaddde867 <63160938+imaddde867@users.noreply.github.com>`.
+  No co-author trailers, no tool names, no "generated with" lines (`AGENTS.md`).
+- No new experiments for this deadline. No agent claims. The P4 pilot stays out of the paper.
+- Every quoted number carries its model, checkpoint, publisher, bits per weight, prompt and
+  generated tokens, and active parameters for MoE only (`AGENTS.md`).
+- Plain academic register: no em dashes, no slogans, no rhetorical questions (`style_check.py`).
+- Confident but never beyond the evidence. Problems found by inspection are credited to the
+  author; their fixes are credited to the harness.
+
+## 7. Resume on the Mac
+
+```bash
+cd ~/Documents/GitHub/mlx-model-bench
+```
+```bash
+git fetch origin && git switch paper/aaai27-b2 && git pull
+```
+```bash
+python3 -m unittest discover -s tests && python3 paper/aaai27-b2/style_check.py
+```
+```bash
+open paper/aaai27-b2/preview/main.pdf
+```
+
+Optional local tools:
+- matplotlib for the figure: `.venv-mlxlm/bin/pip install matplotlib`, or any Python with it.
+- LaTeX for `build_preview.py`: `brew install --cask mactex-no-gui`.
+
+**Prompt to start the new session:**
+
+> Continue the AAAI-27 Bridge B2 short paper. Read `paper/aaai27-b2/HANDOFF.md` first, then
+> `AGENTS.md`, `paper/aaai27-b2/README.md` and `paper/aaai27-b2/EVIDENCE.md`. We are on branch
+> `paper/aaai27-b2`, PR #43. My verdict on the text: [paste notes]. Open decisions: [answers to
+> section 4]. Apply my edits, keep every number traced in EVIDENCE.md, keep style_check.py at
+> 0 hits, run the offline tests, and commit as imaddde867 with no tool attribution.
