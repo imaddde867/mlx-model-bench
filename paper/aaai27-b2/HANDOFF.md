@@ -1,6 +1,6 @@
 # Handoff: AAAI-27 Bridge B2 short paper
 
-State as of **2026-12-02, about 15:30 Helsinki**. Everything needed to continue is in this
+State as of **2026-12-02 evening, Helsinki**. Everything needed to continue is in this
 branch (`paper/aaai27-b2`, PR #43). Read this file first in any new session.
 
 ## 1. Situation
@@ -40,10 +40,18 @@ branch (`paper/aaai27-b2`, PR #43). Read this file first in any new session.
 | `paper/aaai27-b2/build_preview.py` | approximate preview PDF without the AAAI kit |
 | `paper/aaai27-b2/preview/main.pdf` | latest preview (4 pages) |
 | `evidence_card.py` | prints which ladder rungs each checkpoint's records support; produces the paper's table column |
-| `tests/test_evidence_card.py` | 7 offline tests, including the committed 4-bit status |
+| `tests/test_evidence_card.py` | 8 offline tests, including the committed 4-bit status and "studies never pool" |
 
 Also fixed on this branch: the stale bits-per-weight ranges in `registry.py` and `AGENTS.md`
 (now 4.50-8.53 across 12 checkpoints), and `README.md` now lists `evidence_card.py`.
+
+**Two harness fixes made on Dec 2 (commit 9b7eeec), both needed for a "met" speed rung:**
+- `sysinfo.parse_cpu_speed_limit` read macOS's "No CPU power status has been recorded" note as
+  unknown. It means the CPU was never limited since boot, so it now reads 100%. This is why all
+  20 October sessions carry an "unavailable thermal telemetry" caveat: a harness misread, not a
+  missing sensor. The paper's "Recorded Machine Conditions" section must say so after the rerun.
+- `evidence_card.speed()` pooled sessions across studies, so the flagged October sessions would
+  have blocked "met" forever. It now judges each study separately and reports the best one.
 
 **Verification at handoff:**
 - 265 offline tests pass (`python3 -m unittest discover -s tests`).
@@ -72,51 +80,61 @@ scoring practice and to the CODS retrospective: planning r = 0.69 and execution 
 and rescaling one composite-score term swaps the top two teams. It reports **no agent
 results**. Running AssetOpsBench locally is future work.
 
-## 4. Decisions still open (only Imad can make them)
+## 4. Decisions (only Imad can make them)
 
 1. **Anonymity.** Done: author block and `mlxbench` citation anonymized; the camera-ready values
    are kept as comments in `main.tex` and `references.bib`. Optional: an anonymous mirror
    (anonymous.4open.science) would let reviewers check the evidence; put its URL in `mlxbench`.
    Hold the AssetOpsBench issue until decisions are out (Dec 13).
 2. **Affiliation.** Decided: independent researcher (camera-ready only).
-3. **AI-assistance statement.** Recommended: one line saying AI tools assisted drafting and
-   checking, and that the author verified every claim and number against the committed evidence.
+3. **AI-assistance statement.** Decided: none. (The general AAAI policy asks for AI use to be
+   documented; Imad declined. Do not add one.)
 4. **AssetOpsBench citation title.** Resolved: arXiv v1-v4 all carry "Benchmarking AI Agents for Task Automation in Industrial Asset Operations and Maintenance"; the bib now uses it.
 5. **Travel go/no-go before Dec 15.** It likely costs €1,200-2,000 with no funding, and a Canadian
    visitor visa (TRV) is likely required for a Moroccan passport. Check IRCC's processing time for
    applications made from Finland. If the event is in person only and there is no funding,
    withdraw early and politely.
-6. **Final verdict on the wording.** Imad's read-through was in progress at handoff.
+6. **Verdict on the wording.** Applied on Dec 2: title now says "16 GB of Unified Memory";
+   rung 1 is "Results trace to an exact checkpoint" (Hub revision, SHA-256 per weight file,
+   publisher and bpw in every row); author block anonymized. Still open: travel (5) and the
+   optional mirror (1).
 
 ## 5. Next actions
 
-**Pending: clean speed rerun** (plan frozen: `results/replicated/m4-4bit-clean-20261202`, seed
-20261202, same prompts, settings and weight hashes as the October study). Restart the Mac, plug it in,
-open only Terminal, check that `python3 sysinfo.py` prints no CAVEATS, then run:
+**Step 1 (Imad, tonight): clean speed rerun.** Plan frozen at
+`results/replicated/m4-4bit-clean-20261202` (seed 20261202; same prompts, settings and weight
+hashes as the October study). `replicated.py` refuses to run with tracked edits, so keep the tree
+clean. Restart the Mac, plug it in, quit everything except Terminal (Claude, Safari, OrbStack;
+pause Time Machine), then:
+```bash
+cd ~/Documents/GitHub/mlx-model-bench && python3 sysinfo.py
+```
+It must print no CAVEATS. Then run (about 45 minutes, 5 blocks x 4 models):
 ```bash
 caffeinate -ims sh -c 'for b in 1 2 3 4 5; do .venv-mlxlm/bin/python replicated.py run results/replicated/m4-4bit-clean-20261202 --block $b --condition clean || exit 1; done'
 ```
-Afterwards: `replicated.py validate` and `report`, then update `evidence_card.py --all`, the ladder table,
-Figure 1, the paper text and `EVIDENCE.md`. Report it as a separate study; never pool it with the October one.
+If a block fails, the loop stops; rerun from that block number. Caveats come from the sysinfo
+snapshots, not from the `clean` label, so a busy machine still shows up.
 
-**Dec 2-3**
-- Finish reading the preview and give a verdict.
-- Read the B2 call for papers (anonymity, page limit, remote option).
-- Create or check the OpenReview profile (use the institutional email).
-- Email the manager about affiliation.
-- Send the reply to Dhaval (draft kept outside this public repo).
+**Step 2 (next session): validate and swap numbers.** Report the rerun as a separate study, never
+pooled with October.
+- `replicated.py validate` and `replicated.py report` on the clean study.
+- `python3 evidence_card.py --all`; update the ladder table in `main.tex` from its output.
+- Update `test_committed_evidence_matches_paper_table` in `tests/test_evidence_card.py` to the new
+  status list (currently `met, met, partly met, not met x4`).
+- Rewrite "Recorded Machine Conditions" (the thermal caveat was a harness misread, fixed in
+  9b7eeec) and every "20 sessions, all with condition warnings" mention (abstract, table).
+- Figure 1: decide with Imad whether it plots the clean study; rerun `make_figure.py` if so.
+- Add every new number to `EVIDENCE.md`; `style_check.py` 0 hits; full test suite; commit.
 
-**Dec 3**
-- Download the AAAI-27 Author Kit and open it in Overleaf.
-- Replace `\usepackage[submission]{aaai2026}` with the kit's style file.
-- Upload `main.tex`, `references.bib` and `fig_endpoint.pdf`, then compile.
-- Check the page count in the real template.
-
-**Dec 4**
-- Apply the verdict edits.
-- Run `python3 paper/aaai27-b2/style_check.py`.
-- Re-check numbers against `EVIDENCE.md`.
-- Merge PR #43, tag the merge commit, push the tag, and submit on OpenReview in the evening:
+**Step 3 (Imad, by Dec 6): submission.**
+- Overleaf with the AAAI-27 Author Kit: replace `\usepackage[submission]{aaai2026}` with the kit's
+  style, upload `main.tex`, `references.bib`, `fig_endpoint.pdf`, compile, check 4 pages.
+  (Local preview is stale: this Mac's `pdflatex.fmt` is missing.)
+- OpenReview profile; send the reply to Dhaval (draft kept outside this public repo).
+- Optional: anonymous.4open.science mirror, URL into the `mlxbench` bib entry.
+- Merge PR #43, tag the merge commit, push the tag, and submit on OpenReview (Dec 6 evening;
+  hard deadline Dec 7 AoE):
   ```bash
   git tag -a aaai27-b2-submission -m "AAAI-27 Bridge B2 submission"
   ```
@@ -165,7 +183,8 @@ Optional local tools:
 **Prompt to start the new session:**
 
 > Continue the AAAI-27 Bridge B2 short paper. Read `paper/aaai27-b2/HANDOFF.md` first, then
-> `AGENTS.md`, `paper/aaai27-b2/README.md` and `paper/aaai27-b2/EVIDENCE.md`. We are on branch
-> `paper/aaai27-b2`, PR #43. My verdict on the text: [paste notes]. Open decisions: [answers to
-> section 4]. Apply my edits, keep every number traced in EVIDENCE.md, keep style_check.py at
-> 0 hits, run the offline tests, and commit as imaddde867 with no tool attribution.
+> `AGENTS.md` and `paper/aaai27-b2/EVIDENCE.md`. We are on branch `paper/aaai27-b2`, PR #43.
+> The clean speed rerun (`results/replicated/m4-4bit-clean-20261202`) has finished. Do section 5
+> step 2: validate, report, and swap the numbers as a separate study. Keep every number traced in
+> EVIDENCE.md, style_check.py at 0 hits, run the offline tests, and commit as imaddde867 with no
+> tool attribution.
