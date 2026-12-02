@@ -118,6 +118,7 @@ Full metadata, template-control traps and the comparability protocol:
 | `p3_suite.py`, `run_p3.py` | the fixed 30 accuracy + 8 quality prompts and their runner |
 | `blind.py`, `score_quality.py` | cross-model blind set (balanced slots) and scoring summary |
 | `readiness.py` | offline go/no-go before the matrix (suite + preconditions + checklist) |
+| `evidence_card.py` | which claim-evidence rungs each checkpoint's committed records support (`--all` for every checkpoint) |
 | `sysinfo.py` | what else the machine is doing: swap, memory pressure, power, thermal, busiest processes. `python sysinfo.py` is the preflight; `bench.py` records the same snapshot per trial |
 | `compare.py` | cross-model table (REPORT section 5) generated from committed rows, incl. the labelled weight-read proxy and TTFT spread |
 | `visualize_p2.py` | the chart: every model on the same axes |
