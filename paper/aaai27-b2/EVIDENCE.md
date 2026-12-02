@@ -39,4 +39,4 @@ changes in the paper, change it here in the same commit.
 | Replication scope | 5 sessions per model, plain 4-bit only | `results/replicated/m4-4bit-20261029/plan.json` |
 | CI scope | regenerates `results/COMPARE.md` and `audit_p3_numeric.py --check` totals | `.github/workflows/offline-tests.yml` |
 | Prefix cache found by inspection, then fixed | "valid after cache-bust fix" | `AGENTS.md` Status, P2 |
-| Related work | 6 citations | `references.bib`; titles and arXiv ids checked by web search 2026-12-02 for ABC, Madaan et al., Miller; HELM, MLPerf, Wang et al. from memory, verify |
+| Related work | 6 citations | `references.bib`; all six checked by web search 2026-12-02: HELM (TMLR 2023), MLPerf Inference (ISCA 2020), Madaan et al. (arXiv 2024), Miller (arXiv 2024), Wang et al. (ACL 2024, pp. 9440-9450), ABC (NeurIPS 2025 D&B) |
