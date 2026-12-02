@@ -14,7 +14,7 @@ fetched 2026-10-24. `weights_gb` is the sum of file bytes / 1e9, so it is the
 download size; runtime peak is measured separately by `bench.py` and is always
 larger. `bits_per_weight` = weights_gb * 8 / params is the only honest way to
 compare checkpoints that all call themselves "4-bit" — the spread across these
-eight checkpoints runs 4.51 to 6.17 bpw, and that spread is a confound the
+twelve checkpoints runs 4.50 to 8.53 bpw, and that spread is a confound the
 report has to carry.
 
 Chat-template controls are per model and must be passed explicitly. Do not
