@@ -23,15 +23,14 @@
 }
 \setcounter{secnumdepth}{0}
 
-\title{What Can a 16\,GB Benchmark Support?\\Evidence Gates for Deploying Local Language Models}
+\title{What Can One Benchmark Support?\\Evidence Gates for Deploying Local Language Models on 16\,GB of Unified Memory}
 % TODO(author): confirm whether B2 submissions are anonymous. If yes, replace the
 % author block with "Anonymous Submission" and anonymize the repository link.
 \author{
     Imad Eddine El Mouss
 }
 \affiliations{
-    % TODO(author): affiliation decision (Turku UAS / CoRe, or independent).
-    Affiliation TBD\\
+    Independent researcher\\
     Turku, Finland
 }
 
@@ -103,7 +102,7 @@ recommendation.
 \toprule
 Claim & Minimum evidence & This study \\
 \midrule
-The file is the named model & Hub revision and SHA-256 per weight file & Met for 12/12 checkpoints; earlier baseline rows labelled historical \\
+Results trace to an exact checkpoint & Hub revision and SHA-256 per weight file; publisher and bits per weight in every row & Met for 12/12 checkpoints; earlier baseline rows labelled historical \\
 The model runs on the device & Load, sanity answer, determinism & Met; one engine arm failed and was recorded \\
 Speed and memory on the device & Replicated sessions, recorded conditions, stated endpoint & Partly: 20 sessions, all with condition warnings \\
 Task accuracy & Held-out, task-representative set; grader audit & Not met: 30 hand-written prompts \\

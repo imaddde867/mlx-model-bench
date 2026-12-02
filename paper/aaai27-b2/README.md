@@ -1,7 +1,7 @@
 # AAAI-27 Bridge B2 short paper
 
 "From Agent Benchmarks to Deployment Evidence", Montréal, Feb 16-17 2027 (in person).
-Deadline: **Dec 5 2026, AoE** (Dec 6, about 14:00 Helsinki). Format: 2-4 page short
+Deadline: **Dec 7 2026, AoE** (Dec 8, about 13:59 Helsinki). Format: 2-4 page short
 paper, AAAI-27 template, OpenReview, non-archival.
 
 Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its source).
@@ -20,4 +20,4 @@ Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its 
 - [ ] Regenerate evidence: `python3 paper/aaai27-b2/make_figure.py` and `python3 evidence_card.py --all`.
 - [ ] At submission, tag the exact commit the paper cites:
       `git tag -a aaai27-b2-submission -m "AAAI-27 Bridge B2 submission" && git push origin aaai27-b2-submission`
-- [ ] Submit by Dec 5 AoE. Aim for Dec 4 evening Helsinki time.
+- [ ] Submit by Dec 7 AoE. Aim for Dec 6 evening Helsinki time.

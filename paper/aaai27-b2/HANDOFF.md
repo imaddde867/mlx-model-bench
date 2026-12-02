@@ -14,11 +14,15 @@ branch (`paper/aaai27-b2`, PR #43). Read this file first in any new session.
   - Short paper: 2-4 pages, AAAI-27 format, non-archival. Published work is welcome.
   - Registration is required on acceptance: Bridge-only about US$95, early rate until **Dec 15**.
   - No travel funding.
-- **Deadline: Dec 5 2026 AoE**, which is Dec 6 around 14:00 Helsinki. **Target: submit Dec 4 evening.**
-- **Unverified, check on the bridge site:**
-  - whether review is anonymous;
-  - whether the 4-page limit includes references;
-  - one search snippet said people who cannot travel may submit a statement of interest instead.
+- **Deadline: Dec 7 2026 AoE** (moved from Dec 1; OpenReview due date 2026-12-08 11:59 UTC,
+  about 13:59 Helsinki on Dec 8). Notifications Dec 13. **Target: submit Dec 6 evening.**
+- **Checked 2026-12-02 on bench-to-evidence.github.io and the OpenReview API:**
+  - Review appears double-blind: the submission form hides the author list from everyone except
+    the organizers and the authors. The site states no anonymity rule. Anonymize.
+  - Papers must be presented in person; a registered co-author or colleague may present.
+    Remote attendees cannot present; they may submit a 1-page remote statement of interest instead.
+  - Student Bridge-only registration is $45 until Dec 15.
+  - Still unstated: whether the 4-page limit includes references.
 - **AAAI policy:** the general publication policy says AI use must be documented in the
   manuscript. No AAAI-27-specific rule was found.
 
@@ -50,7 +54,7 @@ Also fixed on this branch: the stale bits-per-weight ranges in `registry.py` and
 ## 3. The paper in one paragraph
 
 The paper proposes a **claim-evidence ladder** for deploying local models. Its rungs are:
-file identity, runs on device, speed and memory, task accuracy, assistant quality, agent
+checkpoint identity, runs on device, speed and memory, task accuracy, assistant quality, agent
 reliability, and deployment for a task. It places the 4-bit checkpoints on the ladder using
 `evidence_card.py`. It then describes the measurement checks the harness enforces, and the
 problems that motivated each one: the template default, the prefix cache (about 150x), the
