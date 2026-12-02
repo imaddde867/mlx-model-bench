@@ -11,11 +11,11 @@ changes in the paper, change it here in the same commit.
 | Provenance for all checkpoints | 12/12 sha256-verified | `results/<model>/p0/*-provenance.json`; commit `7ab614b` |
 | Template trap | 34 vs 27 prompt tokens | `P0.md` §"Chat template controls" |
 | Spark thinking default on | `enable_thinking \| default(true)` | `AGENTS.md` §"Chat template controls", `registry.py` |
-| Warm-prefix TTFT | 0.068 to 0.094 s vs ~14 s cold at 8k (~150x) | `REPORT.md` §1.5; `results/nemotron-3.5-bolt/mlx-4bit-http-cached/summary.json` |
+| Warm-prefix TTFT | 0.094 s [0.091-0.104], 8,333 prompt / 6 generated tokens, vs 14.4 s cold HTTP at 8,341 (~150x) | `REPORT.md` §1.5; `results/nemotron-3.5-bolt/mlx-4bit-http-cached/summary.json` |
 | OptiQ engine failure | 10.5 GiB request vs 8.88 GiB per-allocation limit | `P0.md` §"Verdicts" |
 | Complete-trial rule | warm-up + 5 kept trials | `bench.py` (`MIN_PUBLISHABLE_TRIALS`), commit `bd42da9` |
 | Blind slot check | warning at >= 1.0-point spread | `score_quality.py:131`, commit `956868d` |
-| Offline tests | 256 | `python3 -m unittest discover -s tests` (2026-12-02: 256 OK) |
+| Offline tests | 263 | `python3 -m unittest discover -s tests` (2026-12-02: 263 OK) |
 | Replicated design | 5 blocks x 4 models, fresh process, median of 5 session medians | `results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md` |
 | LFM long response | 12.632 s, 8,542 prompt tokens | same file, main table |
 | Nemotron long response | 14.462 s, 8,369 prompt tokens | same file |
@@ -45,5 +45,8 @@ changes in the paper, change it here in the same commit.
 | Ladder status column | 4-bit rows: met, met, partly met, not met x4 | `python3 evidence_card.py --all`; asserted in `tests/test_evidence_card.py` |
 | AOB scoring and reporting practice | strict exact-match `static_json` scorer; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |
 | CODS execution correlation | r = -0.13 public vs hidden execution | AOB README (verbatim) and arXiv 2605.08518 abstract |
-| CODS planning correlation | r = 0.69 | arXiv 2605.08518 abstract via search snippet; **verify on arXiv** |
+| CODS planning correlation | r = 0.69 ("public and private" scores) | arXiv 2605.08518 abstract, confirmed by two independent searches 2026-12-02 |
 | CODS composite-score sensitivity | "changing the scaling of one composite-score term would exchange the top two teams" | AOB README (verbatim) |
+| Checkpoint size range | 1.43 to 9.02 GB | `registry.py` |
+| LFM P3 accuracy budget | 1,024 vs 256 tokens | `registry.py` (`p3_budget_x=4`), `run_p3.py` |
+| Template case model | Nemotron 4-bit (34 vs 27); Spark-X2.5 default on | `P0.md`, `AGENTS.md` |

@@ -42,17 +42,17 @@
 \begin{abstract}
 Benchmark results for small quantized language models are often used to choose
 models for laptops and edge devices. We examine which deployment claims one such
-benchmark can support. The study covers four models of 2--9\,GB (12 checkpoints)
-on a 16\,GB Apple M4 and enforces its comparability rules in code: SHA-256 weight
+benchmark can support. The study covers four models in 12 checkpoints of
+1.4--9.0\,GB on a 16\,GB Apple M4 and enforces its comparability rules in code: SHA-256 weight
 provenance, a load and determinism gate, cache-busting nonces, complete-trial
 requirements, recorded machine conditions and balanced blind slots. During the
 study we found a server prefix cache that reduced long-prompt time to first
 token by a factor of about 150 and a chat template that enabled reasoning by
-default; each fix is now enforced by the harness. Measurement choices also
+default; each fix is now built into the harness. Measurement choices also
 changed the conclusions: the model with the shortest
 long-context response was the slowest on short prompts; a strict arithmetic
 grader scored one model 4/12 where a final-answer audit scored it 12/12; and a
-repeated run of one checkpoint changed decode throughput by 21\%. We propose a
+repeated run of one checkpoint (LFM2.5 4-bit) changed decode throughput by 21\%. We propose a
 claim--evidence ladder for local deployment, place our study on it, and describe
 how the same checks could be applied to tool-using agent benchmarks such as
 AssetOpsBench.
@@ -99,7 +99,7 @@ recommendation.
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{p{0.22\textwidth}p{0.38\textwidth}p{0.34\textwidth}}
+\begin{tabular}{p{0.21\textwidth}p{0.37\textwidth}p{0.33\textwidth}}
 \toprule
 Claim & Minimum evidence & This study \\
 \midrule
@@ -108,7 +108,7 @@ The model runs on the device & Load, sanity answer, determinism & Met; one engin
 Speed and memory on the device & Replicated sessions, recorded conditions, stated endpoint & Partly: 20 sessions, all with condition warnings \\
 Task accuracy & Held-out, task-representative set; grader audit & Not met: 30 hand-written prompts \\
 Assistant quality & Multiple raters, bias checks, equal token budgets & Not met: one rater; position bias detected \\
-Agent reliability & Validated tool execution & Not met: not tested \\
+Agent reliability & Validated tool execution & Not met: one unvalidated pilot \\
 Deployment for task $T$ & All of the above at $T$'s context and load; a stated decision rule & Not met \\
 \bottomrule
 \end{tabular}
@@ -123,7 +123,7 @@ the provenance records, load tests, replicated sessions, blind-round summaries
 and agent-evaluation records of a checkpoint and reports which rungs they
 support, applying the rule that a rung counts only if every rung below it is
 met. Our study meets the first two rungs and part of the third. It supports a
-shortlist for one machine and one retrieval workload. It does not support a
+provisional shortlist for one machine and one retrieval workload. It does not support a
 general ranking, a quality ranking or any claim about agent behaviour.
 
 \section{Measurement Checks in Code}
@@ -135,18 +135,20 @@ accepted), and a passing load test linked to that provenance record.
 Downloading the weights again invalidates earlier load tests. Results recorded
 before these checks existed are labelled as historical and were not revalidated.
 Several of the problems below were first found by inspecting results; in each
-case the correction is now enforced by the harness, so the problem cannot recur
-without a failed run.
+case the correction is now built into the harness as a refusal to run, a failed
+trial or a printed warning.
 
 \begin{itemize}
 \item \textbf{Chat template defaults.} One template disables reasoning by
 default, but the tokenizer library enables it unless the flag is passed, which
-produced a reasoning trace (34 instead of 27 prompt tokens). Another template
-enables reasoning by default. Template flags are now passed explicitly and
+produced a reasoning trace (Nemotron 4-bit: 34 instead of 27 prompt tokens).
+Another template (Spark-X2.5) enables reasoning by default. Template flags are now passed explicitly and
 checked against the prompt-token count.
 \item \textbf{Server prefix cache.} Without a per-request nonce, the HTTP
-server's prefix cache returned the first token in 0.068--0.094\,s for an
-8k-token prompt that takes about 14\,s without caching. Every request now
+server's prefix cache returned the first token in 0.094\,s (range
+0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
+14.4\,s without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
+bits per weight; historical rows, HTTP transport). Every request now
 includes a nonce, and cached measurements are reported only as a separately
 labelled row.
 \item \textbf{Engine memory limit.} The OptiQ serving engine requested a single
@@ -161,7 +163,7 @@ the scoring script reports the mean score per slot and warns when the spread is
 one point or more.
 \end{itemize}
 
-An offline suite of 256 tests checks this logic without models or hardware.
+An offline suite of 263 tests checks this logic without models or hardware.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
 differs from the published version.
@@ -200,8 +202,10 @@ committed trial files.}
 
 \paragraph{Grader.} The original arithmetic checker requires the entire
 response to be a single number. Under this checker, LFM2.5 4-bit scored 4/12 and
-Nemotron 6/12. A post-hoc audit of the final numeric answer in the same outputs,
-which did not change the original verdicts, gives 12/12 and 6/12. LFM2.5 often
+Nemotron 4-bit (third-party, 4.50 bits per weight, historical row) 6/12. A post-hoc audit of the final numeric answer in the same outputs,
+which did not change the original verdicts, gives 12/12 and 6/12. LFM2.5 had
+a 1{,}024-token budget for these prompts, compared with 256 for the other
+models, because its reasoning precedes the answer. LFM2.5 often
 places correct values inside \LaTeX{} boxes, which the strict checker rejects.
 The two scores measure format compliance and numerical correctness
 respectively, and should be reported separately.
@@ -220,12 +224,13 @@ for the same checkpoint and prompt. The repeated run was recorded with other
 applications open and was nevertheless faster, so background load does not
 explain the difference, and the earlier run lacks the system snapshots needed to
 explain it. The difference exceeds the gap between two models in the original
-table (MiniCPM5 4-bit at 69.0 and LFM2.5 4-bit at 70.9\,tok/s, each with 256
-generated tokens). The replicated
+table (MiniCPM5 4-bit at 69.0\,tok/s with 55 prompt tokens and LFM2.5 4-bit at
+70.9\,tok/s with 53, each with 256 generated tokens). The replicated
 experiment therefore uses the session, not the request, as the unit of analysis.
 
 \paragraph{Human ratings.} In the 8-prompt blind round, LFM2.5 received the
-highest total (91/120); the other three models scored 80--82. Mean scores by
+highest total (91/120); the other three 4-bit checkpoints, two of them
+third-party quantizations, scored 80--82. Mean scores by
 slot ranged from 9.75 to 11.12, a spread of 1.37 that exceeds the 1.0 warning
 threshold. LFM2.5 also had a 1{,}536-token limit, compared with 384 for the
 other models, because its reasoning precedes the answer. We treat the ranking as
@@ -250,9 +255,9 @@ agent-reliability rung that our study does not reach. Its public materials
 already apply several of the practices above: structured answers are scored by
 a deterministic strict exact-match scorer, open-ended answers by an LLM judge,
 and users are asked to record the dataset revision, configuration and code
-commit with every result \citep{aobrepo}. The retrospective of its CODS 2025
-challenge \citep{patel2026cods} also reports the effects described in the
-previous section in an agent setting. Public and hidden scores correlated at
+commit when reporting results \citep{aobrepo}. The retrospective of its CODS 2025
+challenge \citep{patel2026cods} also reports effects of the kind described under
+Measurement Choices and Conclusions, in an agent setting. Public and private scores correlated at
 $r=0.69$ for planning but $r=-0.13$ for execution, and changing the scaling of
 one term in the composite score would exchange the top two teams. In ladder
 terms, a public leaderboard position supports a claim about the public tasks
@@ -297,9 +302,8 @@ derived from a single study and should be tested against others.
 
 A local benchmark with enforced checks can establish that a checkpoint is the
 named file, that it runs on the target device, and what its latency and memory
-are on a stated workload. Our study did not provide evidence beyond these
-points. The choice of endpoint, grader and unit of analysis each changed a
-conclusion, and defects found during the study are now prevented by checks in
+are on a stated workload. Our study provides no evidence beyond these. The choice of endpoint, grader and unit of analysis each changed a
+conclusion, and the defects found during the study are now caught by checks in
 an open harness that others can reuse. We recommend that benchmark reports state which rungs of
 the claim--evidence ladder their evidence supports.
 

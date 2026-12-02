@@ -13,10 +13,9 @@ Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its 
 - [ ] Decide the affiliation; clear it with your manager if it is Turku UAS / CoRe.
 - [ ] Download the AAAI-27 Author Kit, swap the style line in `main.tex`, and compile on Overleaf.
 - [ ] Fit to 4 pages. If you need to cut, cut from "Measurement Checks in Code" first; keep the ladder table and the five cases.
-- [ ] Verify both bibliography entries against the live pages.
+- [ ] Verify the bibliography against the live pages (all 9 entries searched 2026-12-02; AssetOpsBench title differs across arXiv versions, pick one).
 - [ ] Re-check every number against `EVIDENCE.md`.
 - [ ] Run `python3 paper/aaai27-b2/style_check.py`; it must report 0 hits after any edit.
-- [ ] Verify the CODS retrospective (arXiv 2605.08518): r = 0.69 planning, r = -0.13 execution, author list.
 - [ ] If the 4-page limit includes references, trim (current preview: body plus references fill 4 pages).
 - [ ] Regenerate evidence: `python3 paper/aaai27-b2/make_figure.py` and `python3 evidence_card.py --all`.
 - [ ] At submission, tag the exact commit the paper cites:
