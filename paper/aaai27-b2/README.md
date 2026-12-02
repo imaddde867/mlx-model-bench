@@ -12,8 +12,9 @@ Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its 
 - [ ] OpenReview profile is active (create it with an institutional email if possible; moderation can take time).
 - [ ] Decide the affiliation; clear it with your manager if it is Turku UAS / CoRe.
 - [ ] Download the AAAI-27 Author Kit, swap the style line in `main.tex`, and compile on Overleaf.
-- [ ] Fit to 4 pages. If you need to cut, cut from "Gates as Code" first; keep the ladder table and the reversals.
+- [ ] Fit to 4 pages. If you need to cut, cut from "Measurement Checks in Code" first; keep the ladder table and the five cases.
 - [ ] Verify both bibliography entries against the live pages.
 - [ ] Re-check every number against `EVIDENCE.md`.
+- [ ] Run `python3 paper/aaai27-b2/style_check.py`; it must report 0 hits after any edit.
 - [ ] Optional figure if space allows: replicated response-end time by prompt length, one line per model (shows the endpoint reversal).
 - [ ] Submit by Dec 5 AoE. Aim for Dec 4 evening Helsinki time.
