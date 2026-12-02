@@ -31,3 +31,12 @@ changes in the paper, change it here in the same commit.
 | Conditions | 20/20 sessions flagged; swap 2.313 to 4.077 GB | `results/replicated/m4-4bit-20261029/REVIEW.md`, `STATISTICS.md` §8 |
 | Ladder rungs | release gates (a) to (f) | `STATISTICS.md` §6 |
 | AssetOpsBench scope | tool-using agents, industrial asset operations and maintenance | arXiv 2506.03828 (verify before submitting) |
+| LFM long generated tokens | 290 | `REPLICATED_STUDY.md`, main table |
+| Short-prompt token counts | LFM 138 prompt / 153 generated; MiniCPM 139 / 4 | same |
+| Checkpoint identity in text | Nemotron 4-bit third-party `rapid-mlx` 4.50 bpw; MiniCPM5 vendor 4.55; LFM2.5 vendor 4.58, 8.47B total / ~1.3B active (vendor label) | `registry.py`, `results/COMPARE.md` |
+| Decode-short tokens | LFM 53 prompt / 256 generated; MiniCPM 55 / 256 | `results/<model>/mlx-4bit-inproc/summary.json` |
+| Repeat ran faster while `loaded` | 86.1 vs 70.9 tok/s | `results/COMPARE.md`, repeat table |
+| Replication scope | 5 sessions per model, plain 4-bit only | `results/replicated/m4-4bit-20261029/plan.json` |
+| CI scope | regenerates `results/COMPARE.md` and `audit_p3_numeric.py --check` totals | `.github/workflows/offline-tests.yml` |
+| Prefix cache found by inspection, then fixed | "valid after cache-bust fix" | `AGENTS.md` Status, P2 |
+| Related work | 6 citations | `references.bib`; titles and arXiv ids checked by web search 2026-12-02 for ABC, Madaan et al., Miller; HELM, MLPerf, Wang et al. from memory, verify |
