@@ -46,7 +46,7 @@ Also fixed on this branch: the stale bits-per-weight ranges in `registry.py` and
 (now 4.50-8.53 across 12 checkpoints), and `README.md` now lists `evidence_card.py`.
 
 **Verification at handoff:**
-- 263 offline tests pass (`python3 -m unittest discover -s tests`).
+- 265 offline tests pass (`python3 -m unittest discover -s tests`).
 - `style_check.py` reports 0 hits.
 - `audit_p3_numeric.py --check` passes.
 - CI is green on PR #43, and the PR has no merge conflict.
@@ -79,7 +79,7 @@ results**. Running AssetOpsBench locally is future work.
 2. **Affiliation.** Turku UAS / CoRe or independent. Clear it with the manager before submitting.
 3. **AI-assistance statement.** Recommended: one line saying AI tools assisted drafting and
    checking, and that the author verified every claim and number against the committed evidence.
-4. **AssetOpsBench citation title.** The arXiv versions have different titles; the bib uses the latest.
+4. **AssetOpsBench citation title.** Resolved: arXiv v1-v4 all carry "Benchmarking AI Agents for Task Automation in Industrial Asset Operations and Maintenance"; the bib now uses it.
 5. **Travel go/no-go before Dec 15.** It likely costs €1,200-2,000 with no funding, and a Canadian
    visitor visa (TRV) is likely required for a Moroccan passport. Check IRCC's processing time for
    applications made from Finland. If the event is in person only and there is no funding,
