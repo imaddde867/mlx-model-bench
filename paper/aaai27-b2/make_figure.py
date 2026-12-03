@@ -2,7 +2,7 @@
 """Figure 1: response-end time against prompt length, from the committed replicated study.
 
 Reads every kept (non-discarded, ok) trial under
-results/replicated/m4-4bit-20261029/sessions/, takes the median per session,
+results/replicated/m4-4bit-clean-20261202/sessions/, takes the median per session,
 then plots the median of session medians with the min-max of session medians.
 x is each model's own prompt-token count (tokenizers differ).
 
@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import registry
 
 HERE = Path(__file__).resolve().parent
-STUDY = HERE.parents[1] / "results/replicated/m4-4bit-20261029/sessions"
+STUDY = HERE.parents[1] / "results/replicated/m4-4bit-clean-20261202/sessions"
 REGIMES = ("short", "medium", "long")
 
 

@@ -16,11 +16,11 @@ changes in the paper, change it here in the same commit.
 | Complete-trial rule | warm-up + 5 kept trials | `bench.py` (`MIN_PUBLISHABLE_TRIALS`), commit `bd42da9` |
 | Blind slot check | warning at >= 1.0-point spread | `score_quality.py:131`, commit `956868d` |
 | Offline tests | 265 | `python3 -m unittest discover -s tests` (2026-12-02: 265 OK) |
-| Replicated design | 5 blocks x 4 models, fresh process, median of 5 session medians | `results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md` |
-| LFM long response | 12.632 s, 8,542 prompt tokens | same file, main table |
-| Nemotron long response | 14.462 s, 8,369 prompt tokens | same file |
-| LFM short response | 1.943 s, 153 generated tokens | same file |
-| MiniCPM short response | 0.275 s, 4 generated tokens | same file |
+| Replicated design | 5 blocks x 4 models, fresh process, median of 5 session medians; two studies, reported separately | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md` (December, quoted); `results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md` (October) |
+| LFM long response | 12.604 s (October 12.632), 8,542 prompt / 290 generated tokens | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md`, main table |
+| Nemotron long response | 14.356 s (October 14.462), 8,369 prompt / 4 generated tokens | same file |
+| LFM short response | 1.926 s (October 1.943), 138 prompt / 153 generated tokens | same file |
+| MiniCPM short response | 0.275 s (October 0.275), 139 prompt / 4 generated tokens | same file |
 | Strict vs audited arithmetic | LFM 4/12 vs 12/12; Nemotron 6/12 vs 6/12 | `REPORT.md` §"Matrix readout"; `python3 audit_p3_numeric.py --check` |
 | Function-call JSON ceiling | 11 of 12 rows at 10/10 (Spark OptiQ 9/10) | `REPORT.md` §"Matrix readout" |
 | Decode repeat | 86.1 [82.6-86.6] vs 70.9 [69.8-73.1] tok/s, +21.4%, labelled `loaded` | `results/COMPARE.md`, repeat table |
@@ -28,7 +28,10 @@ changes in the paper, change it here in the same commit.
 | Blind totals | LFM 91/120; others 80 to 82 | `REPORT.md` §"Blind quality round r1"; `results/blind-r1/summary.json` |
 | Slot means | 9.75 to 11.12, spread 1.37 | same |
 | Token caps | 1,536 vs 384 | same |
-| Conditions | 20/20 sessions flagged; swap 2.313 to 4.077 GB | `results/replicated/m4-4bit-20261029/REVIEW.md`, `STATISTICS.md` §8 |
+| Conditions, October | 20/20 sessions flagged; swap 2.313 to 4.077 GB; thermal "unavailable" in 20 sessions was a harness misread (fixed in 9b7eeec) | `results/replicated/m4-4bit-20261029/REVIEW.md`, `STATISTICS.md` §8; fix: `git show 9b7eeec` |
+| Conditions, December | 20/20 sessions flagged busy (other process >= 15% CPU, `sysinfo.WARN_OTHER_CPU_PCT`), mainly indexing; swap 0.0 GB and `cpu_speed_limit_pct` 100 in all 460 snapshots | every `cpu_speed_limit_pct` record under `results/replicated/m4-4bit-clean-20261202/sessions/` (October: 460 records, swap 2.313-4.077, limit null); caveats in each `session.json` |
+| Study agreement | max per-cell difference 2.2% (MiniCPM long, 14.900 -> 14.573 s) | both `REPLICATED_STUDY.md` main tables; recomputed with `make_figure.collect` on both session folders |
+| Second study setup | same prompts, settings, checkpoints; differs in seed, schedule, source commit (9b7eeec) and OS (macOS 27.0.1 -> 27.2.1) | both `plan.json` files |
 | Ladder rungs | release gates (a) to (f) | `STATISTICS.md` §6 |
 | AssetOpsBench scope | tool-using agents, industrial asset operations and maintenance | arXiv 2506.03828 (verify before submitting) |
 | LFM long generated tokens | 290 | `REPLICATED_STUDY.md`, main table |
@@ -36,11 +39,11 @@ changes in the paper, change it here in the same commit.
 | Checkpoint identity in text | Nemotron 4-bit third-party `rapid-mlx` 4.50 bpw; MiniCPM5 vendor 4.55; LFM2.5 vendor 4.58, 8.47B total / ~1.3B active (vendor label) | `registry.py`, `results/COMPARE.md` |
 | Decode-short tokens | LFM 53 prompt / 256 generated; MiniCPM 55 / 256 | `results/<model>/mlx-4bit-inproc/summary.json` |
 | Repeat ran faster while `loaded` | 86.1 vs 70.9 tok/s | `results/COMPARE.md`, repeat table |
-| Replication scope | 5 sessions per model, plain 4-bit only | `results/replicated/m4-4bit-20261029/plan.json` |
+| Replication scope | 5 sessions per model per study, plain 4-bit only | both `plan.json` files |
 | CI scope | regenerates `results/COMPARE.md` and `audit_p3_numeric.py --check` totals | `.github/workflows/offline-tests.yml` |
 | Prefix cache found by inspection, then fixed | "valid after cache-bust fix" | `AGENTS.md` Status, P2 |
 | Related work | 6 citations | `references.bib`; all six checked by web search 2026-12-02: HELM (TMLR 2023), MLPerf Inference (ISCA 2020), Madaan et al. (arXiv 2024), Miller (arXiv 2024), Wang et al. (ACL 2024, pp. 9440-9450), ABC (NeurIPS 2025 D&B) |
-| Figure 1 values | session medians, e.g. LFM 1.943 / 3.203 / 12.632 s | `python3 paper/aaai27-b2/make_figure.py` (prints them); matches `REPLICATED_STUDY.md` |
+| Figure 1 values | December session medians, e.g. LFM 1.926 / 3.245 / 12.604 s | `python3 paper/aaai27-b2/make_figure.py` (prints them); matches `REPLICATED_STUDY.md` |
 | LFM medium generated tokens | 189 | `REPLICATED_STUDY.md`, main table |
 | Ladder status column | 4-bit rows: met, met, partly met, not met x4 | `python3 evidence_card.py --all`; asserted in `tests/test_evidence_card.py` |
 | AOB scoring and reporting practice | strict exact-match `static_json` scorer; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |

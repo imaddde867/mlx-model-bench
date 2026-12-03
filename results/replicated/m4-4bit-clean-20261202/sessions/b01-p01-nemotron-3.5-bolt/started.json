@@ -1,0 +1,40 @@
+{
+  "block": 1,
+  "model_id": "nemotron-3.5-bolt",
+  "operator_condition": "clean",
+  "plan_id": "b7b851591120c465cde56b31c19f112fc6505496cbe8bfe3043dac5d81bba122",
+  "position": 1,
+  "pre_system": {
+    "cpu_speed_limit_pct": 100,
+    "load_1m": 40.8,
+    "low_power_mode": 0,
+    "mem_free_pct": 80,
+    "power": "ac",
+    "swap_used_gb": 0.0,
+    "top_cpu": [
+      {
+        "cpu_pct": 100.0,
+        "proc": "coreduetd"
+      },
+      {
+        "cpu_pct": 21.9,
+        "proc": "WindowServer"
+      },
+      {
+        "cpu_pct": 13.9,
+        "proc": "ControlCenter"
+      },
+      {
+        "cpu_pct": 13.5,
+        "proc": "cloudd"
+      },
+      {
+        "cpu_pct": 4.5,
+        "proc": "imagent"
+      }
+    ]
+  },
+  "schema": 2,
+  "session_id": "0eadfcf0913c4b379b3b44474fb14d39",
+  "started_utc": "2026-12-03T11:00:45.855610+00:00"
+}

@@ -1,0 +1,295 @@
+{
+  "model_id": "minicpm5-2b",
+  "model_name": "MiniCPM5-2B",
+  "hf_repo": "openbmb/MiniCPM5-2B-MLX",
+  "checkpoint": "mlx-4bit",
+  "tier": "4bit",
+  "official": true,
+  "weights_gb": 1.43,
+  "bits_per_weight": 4.55,
+  "publisher": "vendor",
+  "params_total": 2.517,
+  "params_active": 2.517,
+  "run_id": "mlx-4bit-inproc",
+  "session_id": "c82355ec59544c258ae307dc15223edb",
+  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results",
+  "transport": "inproc",
+  "engine": "mlx_lm",
+  "model": "models/minicpm5-2b-4bit",
+  "host": "arm64 macOS 27.2.1 python 3.12.13",
+  "versions": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "mlx-optiq": null,
+    "transformers": "5.20.2"
+  },
+  "server_version": null,
+  "max_tokens": 512,
+  "template_kwargs": {
+    "enable_thinking": false
+  },
+  "temperature": 0.0,
+  "top_p": null,
+  "greedy": true,
+  "trials": 5,
+  "ttft_scope": "inproc: chat template + tokenize + prefill + first token; no transport",
+  "decode_min_tokens": 32,
+  "load_s": 0.7,
+  "load_peak_gb": 1.416,
+  "load_peak_gb_source": "mx_peak",
+  "base_url": null,
+  "runs_ok": 15,
+  "runs_failed": 0,
+  "reasoning_only_runs": 0,
+  "prompts": {
+    "short": {
+      "warmup_ok": true,
+      "kept_ok": 5,
+      "kept_expected": 5,
+      "prompt_tokens": 139,
+      "ttft_s": {
+        "median": 0.2245,
+        "min": 0.2229,
+        "max": 0.2273,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 619.2,
+        "min": 611.4,
+        "max": 623.6,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 72.0,
+        "min": 71.4,
+        "max": 73.4,
+        "n": 5
+      },
+      "generation_tokens": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "n": 5
+      },
+      "peak_gb": {
+        "median": 1.646,
+        "min": 1.646,
+        "max": 1.646,
+        "n": 5
+      },
+      "wall_s": {
+        "median": 0.274,
+        "min": 0.273,
+        "max": 0.276,
+        "n": 5
+      },
+      "request_ttft_s": {
+        "median": 0.2245,
+        "min": 0.2229,
+        "max": 0.2273,
+        "n": 5
+      },
+      "prep_s": {
+        "median": 0.0002,
+        "min": 0.0002,
+        "max": 0.0002,
+        "n": 5
+      },
+      "engine_ttft_s": {
+        "median": 0.2243,
+        "min": 0.2227,
+        "max": 0.2272,
+        "n": 5
+      },
+      "first_content_s": null,
+      "cached_prompt_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "decode_window_tps": null,
+      "decode_flagged": 5,
+      "spread_ratio": {
+        "ttft_s": 1.02,
+        "decode_tps": 1.03
+      }
+    },
+    "medium": {
+      "warmup_ok": true,
+      "kept_ok": 5,
+      "kept_expected": 5,
+      "prompt_tokens": 1036,
+      "ttft_s": {
+        "median": 1.3751,
+        "min": 1.3607,
+        "max": 1.3974,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 753.4,
+        "min": 741.4,
+        "max": 761.4,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 69.2,
+        "min": 67.8,
+        "max": 69.6,
+        "n": 5
+      },
+      "generation_tokens": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "n": 5
+      },
+      "peak_gb": {
+        "median": 2.116,
+        "min": 2.116,
+        "max": 2.116,
+        "n": 5
+      },
+      "wall_s": {
+        "median": 1.427,
+        "min": 1.412,
+        "max": 1.45,
+        "n": 5
+      },
+      "request_ttft_s": {
+        "median": 1.3751,
+        "min": 1.3607,
+        "max": 1.3974,
+        "n": 5
+      },
+      "prep_s": {
+        "median": 0.0002,
+        "min": 0.0002,
+        "max": 0.0002,
+        "n": 5
+      },
+      "engine_ttft_s": {
+        "median": 1.375,
+        "min": 1.3605,
+        "max": 1.3973,
+        "n": 5
+      },
+      "first_content_s": null,
+      "cached_prompt_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "decode_window_tps": null,
+      "decode_flagged": 5,
+      "spread_ratio": {
+        "ttft_s": 1.03,
+        "decode_tps": 1.03
+      }
+    },
+    "long": {
+      "warmup_ok": true,
+      "kept_ok": 5,
+      "kept_expected": 5,
+      "prompt_tokens": 8386,
+      "ttft_s": {
+        "median": 14.5083,
+        "min": 14.4983,
+        "max": 14.5159,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 578.0,
+        "min": 577.7,
+        "max": 578.4,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 54.5,
+        "min": 54.1,
+        "max": 55.8,
+        "n": 5
+      },
+      "generation_tokens": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "n": 5
+      },
+      "peak_gb": {
+        "median": 2.465,
+        "min": 2.465,
+        "max": 2.465,
+        "n": 5
+      },
+      "wall_s": {
+        "median": 14.573,
+        "min": 14.562,
+        "max": 14.582,
+        "n": 5
+      },
+      "request_ttft_s": {
+        "median": 14.5083,
+        "min": 14.4983,
+        "max": 14.5159,
+        "n": 5
+      },
+      "prep_s": {
+        "median": 0.0002,
+        "min": 0.0002,
+        "max": 0.0002,
+        "n": 5
+      },
+      "engine_ttft_s": {
+        "median": 14.5082,
+        "min": 14.4981,
+        "max": 14.5158,
+        "n": 5
+      },
+      "first_content_s": null,
+      "cached_prompt_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "decode_window_tps": null,
+      "decode_flagged": 5,
+      "spread_ratio": {
+        "ttft_s": 1.0,
+        "decode_tps": 1.03
+      }
+    }
+  },
+  "memory": {
+    "source": "mx_peak",
+    "sources_seen": [
+      "mx_peak"
+    ],
+    "unit": "GB, decimal (1e9 bytes)",
+    "method": "mx.get_peak_memory()",
+    "scope": "in-process MLX allocator (Metal buffers)",
+    "phase": "per-trial: reset before prompt prefill, read after generation",
+    "unavailable_rows": 0,
+    "weights_gb_is": "checkpoint file size, not runtime memory"
+  },
+  "condition": "clean",
+  "condition_caveats": [
+    "busy: spotlightknowledged 100%",
+    "busy: spotlightknowledged 35%",
+    "busy: spotlightknowledged 70%, NotificationCenter 18%",
+    "busy: spotlightknowledged 81%",
+    "busy: spotlightknowledged 84%",
+    "busy: spotlightknowledged 90%, signpost_reporter 40%",
+    "busy: spotlightknowledged 91%, coreduetd 17%",
+    "busy: spotlightknowledged 95%",
+    "busy: spotlightknowledged 96%, signpost_reporter 28%",
+    "busy: spotlightknowledged 98%, signpost_reporter 24%",
+    "busy: spotlightknowledged 99%",
+    "busy: spotlightknowledged 99%, suggestd 41%"
+  ],
+  "outcome": "completed",
+  "publishable": true,
+  "non_publishable_reasons": []
+}

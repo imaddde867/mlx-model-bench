@@ -1,0 +1,40 @@
+{
+  "block": 2,
+  "model_id": "minicpm5-2b",
+  "operator_condition": "clean",
+  "plan_id": "b7b851591120c465cde56b31c19f112fc6505496cbe8bfe3043dac5d81bba122",
+  "position": 4,
+  "pre_system": {
+    "cpu_speed_limit_pct": 100,
+    "load_1m": 1.42,
+    "low_power_mode": 0,
+    "mem_free_pct": 79,
+    "power": "ac",
+    "swap_used_gb": 0.0,
+    "top_cpu": [
+      {
+        "cpu_pct": 89.3,
+        "proc": "spotlightknowledged"
+      },
+      {
+        "cpu_pct": 9.2,
+        "proc": "corespotlightd"
+      },
+      {
+        "cpu_pct": 4.1,
+        "proc": "SetStoreUpdateService"
+      },
+      {
+        "cpu_pct": 4.0,
+        "proc": "spotlightknowledged.updater"
+      },
+      {
+        "cpu_pct": 2.6,
+        "proc": "signpost_reporter"
+      }
+    ]
+  },
+  "schema": 2,
+  "session_id": "940467a5490d441b955371cf44f08ede",
+  "started_utc": "2026-12-03T11:16:09.203029+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "block": 2,
+  "model_id": "spark-x2.5-4b",
+  "operator_condition": "clean",
+  "plan_id": "b7b851591120c465cde56b31c19f112fc6505496cbe8bfe3043dac5d81bba122",
+  "position": 2,
+  "pre_system": {
+    "cpu_speed_limit_pct": 100,
+    "load_1m": 3.2,
+    "low_power_mode": 0,
+    "mem_free_pct": 80,
+    "power": "ac",
+    "swap_used_gb": 0.0,
+    "top_cpu": [
+      {
+        "cpu_pct": 75.7,
+        "proc": "contactsd"
+      },
+      {
+        "cpu_pct": 36.9,
+        "proc": "knowledgeconstructiond"
+      },
+      {
+        "cpu_pct": 10.3,
+        "proc": "signpost_reporter"
+      },
+      {
+        "cpu_pct": 6.5,
+        "proc": "coreduetd"
+      },
+      {
+        "cpu_pct": 3.5,
+        "proc": "cfprefsd"
+      }
+    ]
+  },
+  "schema": 2,
+  "session_id": "55d7dc7300214815ad49451a95c21e1f",
+  "started_utc": "2026-12-03T11:11:21.340308+00:00"
+}

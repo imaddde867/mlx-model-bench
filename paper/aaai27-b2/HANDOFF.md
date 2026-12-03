@@ -116,7 +116,14 @@ caffeinate -ims sh -c 'for b in 1 2 3 4 5; do .venv-mlxlm/bin/python replicated.
 If a block fails, the loop stops; rerun from that block number. Caveats come from the sysinfo
 snapshots, not from the `clean` label, so a busy machine still shows up.
 
-**Step 2 (next session): validate and swap numbers.** Report the rerun as a separate study, never
+**Step 2: done 2026-12-03.** The clean study validated (20/20 sessions) and its report is at
+`results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md`. All 20 sessions are still flagged
+busy (post-restart indexing) but swap was 0 and the CPU limit read 100% throughout; cells agree with
+October within 2.2%. The paper quotes the December study, reports both separately, and Figure 1
+plots December (revert `STUDY` in `make_figure.py` to plot October instead). The ladder status is
+unchanged, so the evidence-card test needed no edit. Original checklist:
+
+**Step 2 (original): validate and swap numbers.** Report the rerun as a separate study, never
 pooled with October.
 - `replicated.py validate` and `replicated.py report` on the clean study.
 - `python3 evidence_card.py --all`; update the ladder table in `main.tex` from its output.
