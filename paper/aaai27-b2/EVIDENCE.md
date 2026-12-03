@@ -30,7 +30,7 @@ changes in the paper, change it here in the same commit.
 | Token caps | 1,536 vs 384 | same |
 | Conditions, October | 20/20 sessions flagged; swap 2.313 to 4.077 GB; thermal "unavailable" in 20 sessions was a harness misread (fixed in 9b7eeec) | `results/replicated/m4-4bit-20261029/REVIEW.md`, `STATISTICS.md` §8; fix: `git show 9b7eeec` |
 | Conditions, December | 20/20 sessions flagged busy (other process >= 15% CPU, `sysinfo.WARN_OTHER_CPU_PCT`), mainly indexing; swap 0.0 GB and `cpu_speed_limit_pct` 100 in all 460 snapshots | every `cpu_speed_limit_pct` record under `results/replicated/m4-4bit-clean-20261202/sessions/` (October: 460 records, swap 2.313-4.077, limit null); caveats in each `session.json` |
-| Study agreement | max per-cell difference 2.2% (MiniCPM long, 14.900 -> 14.573 s) | both `REPLICATED_STUDY.md` main tables; recomputed with `make_figure.collect` on both session folders |
+| Study agreement | max per-cell difference 2.19% of October / 2.24% of December, quoted as "less than 2.3%" (MiniCPM long, 14.900 -> 14.573 s) | both `REPLICATED_STUDY.md` main tables; recomputed with `make_figure.collect` on both session folders |
 | Second study setup | same prompts, settings, checkpoints; differs in seed, schedule, source commit (9b7eeec) and OS (macOS 27.0.1 -> 27.2.1) | both `plan.json` files |
 | Ladder rungs | release gates (a) to (f) | `STATISTICS.md` §6 |
 | AssetOpsBench scope | tool-using agents, industrial asset operations and maintenance | arXiv 2506.03828 (verify before submitting) |

@@ -1,25 +1,19 @@
 % AAAI-27 Bridge B2 short paper (2-4 pages + references), non-archival.
-% Compile on Overleaf with the official AAAI-27 Author Kit: copy this file and
-% references.bib into the kit project, then replace `aaai2026` below with the
-% style name the AAAI-27 kit ships (e.g. aaai2027). Do not change fonts or margins.
+% Preamble follows AnonymousSubmission2027.tex from the AAAI-27 Author Kit; compile
+% with aaai2027.sty and aaai2027.bst from that kit. Do not change fonts or margins.
 % Every number in this file is traced to a committed file in EVIDENCE.md.
-\documentclass[letterpaper]{article}
-\usepackage[submission]{aaai2026}  % TODO(kit): swap for the AAAI-27 style file
-\usepackage{times}
-\usepackage{helvet}
-\usepackage{courier}
-\usepackage[hyphens]{url}
-\usepackage{graphicx}
-\urlstyle{rm}
-\def\UrlFont{\rm}
-\usepackage{natbib}
-\usepackage{caption}
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
 \usepackage{booktabs}
-\frenchspacing
-\setlength{\pdfpagewidth}{8.5in}
-\setlength{\pdfpageheight}{11in}
 \pdfinfo{
-/TemplateVersion (2026.1)
+/TemplateVersion (2027.1)
 }
 \setcounter{secnumdepth}{0}
 
@@ -144,7 +138,7 @@ checked against the prompt-token count.
 \item \textbf{Server prefix cache.} Without a per-request nonce, the HTTP
 server's prefix cache returned the first token in 0.094\,s (range
 0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
-14.4\,s without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
+14.4\,s for the 8{,}341-token prompt without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
 bits per weight; historical rows, HTTP transport). Every request now
 includes a nonce, and cached measurements are reported only as a separately
 labelled row.
@@ -174,8 +168,8 @@ across models.
 \paragraph{Endpoint.} Each replicated study used five counterbalanced
 blocks with a new process per model and block; we report the median of the five
 session medians from the second study, which ran without swap in use
-(Section~\ref{sec:conditions}). The first study, with identical prompts, settings
-and checkpoints, gives values within 2.2\% of these in every cell. LFM2.5 4-bit (vendor, 4.58 bits per weight; 8.47B total and about 1.3B
+(see Recorded Machine Conditions). The first study, with identical prompts, settings
+and checkpoints, gives values within 2.3\% of these in every cell. LFM2.5 4-bit (vendor, 4.58 bits per weight; 8.47B total and about 1.3B
 active parameters) had the shortest response time on the long prompt: 12.60\,s
 for 8{,}542 prompt tokens and 290 generated tokens, compared with 14.36\,s for
 Nemotron 4-bit (third-party quantization by \texttt{rapid-mlx}, 4.50 bits per
@@ -200,7 +194,7 @@ committed trial files.}
 \end{figure}
 
 \paragraph{Grader.} The original arithmetic checker requires the entire
-response to be a single number. Under this checker, LFM2.5 4-bit scored 4/12 and
+response to be a single number. Under this checker, LFM2.5 4-bit (vendor, 4.58 bits per weight) scored 4/12 and
 Nemotron 4-bit (third-party, 4.50 bits per weight, historical row) 6/12. A post-hoc audit of the final numeric answer in the same outputs,
 which did not change the original verdicts, gives 12/12 and 6/12. LFM2.5 had
 a 1{,}024-token budget for these prompts, compared with 256 for the other
@@ -225,7 +219,7 @@ explain the difference, and the earlier run lacks the system snapshots needed to
 explain it. The difference exceeds the gap between two models in the original
 table (MiniCPM5 4-bit at 69.0\,tok/s with 55 prompt tokens and LFM2.5 4-bit at
 70.9\,tok/s with 53, each with 256 generated tokens). The replicated
-experiment therefore uses the session, not the request, as the unit of analysis.
+studies therefore use the session, not the request, as the unit of analysis.
 
 \paragraph{Human ratings.} In the 8-prompt blind round, LFM2.5 received the
 highest total (91/120); the other three 4-bit checkpoints, two of them
@@ -250,7 +244,7 @@ unthrottled CPU. The second study ran with the corrected harness after an
 operating-system update: no swap was in use and the CPU speed limit read 100\%
 in all 460 snapshots, but background processes, mainly file indexing, exceeded
 the 15\% CPU warning threshold in all 20 sessions. Response times in the two
-studies differ by at most 2.2\% per cell. We did not pool the studies or
+studies differ by less than 2.3\% per cell. We did not pool the studies or
 exclude or relabel any session. Planned conditions
 therefore do not establish measured conditions; the per-trial records are
 required to determine which measurements were taken without interference.

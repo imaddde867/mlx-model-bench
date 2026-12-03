@@ -37,8 +37,7 @@ branch (`paper/aaai27-b2`, PR #43). Read this file first in any new session.
 | `paper/aaai27-b2/EVIDENCE.md` | every number in the paper mapped to its source file |
 | `paper/aaai27-b2/README.md` | submission checklist |
 | `paper/aaai27-b2/style_check.py` | flags promotional or formulaic phrasing; must report 0 hits |
-| `paper/aaai27-b2/build_preview.py` | approximate preview PDF without the AAAI kit |
-| `paper/aaai27-b2/preview/main.pdf` | latest preview (4 pages) |
+| `paper/aaai27-b2/preview/main.pdf` | latest compile with the AAAI-27 Author Kit (4 pages including references) |
 | `evidence_card.py` | prints which ladder rungs each checkpoint's records support; produces the paper's table column |
 | `tests/test_evidence_card.py` | 8 offline tests, including the committed 4-bit status and "studies never pool" |
 
@@ -185,7 +184,7 @@ open paper/aaai27-b2/preview/main.pdf
 
 Optional local tools:
 - matplotlib for the figure: `.venv-mlxlm/bin/pip install matplotlib`, or any Python with it.
-- LaTeX for `build_preview.py`: `brew install --cask mactex-no-gui`.
+- LaTeX: `aaai2027.sty` needs pdfLaTeX. Copy `aaai2027.sty` and `aaai2027.bst` from the AAAI-27 Author Kit next to `main.tex`, then run `pdflatex main && bibtex main && pdflatex main && pdflatex main`. TinyTeX works; add `newtx tex-gyre xpatch xstring scalefnt fontaxes natbib caption booktabs` with `tlmgr`. Check `pdffonts preview/main.pdf` shows no Type 3 fonts.
 
 **Prompt to start the new session:**
 
