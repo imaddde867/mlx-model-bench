@@ -1,0 +1,32 @@
+{
+  "block": 5,
+  "model_id": "minicpm5-2b",
+  "operator_condition": "clean",
+  "plan_id": "b7b851591120c465cde56b31c19f112fc6505496cbe8bfe3043dac5d81bba122",
+  "position": 3,
+  "pre_system": {
+    "cpu_speed_limit_pct": 100,
+    "load_1m": 2.04,
+    "low_power_mode": 0,
+    "mem_free_pct": 81,
+    "power": "ac",
+    "swap_used_gb": 0.0,
+    "top_cpu": [
+      {
+        "cpu_pct": 100.0,
+        "proc": "spotlightknowledged"
+      },
+      {
+        "cpu_pct": 4.1,
+        "proc": "signpost_reporter"
+      },
+      {
+        "cpu_pct": 2.1,
+        "proc": "locationd"
+      }
+    ]
+  },
+  "schema": 2,
+  "session_id": "bff3ba4826584ca293d8fc055e9985df",
+  "started_utc": "2026-12-03T11:38:20.978920+00:00"
+}

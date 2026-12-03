@@ -49,6 +49,13 @@ class ParserTests(unittest.TestCase):
     def test_thermal_limit_absent_is_unknown_not_100(self):
         self.assertEqual(sysinfo.parse_cpu_speed_limit("CPU_Speed_Limit = 80"), 80)
         self.assertIsNone(sysinfo.parse_cpu_speed_limit("Note: No thermal warning level has been recorded"))
+        self.assertIsNone(sysinfo.parse_cpu_speed_limit(""))
+
+    def test_thermal_no_cpu_power_event_means_unlimited(self):
+        therm = ("Note: No thermal warning level has been recorded\n"
+                 "Note: No performance warning level has been recorded\n"
+                 "Note: No CPU power status has been recorded\n")
+        self.assertEqual(sysinfo.parse_cpu_speed_limit(therm), 100)
 
     def test_top_cpu_excludes_self_sorts_and_uses_basename(self):
         ps = "\n".join([

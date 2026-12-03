@@ -1,0 +1,314 @@
+% AAAI-27 Bridge B2 short paper (2-4 pages + references), non-archival.
+% Preamble follows AnonymousSubmission2027.tex from the AAAI-27 Author Kit; compile
+% with aaai2027.sty and aaai2027.bst from that kit. Do not change fonts or margins.
+% Every number in this file is traced to a committed file in EVIDENCE.md.
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{0}
+
+\title{What Can One Benchmark Support?\\Evidence Gates for Deploying Local Language Models on 16\,GB of Unified Memory}
+% Double-blind review (OpenReview hides authors). Camera-ready author block:
+%   \author{Imad Eddine El Mouss} \affiliations{Independent researcher\\ Turku, Finland}
+\author{
+    Anonymous Submission
+}
+\affiliations{
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Benchmark results for small quantized language models are often used to choose
+models for laptops and edge devices. We examine which deployment claims one such
+benchmark can support. The study covers four models in 12 checkpoints of
+1.4--9.0\,GB on a 16\,GB Apple M4 and enforces its comparability rules in code: SHA-256 weight
+provenance, a load and determinism gate, cache-busting nonces, complete-trial
+requirements, recorded machine conditions and balanced blind slots. During the
+study we found a server prefix cache that reduced long-prompt time to first
+token by a factor of about 150 and a chat template that enabled reasoning by
+default; each fix is now built into the harness. Measurement choices also
+changed the conclusions: the model with the shortest
+long-context response was the slowest on short prompts; a strict arithmetic
+grader scored one model 4/12 where a final-answer audit scored it 12/12; and a
+repeated run of one checkpoint (LFM2.5 4-bit) changed decode throughput by 21\%. We propose a
+claim--evidence ladder for local deployment, place our study on it, and describe
+how the same checks could be applied to tool-using agent benchmarks such as
+AssetOpsBench.
+\end{abstract}
+
+\section{Introduction}
+
+Practitioners who deploy language models on 16\,GB devices often select a model
+from published benchmark tables. A table reports measurements under specific
+conditions; a deployment decision requires evidence about the intended task,
+context length and system load. This paper asks, for each type of deployment
+claim, what evidence an open local benchmark \citep{mlxbench} produced and
+whether that evidence was sufficient. The answer takes the form of a
+claim--evidence ladder that can serve as a worksheet for the kind of audit this
+Bridge conducts: setting deployment criteria, reviewing the evidence and
+identifying missing checks.
+
+The benchmark compares four models selected to fit a 16\,GB Apple M4:
+Nemotron~3.5 Bolt E4B (7.46B parameters), MiniCPM5-2B (2.52B), Spark-X2.5-4B
+(4.11B) and LFM2.5-8B-A1B (8.47B total; about 1.3B active according to the
+vendor). Each model was tested at three quantization tiers (plain 4-bit, mixed
+4/8-bit OptiQ and 8-bit) with \texttt{mlx}~0.32.4 and \texttt{mlx-lm}~0.32.2.
+Bits per weight range from 4.50 to 8.53. Checkpoints were published by model
+vendors, a community organization or individual third parties, and each result
+row records the publisher and bits per weight. The study measured latency,
+memory, accuracy on 30 auto-graded prompts, blind human ratings on 8 prompts,
+and latency in two replicated studies with 20 independent sessions each (five
+per model, plain 4-bit tier), reported separately.
+
+The paper makes four contributions: (1) a claim--evidence ladder that maps
+deployment claims to the minimum evidence they require; (2) measurement checks implemented in
+an open harness, each motivated by a defect found during the study; (3) five
+cases from the study in which a measurement choice changed or limited the
+conclusion; and (4) a proposal for applying the same checks to agent benchmarks.
+
+\section{A Claim--Evidence Ladder}
+
+Table~\ref{tab:ladder} lists claims commonly drawn from local-model benchmarks,
+the minimum evidence for each, and the status of our study. The rungs are
+cumulative: a deployment recommendation requires all of them. A benchmark that
+satisfies only the lower rungs supports descriptive observations rather than a
+recommendation.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{p{0.21\textwidth}p{0.37\textwidth}p{0.33\textwidth}}
+\toprule
+Claim & Minimum evidence & This study \\
+\midrule
+Results trace to an exact checkpoint & Hub revision and SHA-256 per weight file; publisher and bits per weight in every row & Met for 12/12 checkpoints; earlier baseline rows labelled historical \\
+The model runs on the device & Load, sanity answer, determinism & Met; one engine arm failed and was recorded \\
+Speed and memory on the device & Replicated sessions, recorded conditions, stated endpoint & Partly: two studies of 20 sessions, all sessions with condition warnings \\
+Task accuracy & Held-out, task-representative set; grader audit & Not met: 30 hand-written prompts \\
+Assistant quality & Multiple raters, bias checks, equal token budgets & Not met: one rater; position bias detected \\
+Agent reliability & Validated tool execution & Not met: one unvalidated pilot \\
+Deployment for task $T$ & All of the above at $T$'s context and load; a stated decision rule & Not met \\
+\bottomrule
+\end{tabular}
+\caption{Claim--evidence ladder and the status of the 4-bit checkpoints in
+the study. The status column is produced from the committed records by
+\texttt{evidence\_card.py}.}
+\label{tab:ladder}
+\end{table*}
+
+The status column is not written by hand: a script in the repository reads
+the provenance records, load tests, replicated sessions, blind-round summaries
+and agent-evaluation records of a checkpoint and reports which rungs they
+support, applying the rule that a rung counts only if every rung below it is
+met. Our study meets the first two rungs and part of the third. It supports a
+provisional shortlist for one machine and one retrieval workload. It does not support a
+general ranking, a quality ranking or any claim about agent behaviour.
+
+\section{Measurement Checks in Code}
+
+The benchmark harness enforces its comparability rules. Measurement scripts
+refuse to run unless the checkpoint has a provenance record with a Hub revision
+and a matching SHA-256 hash for every weight file (a matching file size is not
+accepted), and a passing load test linked to that provenance record.
+Downloading the weights again invalidates earlier load tests. Results recorded
+before these checks existed are labelled as historical and were not revalidated.
+Several of the problems below were first found by inspecting results; in each
+case the correction is now built into the harness as a refusal to run, a failed
+trial or a printed warning.
+
+\begin{itemize}
+\item \textbf{Chat template defaults.} One template disables reasoning by
+default, but the tokenizer library enables it unless the flag is passed, which
+produced a reasoning trace (Nemotron 4-bit: 34 instead of 27 prompt tokens).
+Another template (Spark-X2.5) enables reasoning by default. Template flags are now passed explicitly and
+checked against the prompt-token count.
+\item \textbf{Server prefix cache.} Without a per-request nonce, the HTTP
+server's prefix cache returned the first token in 0.094\,s (range
+0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
+14.4\,s for the 8{,}341-token prompt without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
+bits per weight; historical rows, HTTP transport). Every request now
+includes a nonce, and cached measurements are reported only as a separately
+labelled row.
+\item \textbf{Engine memory limit.} The OptiQ serving engine requested a single
+10.5\,GiB Metal buffer, above the 8.88\,GiB per-allocation limit, and failed
+every request. This configuration is reported as unmeasurable rather than
+omitted.
+\item \textbf{Incomplete runs.} A trial fails if a metric is missing or the
+response stream ends without a terminator. A summary is reported only if it has
+one discarded warm-up trial and five retained trials.
+\item \textbf{Rater position bias.} Blind slots are balanced across models, and
+the scoring script reports the mean score per slot and warns when the spread is
+one point or more.
+\end{itemize}
+
+An offline suite of 265 tests checks this logic without models or hardware.
+Continuous integration regenerates the cross-model comparison table and the
+arithmetic audit totals from the committed result files and fails if either
+differs from the published version.
+
+\section{Measurement Choices and Conclusions}
+
+All values below are taken from committed result files \citep{mlxbench}.
+Prompt-token counts depend on each model's tokenizer and are not comparable
+across models.
+
+\paragraph{Endpoint.} Each replicated study used five counterbalanced
+blocks with a new process per model and block; we report the median of the five
+session medians from the second study, which ran without swap in use
+(see Recorded Machine Conditions). The first study, with identical prompts, settings
+and checkpoints, gives values within 2.3\% of these in every cell. LFM2.5 4-bit (vendor, 4.58 bits per weight; 8.47B total and about 1.3B
+active parameters) had the shortest response time on the long prompt: 12.60\,s
+for 8{,}542 prompt tokens and 290 generated tokens, compared with 14.36\,s for
+Nemotron 4-bit (third-party quantization by \texttt{rapid-mlx}, 4.50 bits per
+weight; 8{,}369 prompt and 4 generated tokens). On the short prompt it had the
+longest response time: 1.93\,s for 138 prompt and 153 generated tokens, compared
+with 0.28\,s for MiniCPM5 4-bit (vendor, 4.55 bits per weight; 139 prompt and 4
+generated tokens). LFM2.5's generated tokens include its reasoning. Its time to first token measures the
+first reasoning token rather than the first token of the answer. Which model is
+fastest therefore depends on the endpoint and on prompt length
+(Figure~\ref{fig:endpoint}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_endpoint.pdf}
+\caption{Response-end time against prompt length for the four 4-bit
+checkpoints in the second replicated study: median of five session medians, with
+the range of session medians as error bars. Prompt-token counts are per
+tokenizer. LFM2.5 generated 153, 189 and 290 tokens including reasoning; the
+other models generated 4. Generated by \texttt{make\_figure.py} from the
+committed trial files.}
+\label{fig:endpoint}
+\end{figure}
+
+\paragraph{Grader.} The original arithmetic checker requires the entire
+response to be a single number. Under this checker, LFM2.5 4-bit (vendor, 4.58 bits per weight) scored 4/12 and
+Nemotron 4-bit (third-party, 4.50 bits per weight, historical row) 6/12. A post-hoc audit of the final numeric answer in the same outputs,
+which did not change the original verdicts, gives 12/12 and 6/12. LFM2.5 had
+a 1{,}024-token budget for these prompts, compared with 256 for the other
+models, because its reasoning precedes the answer. LFM2.5 often
+places correct values inside \LaTeX{} boxes, which the strict checker rejects.
+The two scores measure format compliance and numerical correctness
+respectively, and should be reported separately.
+
+\paragraph{Ceiling effect.} Eleven of twelve checkpoints scored 10/10 on the
+function-call JSON test. The test does not separate the models. It also checks
+the JSON text only, not tool execution, and therefore provides no evidence about
+agent reliability.
+
+\paragraph{Unit of analysis.} The range of five trials within one session
+underestimates variation between sessions. A repeated short decode run of
+LFM2.5 4-bit (53 prompt tokens, 256 generated; 8.47B total and about 1.3B active
+parameters) measured 86.1\,tok/s [82.6--86.6], compared with 70.9
+[69.8--73.1] in the original run: a 21\% difference with non-overlapping ranges
+for the same checkpoint and prompt. The repeated run was recorded with other
+applications open and was nevertheless faster, so background load does not
+explain the difference, and the earlier run lacks the system snapshots needed to
+explain it. The difference exceeds the gap between two models in the original
+table (MiniCPM5 4-bit at 69.0\,tok/s with 55 prompt tokens and LFM2.5 4-bit at
+70.9\,tok/s with 53, each with 256 generated tokens). The replicated
+studies therefore use the session, not the request, as the unit of analysis.
+
+\paragraph{Human ratings.} In the 8-prompt blind round, LFM2.5 received the
+highest total (91/120); the other three 4-bit checkpoints, two of them
+third-party quantizations, scored 80--82. Mean scores by
+slot ranged from 9.75 to 11.12, a spread of 1.37 that exceeds the 1.0 warning
+threshold. LFM2.5 also had a 1{,}536-token limit, compared with 384 for the
+other models, because its reasoning precedes the answer. We treat the ranking as
+exploratory and do not identify a best model.
+
+\section{Recorded Machine Conditions}
+\label{sec:conditions}
+
+The replicated experiment was run twice with identical prompts, settings and
+checkpoints, and the two studies are reported separately. Both were planned as
+clean runs on mains power with low-power mode off. In the first study each block
+began after a quiet check and a cooldown; per-trial system snapshots
+nevertheless recorded background CPU activity and 2.3--4.1\,GB of swap in use
+in all 20 sessions. The harness also reported thermal telemetry as unavailable
+in every session. This was a misreading of the operating system's note that no
+CPU power limit had been recorded, which the corrected harness reads as an
+unthrottled CPU. The second study ran with the corrected harness after an
+operating-system update: no swap was in use and the CPU speed limit read 100\%
+in all 460 snapshots, but background processes, mainly file indexing, exceeded
+the 15\% CPU warning threshold in all 20 sessions. Response times in the two
+studies differ by less than 2.3\% per cell. We did not pool the studies or
+exclude or relabel any session. Planned conditions
+therefore do not establish measured conditions; the per-trial records are
+required to determine which measurements were taken without interference.
+
+\section{Application to Agent Benchmarks}
+
+AssetOpsBench \citep{patel2025assetopsbench} evaluates tool-using agents on
+industrial asset operations and maintenance scenarios and so addresses the
+agent-reliability rung that our study does not reach. Its public materials
+already apply several of the practices above: structured answers are scored by
+a deterministic strict exact-match scorer, open-ended answers by an LLM judge,
+and users are asked to record the dataset revision, configuration and code
+commit when reporting results \citep{aobrepo}. The retrospective of its CODS 2025
+challenge \citep{patel2026cods} also reports effects of the kind described under
+Measurement Choices and Conclusions, in an agent setting. Public and private scores correlated at
+$r=0.69$ for planning but $r=-0.13$ for execution, and changing the scaling of
+one term in the composite score would exchange the top two teams. In ladder
+terms, a public leaderboard position supports a claim about the public tasks
+under one scoring rule. A deployment claim additionally requires a stated
+endpoint, held-out tasks and a scoring rule fixed in advance.
+
+We propose running a subset of AssetOpsBench scenarios with local 4-bit
+checkpoints within 16\,GB and applying the same checks: provenance for the model
+and the tool environment, a determinism check per scenario, task completion
+with executed tool calls as the endpoint, sessions as the unit of analysis,
+recorded machine conditions, and the human correction effort required for each
+failure. This is future work; the present paper reports no agent results.
+
+\section{Related Work}
+
+Holistic evaluation frameworks such as HELM \citep{liang2022helm} report many
+metrics across scenarios instead of a single score, and MLPerf Inference
+\citep{reddi2020mlperf} fixes the rules under which hardware latency and
+throughput are measured. Our study follows the same principles on a single
+consumer device and adds weight provenance and determinism as preconditions for
+reporting. Work on benchmark variance \citep{madaan2024variance} and on
+statistical reporting for language-model evaluations \citep{miller2024errorbars}
+argues that differences between models must be compared with the variability of
+the measurement; our unit-of-analysis case shows the same problem for latency.
+Position bias in model-based judges \citep{wang2023fair} motivates our balanced
+blind slots for human raters. For agents, the Agentic Benchmark Checklist
+\citep{zhu2025abc} shows that flaws in task and outcome validity can change
+measured performance substantially. The ladder in this paper complements these
+checklists: rather than auditing a benchmark's construction, it records which
+deployment claims a given body of evidence can support.
+
+\section{Limitations}
+
+The study used one machine, one operator and four models. The prompt sets were
+written by hand, the blind round had a single rater, and the replication covers
+a retrieval workload only. Historical matrix results were recorded before
+machine conditions were logged. The results therefore describe these
+checkpoints on this machine and do not support a general ranking. The ladder is
+derived from a single study and should be tested against others.
+
+\section{Conclusion}
+
+A local benchmark with enforced checks can establish that a checkpoint is the
+named file, that it runs on the target device, and what its latency and memory
+are on a stated workload. Our study provides no evidence beyond these. The choice of endpoint, grader and unit of analysis each changed a
+conclusion, and the defects found during the study are now caught by checks in
+an open harness that others can reuse. We recommend that benchmark reports state which rungs of
+the claim--evidence ladder their evidence supports.
+
+\bibliography{references}
+
+\end{document}

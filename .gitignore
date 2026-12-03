@@ -8,3 +8,7 @@ __pycache__/
 # Local replicated sessions contain raw observations; curate before committing.
 /results/replicated/
 /results/lfm3-study-20261029/
+
+# Paper preview: keep only the built PDF.
+/paper/aaai27-b2/preview/*
+!/paper/aaai27-b2/preview/main.pdf

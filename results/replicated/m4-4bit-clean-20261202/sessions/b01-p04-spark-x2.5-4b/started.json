@@ -1,0 +1,40 @@
+{
+  "block": 1,
+  "model_id": "spark-x2.5-4b",
+  "operator_condition": "clean",
+  "plan_id": "b7b851591120c465cde56b31c19f112fc6505496cbe8bfe3043dac5d81bba122",
+  "position": 4,
+  "pre_system": {
+    "cpu_speed_limit_pct": 100,
+    "load_1m": 4.8,
+    "low_power_mode": 0,
+    "mem_free_pct": 79,
+    "power": "ac",
+    "swap_used_gb": 0.0,
+    "top_cpu": [
+      {
+        "cpu_pct": 115.0,
+        "proc": "mediaanalysisd"
+      },
+      {
+        "cpu_pct": 93.2,
+        "proc": "routined"
+      },
+      {
+        "cpu_pct": 86.5,
+        "proc": "spotlightknowledged.updater"
+      },
+      {
+        "cpu_pct": 17.1,
+        "proc": "com.apple.DriverKit-AppleBCMWLAN"
+      },
+      {
+        "cpu_pct": 11.9,
+        "proc": "syspolicyd"
+      }
+    ]
+  },
+  "schema": 2,
+  "session_id": "929798194aa44828bd3c526e2abb71ff",
+  "started_utc": "2026-12-03T11:06:05.790339+00:00"
+}

@@ -72,7 +72,7 @@ third-party. That distinction goes in every table the row appears in.
 - **Prompt-token counts are per tokenizer.** Never present one model's token
   count as another's; never rank models by "prompt tokens".
 - **`bpw` and publisher are part of the checkpoint's identity.** They range
-  4.50–7.00 here. A third-party quant is labelled as one in every table it
+  4.50–8.53 here. A third-party quant is labelled as one in every table it
   appears in.
 - **Active parameters get stated for MoE**, next to decode tps, with the vendor
   label and (if computed) the config arithmetic marked as arithmetic.

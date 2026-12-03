@@ -1,0 +1,294 @@
+{
+  "model_id": "spark-x2.5-4b",
+  "model_name": "Spark-X2.5-4B",
+  "hf_repo": "abenzerps/Spark-X2.5-4B-MLX-4bit",
+  "checkpoint": "mlx-4bit",
+  "tier": "4bit",
+  "official": false,
+  "weights_gb": 2.32,
+  "bits_per_weight": 4.51,
+  "publisher": "third-party:abenzerps",
+  "params_total": 4.112,
+  "params_active": 4.112,
+  "run_id": "mlx-4bit-inproc",
+  "session_id": "f4eec994afc74234894c08915bef9d86",
+  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results",
+  "transport": "inproc",
+  "engine": "mlx_lm",
+  "model": "models/spark-x2.5-4b-4bit",
+  "host": "arm64 macOS 27.2.1 python 3.12.13",
+  "versions": {
+    "mlx": "0.32.4",
+    "mlx-lm": "0.32.2",
+    "mlx-optiq": null,
+    "transformers": "5.20.2"
+  },
+  "server_version": null,
+  "max_tokens": 512,
+  "template_kwargs": {
+    "enable_thinking": false
+  },
+  "temperature": 0.0,
+  "top_p": null,
+  "greedy": true,
+  "trials": 5,
+  "ttft_scope": "inproc: chat template + tokenize + prefill + first token; no transport",
+  "decode_min_tokens": 32,
+  "load_s": 0.61,
+  "load_peak_gb": 2.314,
+  "load_peak_gb_source": "mx_peak",
+  "base_url": null,
+  "runs_ok": 15,
+  "runs_failed": 0,
+  "reasoning_only_runs": 0,
+  "prompts": {
+    "short": {
+      "warmup_ok": true,
+      "kept_ok": 5,
+      "kept_expected": 5,
+      "prompt_tokens": 148,
+      "ttft_s": {
+        "median": 0.424,
+        "min": 0.4204,
+        "max": 0.4284,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 349.1,
+        "min": 345.5,
+        "max": 352.0,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 40.0,
+        "min": 39.1,
+        "max": 40.7,
+        "n": 5
+      },
+      "generation_tokens": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "n": 5
+      },
+      "peak_gb": {
+        "median": 2.566,
+        "min": 2.566,
+        "max": 2.566,
+        "n": 5
+      },
+      "wall_s": {
+        "median": 0.512,
+        "min": 0.509,
+        "max": 0.518,
+        "n": 5
+      },
+      "request_ttft_s": {
+        "median": 0.424,
+        "min": 0.4204,
+        "max": 0.4284,
+        "n": 5
+      },
+      "prep_s": {
+        "median": 0.0002,
+        "min": 0.0002,
+        "max": 0.0002,
+        "n": 5
+      },
+      "engine_ttft_s": {
+        "median": 0.4238,
+        "min": 0.4203,
+        "max": 0.4282,
+        "n": 5
+      },
+      "first_content_s": null,
+      "cached_prompt_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "decode_window_tps": null,
+      "decode_flagged": 5,
+      "spread_ratio": {
+        "ttft_s": 1.02,
+        "decode_tps": 1.04
+      }
+    },
+    "medium": {
+      "warmup_ok": true,
+      "kept_ok": 5,
+      "kept_expected": 5,
+      "prompt_tokens": 1073,
+      "ttft_s": {
+        "median": 2.8859,
+        "min": 2.8251,
+        "max": 2.9174,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 371.8,
+        "min": 367.8,
+        "max": 379.8,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 38.4,
+        "min": 38.3,
+        "max": 39.5,
+        "n": 5
+      },
+      "generation_tokens": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "n": 5
+      },
+      "peak_gb": {
+        "median": 3.053,
+        "min": 3.053,
+        "max": 3.053,
+        "n": 5
+      },
+      "wall_s": {
+        "median": 2.979,
+        "min": 2.918,
+        "max": 3.008,
+        "n": 5
+      },
+      "request_ttft_s": {
+        "median": 2.8859,
+        "min": 2.8251,
+        "max": 2.9174,
+        "n": 5
+      },
+      "prep_s": {
+        "median": 0.0002,
+        "min": 0.0002,
+        "max": 0.0002,
+        "n": 5
+      },
+      "engine_ttft_s": {
+        "median": 2.8858,
+        "min": 2.825,
+        "max": 2.9172,
+        "n": 5
+      },
+      "first_content_s": null,
+      "cached_prompt_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "decode_window_tps": null,
+      "decode_flagged": 5,
+      "spread_ratio": {
+        "ttft_s": 1.03,
+        "decode_tps": 1.03
+      }
+    },
+    "long": {
+      "warmup_ok": true,
+      "kept_ok": 5,
+      "kept_expected": 5,
+      "prompt_tokens": 8661,
+      "ttft_s": {
+        "median": 26.6787,
+        "min": 26.6651,
+        "max": 26.6807,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 324.6,
+        "min": 324.6,
+        "max": 324.8,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 34.7,
+        "min": 34.6,
+        "max": 34.8,
+        "n": 5
+      },
+      "generation_tokens": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "n": 5
+      },
+      "peak_gb": {
+        "median": 3.971,
+        "min": 3.971,
+        "max": 3.971,
+        "n": 5
+      },
+      "wall_s": {
+        "median": 26.78,
+        "min": 26.766,
+        "max": 26.782,
+        "n": 5
+      },
+      "request_ttft_s": {
+        "median": 26.6787,
+        "min": 26.6651,
+        "max": 26.6807,
+        "n": 5
+      },
+      "prep_s": {
+        "median": 0.0002,
+        "min": 0.0002,
+        "max": 0.0002,
+        "n": 5
+      },
+      "engine_ttft_s": {
+        "median": 26.6786,
+        "min": 26.6649,
+        "max": 26.6805,
+        "n": 5
+      },
+      "first_content_s": null,
+      "cached_prompt_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "decode_window_tps": null,
+      "decode_flagged": 5,
+      "spread_ratio": {
+        "ttft_s": 1.0,
+        "decode_tps": 1.01
+      }
+    }
+  },
+  "memory": {
+    "source": "mx_peak",
+    "sources_seen": [
+      "mx_peak"
+    ],
+    "unit": "GB, decimal (1e9 bytes)",
+    "method": "mx.get_peak_memory()",
+    "scope": "in-process MLX allocator (Metal buffers)",
+    "phase": "per-trial: reset before prompt prefill, read after generation",
+    "unavailable_rows": 0,
+    "weights_gb_is": "checkpoint file size, not runtime memory"
+  },
+  "condition": "clean",
+  "condition_caveats": [
+    "busy: spotlightknowledged 100%",
+    "busy: spotlightknowledged 100%, signpost_reporter 36%",
+    "busy: spotlightknowledged 48%",
+    "busy: spotlightknowledged 79%, signpost_reporter 19%",
+    "busy: spotlightknowledged 87%, launchd 22%",
+    "busy: spotlightknowledged 91%",
+    "busy: spotlightknowledged 94%",
+    "busy: spotlightknowledged 96%",
+    "busy: spotlightknowledged 96%, signpost_reporter 56%",
+    "busy: spotlightknowledged 99%",
+    "busy: spotlightknowledged 99%, signpost_reporter 33%"
+  ],
+  "outcome": "completed",
+  "publishable": true,
+  "non_publishable_reasons": []
+}

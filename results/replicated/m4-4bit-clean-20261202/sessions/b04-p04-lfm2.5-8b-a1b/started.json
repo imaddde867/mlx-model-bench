@@ -1,0 +1,24 @@
+{
+  "block": 4,
+  "model_id": "lfm2.5-8b-a1b",
+  "operator_condition": "clean",
+  "plan_id": "b7b851591120c465cde56b31c19f112fc6505496cbe8bfe3043dac5d81bba122",
+  "position": 4,
+  "pre_system": {
+    "cpu_speed_limit_pct": 100,
+    "load_1m": 1.64,
+    "low_power_mode": 0,
+    "mem_free_pct": 80,
+    "power": "ac",
+    "swap_used_gb": 0.0,
+    "top_cpu": [
+      {
+        "cpu_pct": 100.0,
+        "proc": "spotlightknowledged"
+      }
+    ]
+  },
+  "schema": 2,
+  "session_id": "38c0f72b29e146dbbbb7fbc209d16aad",
+  "started_utc": "2026-12-03T11:32:49.955505+00:00"
+}
