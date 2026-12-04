@@ -73,3 +73,18 @@ Run count: 2 models x 2 agents x 3 scenarios x 3 sessions = 36 runs.
 
 - 2026-12-04 (setup note, before any scored run): `uv sync` in AOB at `7f1c092` rewrote `uv.lock`: `git diff --stat uv.lock` = `1 file changed, 1 deletion(-)`, removing the duplicate `sktime>=0.30` requirement (the `sktime>=1.0.1` one stays). No resolved package version changed.
 - 2026-12-04, pre-run: condition recorded as loaded; CouchDB via OrbStack is part of the system under test and cannot be closed; other apps closed, mains power, low power mode off. AOB uv.lock modified by uv sync (diff stat recorded). MiniCPM5 Hub revision 8a9ad75 -> c8c072d, weight sha256 unchanged.
+- 2026-12-04, after round 1 (36 runs, committed as recorded in `32ec46a`): round 1 had two environment faults.
+  (a) The MCP servers got no CouchDB credentials. Stirrup starts them through the MCP stdio client, which passes only a default environment (PATH, HOME, ...), and AOB's `.env` was missing (setup step `cp .env.public .env`, `INSTRUCTIONS.md:57`, was not done). `iot` has no fallback credentials, so every `iot` call returned "the data source does not exist or is unreachable"; scenario 3 could not be passed by any agent. `wo` falls back to admin/password and worked.
+  (b) `mlx_lm.server` ran with an uncapped prompt cache. For MiniCPM5 it reached 10 sequences = 9.74 GB, then a Metal out-of-memory error killed the generation thread; the server kept answering 404 "generation thread died", so every later run in that session errored (13 of MiniCPM5's 18 runs, all three sessions).
+  Round 2 fixes only these two, with no other change: AOB `.env` created (below), and the server started with `--prompt-cache-size 1` for both models. Round 2 also adds a pre-run gate: scenario 3 is loaded and `asset_detail('MAIN', 'Chiller 6')` is called through AOB's own Stirrup MCP config (same stdio launch and default environment as the agent); the result is saved and the round aborts if it fails. Round 2 writes to `results/aob-pilot-r2/` and is the primary result; round 1 is reported as the environment-fault round. Blind rating sheets are generated per round with a per-round shuffle seed. LFM2.5's scenario-2 failures (correct value, no `finish` call before the 30-turn limit) are model behaviour and stay as they are.
+  `~/projects/AssetOpsBench/.env` (git-ignored by AOB), key omitted:
+  ```
+  COUCHDB_URL=http://localhost:5984
+  COUCHDB_USERNAME=admin
+  COUCHDB_PASSWORD=password
+  IOT_DBNAME=iot
+  WO_DBNAME=workorder
+  FAILURE_CODE_DBNAME=failure_code
+  TOKENROUTER_BASE_URL=http://127.0.0.1:8090/v1
+  TOKENROUTER_API_KEY=<placeholder, not a real key>
+  ```

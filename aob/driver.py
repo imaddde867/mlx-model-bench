@@ -186,7 +186,10 @@ class Server:
             raise SystemExit(f"{self.model.id}: weights missing at {self.path}; run setup")
         helptext = self.help_text()
         cmd = [str(VENV_PY), "-m", "mlx_lm.server", "--model", self.path,
-               "--host", "127.0.0.1", "--port", str(PORT)]
+               "--host", "127.0.0.1", "--port", str(PORT),
+               # round 2: one cached sequence; uncapped, MiniCPM5 hit Metal OOM in round 1
+               "--prompt-cache-size", "1"]
+        self.flags["prompt_cache_size"] = 1
         kwargs = dict(self.model.template_kwargs or {})
         if kwargs and "--chat-template-args" in helptext:
             cmd += ["--chat-template-args", json.dumps(kwargs)]
@@ -340,8 +343,28 @@ def stage_smoke(args):
     say("smoke done; read results/aob-pilot/smoke.json")
 
 
+def iot_gate():
+    """Load scenario 3 and call iot asset_detail through the agent's MCP launch path;
+    save the result and abort the round if it fails (see aob/PROTOCOL.md, round 2)."""
+    log = LOGS / "iot-gate.txt"
+    load_scenario("3", log)
+    res = run(["uv", "run", "python", ROOT / "aob" / "iot_gate.py"], cwd=AOB, env=aob_env(),
+              timeout=300, check=False)
+    lines = (res.stdout or "").strip().splitlines()
+    try:
+        doc = json.loads(lines[-1])
+    except (IndexError, ValueError):
+        doc = {"ok": False, "raw": (res.stdout or "")[-3000:]}
+    doc.update({"at": now(), "exit": res.returncode})
+    write_json(OUT / "iot_gate.json", doc)
+    if res.returncode != 0 or not doc.get("ok"):
+        raise SystemExit(f"iot gate failed; see {OUT / 'iot_gate.json'}")
+    say("iot gate passed")
+
+
 def stage_sessions(args):
     wait_http("http://localhost:5984/", 60, "CouchDB")
+    iot_gate()
     plan = schedule()
     write_json(OUT / "schedule.json", plan)
     for block in plan:
@@ -367,8 +390,8 @@ def stage_score(args):
         run(["uv", "run", "evaluate", "--trajectories", traj, "--scenarios", scen,
              "--scorer-default", "static_json", "--reports-dir", reports],
             cwd=AOB, env=aob_env(), log=LOGS / "score.txt")
-    run([sys.executable, ROOT / "aob" / "analyze.py"], cwd=ROOT, log=LOGS / "score.txt")
-    say("score done; read results/aob-pilot/summary.md")
+    run([sys.executable, ROOT / "aob" / "analyze.py", OUT], cwd=ROOT, log=LOGS / "score.txt")
+    say(f"score done; read {OUT / 'summary.md'}")
 
 
 def main(argv=None):
@@ -376,7 +399,12 @@ def main(argv=None):
     ap.add_argument("stage", choices=("setup", "smoke", "sessions", "score", "plan"))
     ap.add_argument("--model", help="smoke: one model id only")
     ap.add_argument("--session", help="sessions: one session only, e.g. s1")
+    ap.add_argument("--out", help=f"output directory (default {CONFIG['out']})")
     args = ap.parse_args(argv)
+    if args.out:
+        global OUT, LOGS
+        OUT = ROOT / args.out
+        LOGS = OUT / "logs"
     if args.stage == "plan":
         print(json.dumps(schedule(), indent=2))
         return

@@ -140,8 +140,11 @@ def verdicts(rows):
     return out
 
 
-def rating_sheet(rows, out, seed=20261204):
+def rating_sheet(rows, out, seed=None):
     sheet, key = out / "ratings_blind.csv", out / "ratings_key.json"
+    if seed is None:
+        # per-round seed: rounds share row order, so one seed would give identical keys
+        seed = 20261204 if out.name == "aob-pilot" else f"20261204-{out.name}"
     tool = [r for r in rows if r["agent"] == TOOL_AGENT]
     if sheet.exists() or not tool:
         return
