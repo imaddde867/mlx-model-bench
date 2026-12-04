@@ -1,0 +1,186 @@
+{
+  "run_id": "stirrup_no_code_1",
+  "scenario_id": "1",
+  "runner": "stirrup-agent",
+  "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+  "question": "During a site-level maintenance review, reliability engineers are separating work belonging to the primary plant from work recorded against other facilities. Please count how many work orders are logged at the main site, including every work order regardless of status, priority, or work type. Exclude any work order recorded against a different site. Return only the final count as a single integer. Do not include anything beyond this.",
+  "answer": "2",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "\n{\"answer\": \"0\"}",
+        "tool_calls": [],
+        "input_tokens": 21576,
+        "output_tokens": 167,
+        "duration_ms": 27697.341541999776
+      },
+      {
+        "index": 1,
+        "text": "\n",
+        "tool_calls": [
+          {
+            "name": "wo__list_workorders",
+            "input": {
+              "site_id": "MAIN"
+            },
+            "id": "4b88d735-81f2-48be-95f5-a1b002b30cf7",
+            "output": "{\n  \"site_id\": \"MAIN\",\n  \"status\": null,\n  \"labor_code\": null,\n  \"total\": 2,\n  \"work_orders\": [\n    {\n      \"wonum\": \"1000046\",\n      \"description\": \"Bearing wear failure mode on Pump 3 - corrective action\",\n      \"description_longdescription\": null,\n      \"siteid\": \"MAIN\",\n      \"orgid\": null,\n      \"assetnum\": \"PUMP3\",\n      \"location\": \"MAIN-PUMPHOUSE\",\n      \"status\": \"APPR\",\n      \"status_date\": null,\n      \"worktype\": \"CM\",\n      \"wopriority\": 1,\n      \"reportdate\": \"2020-05-02T10:45:00+00:00\",\n      \"reportedby\": \"AGENT.FMSR\",\n      \"failurecode\": \"BEARING-WEAR\",\n      \"parent\": null,\n      \"taskid\": null,\n      \"lead\": null,\n      \"jpnum\": null,\n      \"schedstart\": null,\n      \"schedfinish\": null,\n      \"targstartdate\": null,\n      \"targcompdate\": \"2020-05-03T12:00:00+00:00\",\n      \"actstart\": null,\n      \"actfinish\": null,\n      \"estlabhrs\": 6.0,\n      \"actlabhrs\": null,\n      \"estlabcost\": null,\n      \"actlabcost\": null,\n      \"estmatcost\": 320.0,\n      \"actmatcost\": null,\n      \"estservcost\": null,\n      \"actservcost\": null,\n      \"esttoolcost\": null,\n      \"acttoolcost\": null,\n      \"estatapprtotalcost\": null,\n      \"esttotalcost\": null,\n      \"acttotalcost\": null,\n      \"wplabor\": [\n        {\n          \"laborcode\": \"MECHTECH2\",\n          \"craft\": \"MECH\",\n          \"laborhrs\": 6.0,\n          \"startdate\": \"2020-05-03T07:00:00+00:00\"\n        }\n      ],\n      \"aob_source\": null,\n      \"aob_asset_class\": null,\n      \"_id\": \"wo:MAIN:1000046\",\n      \"dataset\": \"workorder\",\n      \"type\": \"workorder\"\n    },\n    {\n      \"wonum\": \"1000045\",\n      \"description\": \"Investigate anomaly on Chiller 6 condenser water flow\",\n      \"description_longdescription\": null,\n      \"siteid\": \"MAIN\",\n      \"orgid\": null,\n      \"assetnum\": \"CHILLER6\",\n      \"location\": \"MAIN-MECH-CH6\",\n      \"status\": \"WAPPR\",\n      \"status_date\": null,\n      \"worktype\": \"PdM\",\n      \"wopriority\": 2,\n      \"reportdate\": \"2020-04-28T09:15:00+00:00\",\n      \"reportedby\": \"AGENT.TSFM\",\n      \"failurecode\": null,\n      \"parent\": null,\n      \"taskid\": null,\n      \"lead\": null,\n      \"jpnum\": null,\n      \"schedstart\": null,\n      \"schedfinish\": null,\n      \"targstartdate\": \"2020-04-29T08:00:00+00:00\",\n      \"targcompdate\": \"2020-04-30T17:00:00+00:00\",\n      \"actstart\": null,\n      \"actfinish\": null,\n      \"estlabhrs\": 4.0,\n      \"actlabhrs\": null,\n      \"estlabcost\": null,\n      \"actlabcost\": null,\n      \"estmatcost\": null,\n      \"actmatcost\": null,\n      \"estservcost\": null,\n      \"actservcost\": null,\n      \"esttoolcost\": null,\n      \"acttoolcost\": null,\n      \"estatapprtotalcost\": null,\n      \"esttotalcost\": null,\n      \"acttotalcost\": null,\n      \"wplabor\": [\n        {\n          \"laborcode\": \"HVACTECH1\",\n          \"craft\": \"HVAC\",\n          \"laborhrs\": 4.0,\n          \"startdate\": \"2020-04-29T08:00:00+00:00\"\n        }\n      ],\n      \"aob_source\": null,\n      \"aob_asset_class\": null,\n      \"_id\": \"wo:MAIN:1000045\",\n      \"dataset\": \"workorder\",\n      \"type\": \"workorder\"\n    }\n  ],\n  \"message\": \"Found 2 work order(s).\"\n}",
+            "duration_ms": 81.87629099847982
+          }
+        ],
+        "input_tokens": 21596,
+        "output_tokens": 375,
+        "duration_ms": 6126.000291998935
+      },
+      {
+        "index": 2,
+        "text": "\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22654,
+        "output_tokens": 130,
+        "duration_ms": 3547.410540999408
+      },
+      {
+        "index": 3,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22672,
+        "output_tokens": 933,
+        "duration_ms": 15276.006416999735
+      },
+      {
+        "index": 4,
+        "text": "\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22690,
+        "output_tokens": 501,
+        "duration_ms": 8270.816415999434
+      },
+      {
+        "index": 5,
+        "text": "\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22708,
+        "output_tokens": 258,
+        "duration_ms": 4332.846166998934
+      },
+      {
+        "index": 6,
+        "text": "\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22726,
+        "output_tokens": 264,
+        "duration_ms": 4404.966041998705
+      },
+      {
+        "index": 7,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22744,
+        "output_tokens": 108,
+        "duration_ms": 1910.6791659978626
+      },
+      {
+        "index": 8,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22762,
+        "output_tokens": 125,
+        "duration_ms": 2169.5152500033146
+      },
+      {
+        "index": 9,
+        "text": "\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22780,
+        "output_tokens": 224,
+        "duration_ms": 3758.482291999826
+      },
+      {
+        "index": 10,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22821,
+        "output_tokens": 234,
+        "duration_ms": 4022.527124998305
+      },
+      {
+        "index": 11,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22862,
+        "output_tokens": 767,
+        "duration_ms": 12557.563750000554
+      },
+      {
+        "index": 12,
+        "text": "\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22903,
+        "output_tokens": 301,
+        "duration_ms": 5022.930291997909
+      },
+      {
+        "index": 13,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22944,
+        "output_tokens": 471,
+        "duration_ms": 7815.991457999189
+      },
+      {
+        "index": 14,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 22985,
+        "output_tokens": 1030,
+        "duration_ms": 16914.632208998228
+      },
+      {
+        "index": 15,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 23026,
+        "output_tokens": 274,
+        "duration_ms": 4651.967874997354
+      },
+      {
+        "index": 16,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 23067,
+        "output_tokens": 328,
+        "duration_ms": 5492.59795800026
+      },
+      {
+        "index": 17,
+        "text": "\n\n\\boxed{2}",
+        "tool_calls": [],
+        "input_tokens": 23108,
+        "output_tokens": 135,
+        "duration_ms": 2368.244291999872
+      },
+      {
+        "index": 18,
+        "text": "\n\n",
+        "tool_calls": [
+          {
+            "name": "finish",
+            "input": {
+              "answer": "2",
+              "reason": "Task completed: count of work orders at main site"
+            },
+            "id": "6d65b890-d2a5-4a7d-bb0d-30eb56a77249",
+            "output": "2",
+            "duration_ms": 0.09929199950420298
+          }
+        ],
+        "input_tokens": 23149,
+        "output_tokens": 611,
+        "duration_ms": 10054.734791003284
+      }
+    ],
+    "started_at": "2026-12-04T18:21:05.549329+00:00"
+  }
+}

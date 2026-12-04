@@ -71,4 +71,5 @@ Run count: 2 models x 2 agents x 3 scenarios x 3 sessions = 36 runs.
 
 ## Changes after the first scored run
 
-(none)
+- 2026-12-04 (setup note, before any scored run): `uv sync` in AOB at `7f1c092` rewrote `uv.lock`: `git diff --stat uv.lock` = `1 file changed, 1 deletion(-)`, removing the duplicate `sktime>=0.30` requirement (the `sktime>=1.0.1` one stays). No resolved package version changed.
+- 2026-12-04, pre-run: condition recorded as loaded; CouchDB via OrbStack is part of the system under test and cannot be closed; other apps closed, mains power, low power mode off. AOB uv.lock modified by uv sync (diff stat recorded). MiniCPM5 Hub revision 8a9ad75 -> c8c072d, weight sha256 unchanged.
