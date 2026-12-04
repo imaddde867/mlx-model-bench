@@ -50,6 +50,20 @@ Docker on the Mac. Claude Code runs natively, so it takes over execution.
 7. **Submit by 2026-12-07 18:00 Helsinki** (OpenReview closes Dec 8 13:59 Helsinki),
    whatever the pilot state.
 
+## Building the paper PDF
+The PDF builds only with the TinyTeX pdflatex: `/Library/TeX/texbin/pdflatex` fails with
+`mktexfmt: No such file or directory`. Copy `aaai2027.sty` and `aaai2027.bst` from the
+AAAI-27 Author Kit (https://aaai.org/authorkit27/) into `paper/aaai27-b2/` (never commit
+them), then:
+```
+cd paper/aaai27-b2 && export PATH=$HOME/Library/TinyTeX/bin/universal-darwin:$PATH && \
+pdflatex -interaction=nonstopmode -output-directory=preview main && \
+(cd preview && BIBINPUTS=.. BSTINPUTS=.. bibtex main) && \
+pdflatex -interaction=nonstopmode -output-directory=preview main && \
+pdflatex -interaction=nonstopmode -output-directory=preview main && \
+pdfinfo preview/main.pdf | grep Pages && pdffonts preview/main.pdf | grep -c "Type 3"
+```
+
 ## Rules
 - Mac only for runs. Commits as `imaddde867 <63160938+imaddde867@users.noreply.github.com>`,
   no co-author or tool-attribution lines. Branch + PR, never push `main`.

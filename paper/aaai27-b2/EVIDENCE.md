@@ -15,7 +15,7 @@ changes in the paper, change it here in the same commit.
 | OptiQ engine failure | 10.5 GiB request vs 8.88 GiB per-allocation limit | `P0.md` §"Verdicts" |
 | Complete-trial rule | warm-up + 5 kept trials | `bench.py` (`MIN_PUBLISHABLE_TRIALS`), commit `bd42da9` |
 | Blind slot check | warning at >= 1.0-point spread | `score_quality.py:131`, commit `956868d` |
-| Offline tests | 265 | `python3 -m unittest discover -s tests` (2026-12-02: 265 OK) |
+| Offline tests | 271 | `python3 -m unittest discover -s tests` (2026-12-04: 271 OK) |
 | Replicated design | 5 blocks x 4 models, fresh process, median of 5 session medians; two studies, reported separately | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md` (December, quoted); `results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md` (October) |
 | LFM long response | 12.604 s (October 12.632), 8,542 prompt / 290 generated tokens | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md`, main table |
 | Nemotron long response | 14.356 s (October 14.462), 8,369 prompt / 4 generated tokens | same file |
@@ -45,7 +45,7 @@ changes in the paper, change it here in the same commit.
 | Related work | 6 citations | `references.bib`; all six checked by web search 2026-12-02: HELM (TMLR 2023), MLPerf Inference (ISCA 2020), Madaan et al. (arXiv 2024), Miller (arXiv 2024), Wang et al. (ACL 2024, pp. 9440-9450), ABC (NeurIPS 2025 D&B) |
 | Figure 1 values | December session medians, e.g. LFM 1.926 / 3.245 / 12.604 s | `python3 paper/aaai27-b2/make_figure.py` (prints them); matches `REPLICATED_STUDY.md` |
 | LFM medium generated tokens | 189 | `REPLICATED_STUDY.md`, main table |
-| Ladder status column | 4-bit rows: met, met, partly met, not met x4 | `python3 evidence_card.py --all`; asserted in `tests/test_evidence_card.py` |
+| Ladder status column | 4-bit rows: met, met, partly met, not met x4; agent row "three-scenario pilot; tool agent 3/9 per model, no-tool baseline 0/9" | `python3 evidence_card.py --all` (agent rung reads `results/aob-pilot-r2/summary.json`); asserted in `tests/test_evidence_card.py` |
 | AOB scoring and reporting practice | strict exact-match `static_json` scorer; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |
 | CODS execution correlation | r = -0.13 public vs hidden execution | AOB README (verbatim) and arXiv 2605.08518 abstract |
 | CODS planning correlation | r = 0.69 ("public and private" scores) | arXiv 2605.08518 abstract, confirmed by two independent searches 2026-12-02 |
@@ -53,3 +53,18 @@ changes in the paper, change it here in the same commit.
 | Checkpoint size range | 1.43 to 9.02 GB | `registry.py` |
 | LFM P3 accuracy budget | 1,024 vs 256 tokens | `registry.py` (`p3_budget_x=4`), `run_p3.py` |
 | Template case model | Nemotron 4-bit (34 vs 27); Spark-X2.5 default on | `P0.md`, `AGENTS.md` |
+| AOB pilot setup | commit `7f1c092`; scenarios 1 to 3 (only ones with shipped ground truth); scenario 3 needs `iot` and `tsfm`; temperature 0; Stirrup `--no-code` vs `direct-llm`; 3 sessions, fresh server, counterbalanced; 900 s limit; 36 runs per round; unmodified `static_json` | `aob/PROTOCOL.md` §"Fixed setup", `aob/pilot.json`, `results/aob-pilot-r2/schedule.json` |
+| AOB checkpoints | LFM2.5 `mlx-4bit` vendor 4.58 bpw; MiniCPM5 `mlx-4bit` vendor 4.55 bpw | `aob/pilot.json`, `registry.py` |
+| AOB decision rules | rung counts only if all 3 sessions; agent reliability stays not met with 3 scenarios | `aob/PROTOCOL.md` §"Decision rules" |
+| AOB Table 2 cells | LFM2.5 pass 3/0/0, tools 3/3/0; MiniCPM5 pass 1/2/0, tools 1/2/0; baseline 0/9 each | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), per-session table |
+| AOB MiniCPM5 incomplete | 11: 3 scenario-3 tool timeouts, 3 other tool-agent errors, 5 baseline errors | `results/aob-pilot-r2/summary.json` (`rows[].status`) |
+| AOB round 1 faults | no CouchDB credentials (every `iot` call "the data source does not exist or is unreachable"); prompt cache 10 sequences = 9.74 GB, Metal OOM; 13 of 18 MiniCPM5 runs errored | `aob/PROTOCOL.md` §"Changes after the first scored run" (round-1 entry); `results/aob-pilot/summary.md` |
+| AOB round 2 changes | only the two fixes plus the IoT gate | `aob/PROTOCOL.md` (round-1 entry); `results/aob-pilot-r2/iot_gate.json` |
+| AOB timeout cascade | one scenario-3 timeout per MiniCPM5 session at ~53k tokens (prefill 49152/53037 interleaved with 510/514, then Metal "Insufficient Memory"); 8 of 11 incomplete runs follow a timeout | `aob/PROTOCOL.md` (round-2 entry); server logs `results/aob-pilot-r2/logs/minicpm5-2b-s*-server.txt` (git-ignored, local only); run order from `runs/*.json` `started` |
+| AOB post-hoc label | `not_measured_server_dead`: error, 404, <= 10 s, after a timeout in the same model session; 5 runs | `aob/analyze.py` (`label_server_dead`, reads `results/aob-pilot-r2/server_dead_evidence.json`: client 404 line and server access-log 404 lines per unfinished run, extracted once with `--extract-evidence`), `tests/test_aob.py`; `results/aob-pilot-r2/summary.md`, post-hoc line |
+| AOB stopping rule | no further rounds before submission, recorded after round 2 | `aob/PROTOCOL.md` (round-2 entry) |
+| AOB passes backed by tools | round 2: 6/6 passes with executed-tool check; round 1: 5/5; unsupported scores 0 in both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`); `results/aob-pilot/summary.md` |
+| AOB no-tool baseline | 0/18 in round 2, 13 completed (5 MiniCPM5 baseline errors) | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`); `summary.json` |
+| AOB LFM2.5 scenario 2 | answer `\boxed{1}` vs gold `1` in s1 to s3; no finish call; 30 turns | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_2.json`, `reports/_aggregate.json` |
+| AOB LFM2.5 scenario 3 | `CHILLER6` used after `iot__asset_ids` listed `Chiller 6`; `iot__materialize_iot` "is not a valid tool"; no `tsfm` call; 30 turns; answered observations 1, anomalies_found false in s1 to s3; gold 2876, true | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_3.json`, `s*/reports/_aggregate.json` (`details`) |
+| AOB device rung | LFM2.5 met, MiniCPM5 not met; agent reliability not met for both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), verdicts |
