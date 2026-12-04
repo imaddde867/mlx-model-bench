@@ -1,0 +1,120 @@
+"""AssetOpsBench pilot: schedule and analysis logic, no models or services."""
+
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "aob"))
+sys.path.insert(0, str(ROOT))
+
+import analyze
+import driver
+
+
+def traj(run_id, sid, answer, calls):
+    return {"run_id": run_id, "scenario_id": sid, "runner": "x", "model": "m",
+            "question": "q", "answer": answer,
+            "trajectory": {"turns": [{"index": 0, "text": "", "tool_calls": calls}]}}
+
+
+def write(path, doc):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc))
+
+
+def make_session(out, model, sess, runs):
+    """runs: list of (agent, sid, passed, calls, status)."""
+    folder = out / model / sess
+    results = []
+    for agent, sid, passed, calls, status in runs:
+        run_id = f"{agent}_{sid}"
+        write(folder / "runs" / f"{run_id}.json",
+              {"run_id": run_id, "agent": agent, "scenario": sid, "status": status,
+               "wall_s": 1.0, "before": {"warnings": []}, "after": {"warnings": []}})
+        if status == "done":
+            write(folder / "trajectories" / f"{run_id}.json", traj(run_id, sid, "2", calls))
+            results.append({"run_id": run_id, "score": {"passed": passed}})
+    write(folder / "reports" / "_aggregate.json", {"results": results})
+
+
+WO_OK = [{"name": "wo__list_workorders", "input": {}, "output": '{"count": 2}'}]
+WO_ERR = [{"name": "wo__list_workorders", "input": {}, "output": '{"error": "no db"}'}]
+
+
+class TestSchedule(unittest.TestCase):
+    def test_counterbalanced(self):
+        plan = driver.schedule()
+        self.assertEqual([p["session"] for p in plan], ["s1", "s2", "s3"])
+        self.assertNotEqual(plan[0]["models"], plan[1]["models"])
+        self.assertEqual(sorted(plan[1]["scenarios"]), ["1", "2", "3"])
+        firsts = {p["scenarios"][0] for p in plan}
+        self.assertEqual(firsts, {"1", "2", "3"})
+        self.assertNotEqual(plan[0]["agents"], plan[1]["agents"])
+
+
+class TestAnalysis(unittest.TestCase):
+    def test_is_error(self):
+        self.assertTrue(analyze.is_error(None))
+        self.assertTrue(analyze.is_error(""))
+        self.assertTrue(analyze.is_error('{"error": "x"}'))
+        self.assertTrue(analyze.is_error({"error": "x"}))
+        self.assertTrue(analyze.is_error("Error: boom"))
+        self.assertFalse(analyze.is_error('{"count": 2}'))
+        self.assertFalse(analyze.is_error("Chiller 6"))
+
+    def test_verdicts_and_unsupported(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for s in ("s1", "s2", "s3"):
+                make_session(out, "m1", s, [
+                    ("stirrup_no_code", "1", True, WO_OK, "done"),
+                    ("direct_llm", "1", s == "s2", [], "done"),
+                    ("stirrup_no_code", "2", True, WO_ERR, "done"),
+                    ("direct_llm", "2", False, [], "done"),
+                    ("stirrup_no_code", "3", False, WO_OK, "done" if s != "s3" else "timeout"),
+                    ("direct_llm", "3", False, [], "done"),
+                ])
+            rows = analyze.collect(out)
+            self.assertEqual(len(rows), 18)
+            v = analyze.verdicts(rows)["m1"]
+            self.assertFalse(v["device_rung_agent"])  # one timeout
+            self.assertEqual(v["timeouts_or_errors"], 1)
+            self.assertTrue(v["stability"]["stirrup_no_code/1"]["stable"])
+            self.assertFalse(v["stability"]["direct_llm/1"]["stable"])
+            runs = {u["run"]: u["why"] for u in v["unsupported_scores"]}
+            self.assertEqual(runs["s2/stirrup_no_code_1"], ["no-tool baseline also passed"])
+            self.assertIn("required tools not executed", runs["s1/stirrup_no_code_2"])
+            self.assertNotIn("s1/stirrup_no_code_1", runs)
+            # scenario 3 needs iot and tsfm too: wo alone is not enough
+            s3 = [r for r in rows if r["scenario"] == "3" and r["agent"] == "stirrup_no_code"]
+            self.assertTrue(all(r["tools_executed"] is False for r in s3))
+
+    def test_blind_sheet_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            make_session(out, "m1", "s1", [("stirrup_no_code", "1", True, WO_OK, "done"),
+                                           ("stirrup_no_code", "2", False, WO_OK, "done")])
+            rows = analyze.collect(out)
+            analyze.rating_sheet(rows, out)
+            text = (out / "ratings_blind.csv").read_text()
+            self.assertNotIn("m1", text)
+            with open(out / "ratings_blind.csv") as fh:
+                items = list(csv.DictReader(fh))
+            for it in items:
+                it["effort"] = "1"
+            with open(out / "ratings_blind.csv", "w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(items[0].keys()))
+                w.writeheader()
+                w.writerows(items)
+            rated = analyze.ratings(out)
+            self.assertEqual(sorted(rated.values()), [1, 1])
+            md = analyze.markdown(rows, analyze.verdicts(rows), rated)
+            self.assertIn("Correction effort", md)
+
+
+if __name__ == "__main__":
+    unittest.main()

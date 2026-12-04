@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Summarize the AssetOpsBench pilot against the pre-registered rules.
+
+Reads, per model and session, results/aob-pilot/<model>/<session>/:
+  runs/<run_id>.json           driver record (status, wall time, snapshots)
+  trajectories/<run_id>.json   AOB trajectory (tool calls and outputs)
+  reports/_aggregate.json      AOB static_json evaluation (passed per run)
+Writes summary.json, summary.md and, once, a blinded correction-effort sheet
+(ratings_blind.csv + ratings_key.json). Fill the `effort` column (0-3, see
+aob/PROTOCOL.md) and rerun to include the ratings. Stdlib only.
+"""
+
+import csv
+import json
+import random
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = json.loads((ROOT / "aob" / "pilot.json").read_text())
+TOOL_AGENT = "stirrup_no_code"
+SKIP_DIRS = {"logs", "smoke"}
+
+
+def load(path):
+    return json.loads(Path(path).read_text())
+
+
+def is_error(output):
+    """A tool result counts as an error when the server says so, or is empty."""
+    if output is None:
+        return True
+    if isinstance(output, dict):
+        return bool(output.get("error")) or output.get("isError") is True
+    text = str(output).strip()
+    if not text:
+        return True
+    head = text[:200].lower()
+    if head.startswith("error") or '"error"' in head or "'error'" in head:
+        return True
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        return False
+    return isinstance(doc, dict) and bool(doc.get("error"))
+
+
+def tool_calls(traj):
+    turns = ((traj or {}).get("trajectory") or {}).get("turns") or []
+    return [tc for t in turns for tc in (t.get("tool_calls") or [])]
+
+
+def servers_ok(calls):
+    ok = set()
+    for tc in calls:
+        name = tc.get("name") or ""
+        if "__" in name and not is_error(tc.get("output")):
+            ok.add(name.split("__", 1)[0])
+    return ok
+
+
+def passed_by_run(report_path):
+    if not report_path.exists():
+        return {}
+    rep = load(report_path)
+    return {r.get("run_id"): bool((r.get("score") or {}).get("passed"))
+            for r in rep.get("results", [])}
+
+
+def collect(out):
+    rows = []
+    for model_dir in sorted(p for p in out.iterdir() if p.is_dir() and p.name not in SKIP_DIRS):
+        for sess in sorted(p for p in model_dir.iterdir() if p.is_dir()):
+            passed = passed_by_run(sess / "reports" / "_aggregate.json")
+            for rec_path in sorted((sess / "runs").glob("*.json")):
+                rec = load(rec_path)
+                traj_path = sess / "trajectories" / f"{rec['run_id']}.json"
+                traj = load(traj_path) if traj_path.exists() else None
+                calls = tool_calls(traj)
+                req = set(CONFIG["required_servers"][rec["scenario"]])
+                ok = servers_ok(calls)
+                warn = sorted(set((rec.get("before") or {}).get("warnings") or [])
+                              | set((rec.get("after") or {}).get("warnings") or []))
+                is_tool = rec["agent"] == TOOL_AGENT
+                rows.append({
+                    "model": model_dir.name, "session": sess.name, "agent": rec["agent"],
+                    "scenario": rec["scenario"], "run_id": rec["run_id"], "status": rec.get("status"),
+                    "wall_s": rec.get("wall_s"),
+                    # a run with no evaluated trajectory did not pass
+                    "passed": passed.get(rec["run_id"], False),
+                    "answer": (traj or {}).get("answer"), "tool_calls": len(calls),
+                    "servers_ok": sorted(ok), "required": sorted(req),
+                    "tools_executed": (req <= ok) if is_tool else None,
+                    "warnings": warn,
+                })
+    return rows
+
+
+def verdicts(rows):
+    out = {}
+    for model in sorted({r["model"] for r in rows}):
+        mine = [r for r in rows if r["model"] == model]
+        tool = [r for r in mine if r["agent"] == TOOL_AGENT]
+        sessions = sorted({r["session"] for r in mine})
+        device = bool(tool) and all(r["status"] == "done" and r["tool_calls"] > 0 for r in tool)
+        stability = {}
+        for agent in sorted({r["agent"] for r in mine}):
+            for sid in sorted({r["scenario"] for r in mine}):
+                vals = [r["passed"] for r in sorted(mine, key=lambda x: x["session"])
+                        if r["agent"] == agent and r["scenario"] == sid]
+                stability[f"{agent}/{sid}"] = {
+                    "passed": vals, "stable": len(set(vals)) == 1 and len(vals) == len(sessions)}
+        unsupported = []
+        for r in tool:
+            if not r["passed"]:
+                continue
+            base = [b for b in mine if b["agent"] != TOOL_AGENT and b["session"] == r["session"]
+                    and b["scenario"] == r["scenario"]]
+            why = []
+            if not r["tools_executed"]:
+                why.append("required tools not executed")
+            if any(b["passed"] for b in base):
+                why.append("no-tool baseline also passed")
+            if why:
+                unsupported.append({"run": f"{r['session']}/{r['run_id']}", "why": why})
+        out[model] = {
+            "sessions": sessions,
+            "runs": len(mine),
+            "device_rung_agent": device,
+            "stability": stability,
+            "unsupported_scores": unsupported,
+            "tool_agent_passes": sum(1 for r in tool if r["passed"]),
+            "tool_agent_runs": len(tool),
+            "tool_agent_executed": sum(1 for r in tool if r["tools_executed"]),
+            "baseline_passes": sum(1 for r in mine if r["agent"] != TOOL_AGENT and r["passed"]),
+            "baseline_runs": len(mine) - len(tool),
+            "timeouts_or_errors": sum(1 for r in mine if r["status"] != "done"),
+            "runs_with_warnings": sum(1 for r in mine if r["warnings"]),
+        }
+    return out
+
+
+def rating_sheet(rows, out, seed=20261204):
+    sheet, key = out / "ratings_blind.csv", out / "ratings_key.json"
+    tool = [r for r in rows if r["agent"] == TOOL_AGENT]
+    if sheet.exists() or not tool:
+        return
+    order = list(range(len(tool)))
+    random.Random(seed).shuffle(order)
+    mapping = {}
+    with open(sheet, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["item", "scenario", "answer", "tool_calls", "servers_ok", "effort", "note"])
+        for n, i in enumerate(order, 1):
+            r = tool[i]
+            item = f"item{n:02d}"
+            mapping[item] = f"{r['model']}/{r['session']}/{r['run_id']}"
+            w.writerow([item, r["scenario"], (r["answer"] or "")[:400], r["tool_calls"],
+                        " ".join(r["servers_ok"]), "", ""])
+    key.write_text(json.dumps(mapping, indent=2) + "\n")
+
+
+def ratings(out):
+    sheet, key = out / "ratings_blind.csv", out / "ratings_key.json"
+    if not (sheet.exists() and key.exists()):
+        return {}
+    mapping = load(key)
+    got = {}
+    with open(sheet) as fh:
+        for row in csv.DictReader(fh):
+            if (row.get("effort") or "").strip() in ("0", "1", "2", "3"):
+                got[mapping[row["item"]]] = int(row["effort"])
+    return got
+
+
+def markdown(rows, v, rated):
+    sessions = sorted({r["session"] for r in rows})
+    lines = ["# AssetOpsBench pilot summary", "",
+             ("Generated by `aob/analyze.py` from the run records. Pass = AOB static_json "
+              "`passed`. Tools = every required MCP server returned a non-error result "
+              "(tool agent only)."), "",
+             "| Model | Agent | Scenario | " + " | ".join(f"{s} pass" for s in sessions)
+             + " | " + " | ".join(f"{s} tools" for s in sessions) + " |",
+             "|---|---|---|" + "---|" * (2 * len(sessions))]
+    fmt = {True: "yes", False: "no", None: "-"}
+    for model in sorted({r["model"] for r in rows}):
+        for agent in sorted({r["agent"] for r in rows}):
+            for sid in sorted({r["scenario"] for r in rows}):
+                cell = {r["session"]: r for r in rows
+                        if r["model"] == model and r["agent"] == agent and r["scenario"] == sid}
+                if not cell:
+                    continue
+                p = [fmt[cell[s]["passed"]] if s in cell else "missing" for s in sessions]
+                t = [fmt[cell[s]["tools_executed"]] if s in cell else "missing" for s in sessions]
+                lines.append(f"| {model} | {agent} | {sid} | " + " | ".join(p)
+                             + " | " + " | ".join(t) + " |")
+    lines += ["", "## Verdicts", ""]
+    for model, d in v.items():
+        unstable = sum(1 for c in d["stability"].values() if not c["stable"])
+        lines.append(
+            f"- **{model}**: device rung (agent) {'met' if d['device_rung_agent'] else 'not met'}; "
+            f"tool agent passed {d['tool_agent_passes']}/{d['tool_agent_runs']} "
+            f"(required tools executed in {d['tool_agent_executed']}/{d['tool_agent_runs']}); "
+            f"no-tool baseline passed {d['baseline_passes']}/{d['baseline_runs']}; "
+            f"unstable cells {unstable}/{len(d['stability'])}; "
+            f"unsupported scores {len(d['unsupported_scores'])}; "
+            f"timeouts or errors {d['timeouts_or_errors']}; "
+            f"runs with condition warnings {d['runs_with_warnings']}/{d['runs']}.")
+        for u in d["unsupported_scores"]:
+            lines.append(f"  - unsupported: {u['run']} ({'; '.join(u['why'])})")
+    if rated:
+        lines += ["", "## Correction effort (blinded, one rater)", ""]
+        for model in sorted({k.split('/')[0] for k in rated}):
+            vals = [e for k, e in rated.items() if k.startswith(model + "/")]
+            lines.append(f"- {model}: n={len(vals)}, "
+                         + ", ".join(f"{e}: {vals.count(e)}" for e in range(4)))
+    return "\n".join(lines) + "\n"
+
+
+def main(out=None):
+    out = Path(out) if out else ROOT / CONFIG["out"]
+    rows = collect(out)
+    if not rows:
+        sys.exit(f"no run records under {out}")
+    v = verdicts(rows)
+    rating_sheet(rows, out)
+    rated = ratings(out)
+    (out / "summary.json").write_text(json.dumps(
+        {"rows": rows, "verdicts": v, "effort": rated}, indent=2, sort_keys=True) + "\n")
+    (out / "summary.md").write_text(markdown(rows, v, rated))
+    print((out / "summary.md").read_text())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
