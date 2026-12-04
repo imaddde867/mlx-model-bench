@@ -5,6 +5,8 @@ Reads, per model and session, results/aob-pilot/<model>/<session>/:
   runs/<run_id>.json           driver record (status, wall time, snapshots)
   trajectories/<run_id>.json   AOB trajectory (tool calls and outputs)
   reports/_aggregate.json      AOB static_json evaluation (passed per run)
+Post-hoc 404 evidence comes from the committed server_dead_evidence.json, built
+once from the git-ignored logs/ with --extract-evidence.
 Writes summary.json, summary.md and, once, a blinded correction-effort sheet
 (ratings_blind.csv + ratings_key.json). Fill the `effort` column (0-3, see
 aob/PROTOCOL.md) and rerun to include the ratings. Stdlib only.
@@ -13,7 +15,9 @@ aob/PROTOCOL.md) and rerun to include the ratings. Stdlib only.
 import csv
 import json
 import random
+import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +26,8 @@ TOOL_AGENT = "stirrup_no_code"
 SKIP_DIRS = {"logs", "smoke"}
 SERVER_DEAD = "not_measured_server_dead"  # post hoc, after round 2 (aob/PROTOCOL.md)
 DEAD_WITHIN_S = 10
+EVIDENCE = "server_dead_evidence.json"
+ACCESS_404 = re.compile(r'\[(\d{2}/\w{3}/\d{4} \d{2}:\d{2}:\d{2})\] "POST [^"]*" 404')
 
 
 def load(path):
@@ -71,6 +77,7 @@ def passed_by_run(report_path):
 
 def collect(out):
     rows = []
+    ev = load(out / EVIDENCE) if (out / EVIDENCE).exists() else {}
     for model_dir in sorted(p for p in out.iterdir() if p.is_dir() and p.name not in SKIP_DIRS):
         for sess in sorted(p for p in model_dir.iterdir() if p.is_dir()):
             passed = passed_by_run(sess / "reports" / "_aggregate.json")
@@ -88,7 +95,8 @@ def collect(out):
                     "model": model_dir.name, "session": sess.name, "agent": rec["agent"],
                     "scenario": rec["scenario"], "run_id": rec["run_id"], "status": rec.get("status"),
                     "wall_s": rec.get("wall_s"), "started": rec.get("started"),
-                    "log_404": got_404(out / "logs" / f"{model_dir.name}-{sess.name}-{rec['run_id']}.txt"),
+                    "log_404": "Error code: 404" in ((ev.get(f"{model_dir.name}/{sess.name}/{rec['run_id']}")
+                                                     or {}).get("client_line") or ""),
                     # a run with no evaluated trajectory did not pass
                     "passed": passed.get(rec["run_id"], False),
                     "answer": (traj or {}).get("answer"), "tool_calls": len(calls),
@@ -100,9 +108,35 @@ def collect(out):
     return rows
 
 
-def got_404(log):
-    """The client log (git-ignored) holds the server's reply; absent log = no evidence."""
-    return log.exists() and "Error code: 404" in log.read_text(errors="replace")
+def extract_evidence(out):
+    """Per run that did not finish (error or timeout): the client's 404 line (client logs carry no timestamps) and the
+    server access-log 404 lines inside the run's started..ended window (server local
+    time, converted to UTC with this machine's zone). Reads the git-ignored logs/."""
+    logs, ev = out / "logs", {}
+    for rec_path in sorted(out.glob("*/*/runs/*.json")):
+        rec = load(rec_path)
+        if rec.get("status") == "done":
+            continue
+        model, sess = rec_path.parts[-4], rec_path.parts[-3]
+        client = logs / f"{model}-{sess}-{rec['run_id']}.txt"
+        line = next((l.strip() for l in client.read_text(errors="replace").splitlines()
+                     if "Error code: 404" in l), None) if client.exists() else None
+        lo = datetime.fromisoformat(rec["started"])
+        hi = datetime.fromisoformat(rec["ended"])
+        hits = []
+        server = logs / f"{model}-{sess}-server.txt"
+        for l in (server.read_text(errors="replace").splitlines() if server.exists() else []):
+            m = ACCESS_404.search(l)
+            if m:
+                at = datetime.strptime(m.group(1), "%d/%b/%Y %H:%M:%S").astimezone().astimezone(timezone.utc)
+                if lo <= at <= hi:  # 1 s resolution: a boundary hit can be a neighbour's
+                    hits.append({"line": l.strip(), "at_utc": at.isoformat()})
+        ev[f"{model}/{sess}/{rec['run_id']}"] = {
+            "client_log": f"logs/{client.name}", "client_line": line,
+            "server_log": f"logs/{server.name}", "server_404": hits,
+            "started": rec["started"], "ended": rec["ended"], "wall_s": rec.get("wall_s")}
+    (out / EVIDENCE).write_text(json.dumps(ev, indent=2, sort_keys=True) + "\n")
+    return ev
 
 
 def label_server_dead(rows):
@@ -276,4 +310,7 @@ def main(out=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    args = [a for a in sys.argv[1:] if a != "--extract-evidence"]
+    if "--extract-evidence" in sys.argv:
+        extract_evidence(Path(args[0]) if args else ROOT / CONFIG["out"])
+    main(args[0] if args else None)

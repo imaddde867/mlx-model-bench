@@ -2,9 +2,11 @@
 
 import csv
 import json
+import shutil
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,10 +110,20 @@ class TestAnalysis(unittest.TestCase):
                 agent, sid = run_id.rsplit("_", 1)
                 write(runs / f"{run_id}.json",
                       {"run_id": run_id, "agent": agent, "scenario": sid, "status": status,
-                       "wall_s": wall, "started": f"2026-12-04T20:0{n}:00+00:00"})
+                       "wall_s": wall, "started": f"2026-12-04T20:0{n}:00+00:00",
+                       "ended": f"2026-12-04T20:0{n}:30+00:00"})
                 log = out / "logs" / f"m1-s1-{run_id}.txt"
                 log.parent.mkdir(exist_ok=True)
                 log.write_text("openai.NotFoundError: Error code: 404 - {}" if has_404 else "x")
+            # server access log is in local time; one 404 inside stirrup_no_code_1's window
+            local = datetime(2026, 12, 4, 20, 3, 10, tzinfo=timezone.utc).astimezone()
+            (out / "logs" / "m1-s1-server.txt").write_text(
+                f'127.0.0.1 - - [{local:%d/%b/%Y %H:%M:%S}] "POST /v1/chat/completions HTTP/1.1" 404 -\n')
+            ev = analyze.extract_evidence(out)
+            self.assertEqual(len(ev), 5)  # errors and the timeout, not the done run
+            self.assertEqual([h["at_utc"] for h in ev["m1/s1/stirrup_no_code_1"]["server_404"]],
+                             ["2026-12-04T20:03:10+00:00"])
+            shutil.rmtree(out / "logs")  # labels must come from the committed evidence file
             rows = analyze.collect(out)
             labelled = {r["run_id"] for r in rows if r["post_hoc"] == analyze.SERVER_DEAD}
             self.assertEqual(labelled, {"stirrup_no_code_1"})
