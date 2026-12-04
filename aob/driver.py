@@ -137,7 +137,9 @@ def stage_setup(args):
         run(["git", "clone", CONFIG["aob_repo"], AOB], log=log)
     run(["git", "-C", AOB, "fetch", "origin"], log=log)
     run(["git", "-C", AOB, "checkout", "--detach", CONFIG["aob_commit"]], log=log)
-    run(["uv", "sync"], cwd=AOB, log=log)
+    # AOB pins litellm 1.94.0, which builds from source here and needs a Rust
+    # toolchain. Select stable for this process only; the global rustup default is untouched.
+    run(["uv", "sync"], cwd=AOB, env={**os.environ, "RUSTUP_TOOLCHAIN": "stable"}, log=log)
     run(["docker", "compose", "-f", "src/couchdb/docker-compose.yaml", "up", "-d"], cwd=AOB, log=log)
     wait_http("http://localhost:5984/", 300, "CouchDB")
     if not VENV_PY.exists():
@@ -155,6 +157,7 @@ def stage_setup(args):
         "chip": out_of(["sysctl", "-n", "machdep.cpu.brand_string"]),
         "ram_bytes": out_of(["sysctl", "-n", "hw.memsize"]),
         "uv": out_of(["uv", "--version"]),
+        "aob_build_note": "litellm built from source with RUSTUP_TOOLCHAIN=stable",
         "docker": out_of(["docker", "version", "--format", "{{.Server.Version}}"]),
         "mlx_versions": out_of([str(VENV_PY), "-c",
                                 "import mlx.core as m, mlx_lm; print(m.__version__, mlx_lm.__version__)"]),
