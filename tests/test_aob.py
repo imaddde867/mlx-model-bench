@@ -154,6 +154,21 @@ class TestAnalysis(unittest.TestCase):
             md = analyze.markdown(rows, analyze.verdicts(rows), rated)
             self.assertIn("Correction effort", md)
 
+    def test_effort_split_completed_incomplete(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            make_session(out, "m1", "s1", [("stirrup_no_code", "1", True, WO_OK, "done"),
+                                           ("stirrup_no_code", "2", False, WO_OK, "done"),
+                                           ("stirrup_no_code", "3", False, [], "timeout")])
+            rows = analyze.collect(out)
+            rated = {"m1/s1/stirrup_no_code_1": 0, "m1/s1/stirrup_no_code_2": 2,
+                     "m1/s1/stirrup_no_code_3": 3}
+            self.assertEqual(analyze.effort_summary(rows, rated),
+                             {"m1": {"completed": [1, 0, 1, 0], "incomplete": [0, 0, 0, 1]}})
+            md = analyze.markdown(rows, analyze.verdicts(rows), rated)
+            self.assertIn("m1, completed runs: n=2, 0: 1, 1: 0, 2: 1, 3: 0", md)
+            self.assertIn("m1, incomplete runs: n=1, 0: 0, 1: 0, 2: 0, 3: 1", md)
+
 
 if __name__ == "__main__":
     unittest.main()

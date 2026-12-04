@@ -1,5 +1,6 @@
 {
   "effort": {},
+  "effort_summary": {},
   "rows": [
     {
       "agent": "direct_llm",
@@ -19,6 +20,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 11.3,
       "warnings": [
         "busy: python 23%",
@@ -43,6 +45,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 13.9,
       "warnings": [
         "busy: OrbStack Helper 49%",
@@ -70,6 +73,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 10.5,
       "warnings": [
         "busy: OrbStack Helper 228%, mediaanalysisd 47%",
@@ -97,6 +101,7 @@
       "status": "done",
       "tool_calls": 2,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 282.2,
       "warnings": [
         "busy: OrbStack Helper 55%, mediaanalysisd 38%, WindowServer 34%, python 17%",
@@ -124,6 +129,7 @@
       "status": "done",
       "tool_calls": 1,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 336.7,
       "warnings": [
         "busy: OrbStack Helper 42%",
@@ -154,6 +160,7 @@
       "status": "done",
       "tool_calls": 4,
       "tools_executed": false,
+      "trajectory": true,
       "wall_s": 860.4,
       "warnings": [
         "busy: OrbStack Helper 261%, mediaanalysisd 90%",
@@ -179,6 +186,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 10.9,
       "warnings": [
         "busy: ControlCenter 21%, python 21%, WindowServer 16%",
@@ -204,6 +212,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 13.1,
       "warnings": [
         "busy: mediaanalysisd 44%, python 40%, OrbStack Helper 26%",
@@ -231,6 +240,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 10.3,
       "warnings": [
         "busy: OrbStack Helper 206%, mediaanalysisd 100%",
@@ -258,6 +268,7 @@
       "status": "done",
       "tool_calls": 2,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 257.1,
       "warnings": [
         "busy: OrbStack Helper 51%",
@@ -285,6 +296,7 @@
       "status": "done",
       "tool_calls": 1,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 360.2,
       "warnings": [
         "busy: OrbStack Helper 42%",
@@ -315,6 +327,7 @@
       "status": "done",
       "tool_calls": 4,
       "tools_executed": false,
+      "trajectory": true,
       "wall_s": 855.8,
       "warnings": [
         "busy: OrbStack Helper 242%, mediaanalysisd 91%",
@@ -340,6 +353,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 10.8,
       "warnings": [
         "busy: OrbStack Helper 32%",
@@ -365,6 +379,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 13.7,
       "warnings": [
         "busy: mediaanalysisd 75%, OrbStack Helper 54%",
@@ -392,6 +407,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 10.3,
       "warnings": [
         "busy: OrbStack Helper 240%, mediaanalysisd 92%",
@@ -420,6 +436,7 @@
       "status": "done",
       "tool_calls": 2,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 257.5,
       "warnings": [
         "busy: OrbStack Helper 53%",
@@ -447,6 +464,7 @@
       "status": "done",
       "tool_calls": 1,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 335.1,
       "warnings": [
         "busy: OrbStack Helper 22%",
@@ -476,6 +494,7 @@
       "status": "done",
       "tool_calls": 4,
       "tools_executed": false,
+      "trajectory": true,
       "wall_s": 882.8,
       "warnings": [
         "busy: OrbStack Helper 272%, mediaanalysisd 52%",
@@ -501,6 +520,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 2.2,
       "warnings": [
         "busy: OrbStack Helper 36%",
@@ -526,6 +546,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 3.1,
       "warnings": [
         "busy: OrbStack Helper 37%",
@@ -553,6 +574,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": false,
       "wall_s": 85.8,
       "warnings": [
         "busy: OrbStack Helper 277%, mediaanalysisd 31%",
@@ -582,6 +604,7 @@
       "status": "done",
       "tool_calls": 5,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 71.4,
       "warnings": [
         "busy: OrbStack Helper 49%",
@@ -608,6 +631,7 @@
       "status": "done",
       "tool_calls": 49,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 191.9,
       "warnings": [
         "busy: mediaanalysisd 122%, OrbStack Helper 22%",
@@ -635,6 +659,7 @@
       "status": "timeout",
       "tool_calls": 0,
       "tools_executed": false,
+      "trajectory": false,
       "wall_s": 900.0,
       "warnings": [
         "busy: OrbStack Helper 258%, mediaanalysisd 100%",
@@ -660,6 +685,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": false,
       "wall_s": 86.3,
       "warnings": [
         "busy: OrbStack Helper 57%, launchd 29%",
@@ -686,6 +712,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 1.7,
       "warnings": [
         "busy: OrbStack Helper 32%",
@@ -713,6 +740,7 @@
       "status": "done",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": true,
       "wall_s": 3.6,
       "warnings": [
         "busy: OrbStack Helper 204%, mediaanalysisd 86%",
@@ -737,6 +765,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": false,
+      "trajectory": false,
       "wall_s": 7.5,
       "warnings": [
         "busy: OrbStack Helper 40%",
@@ -764,6 +793,7 @@
       "status": "done",
       "tool_calls": 11,
       "tools_executed": true,
+      "trajectory": true,
       "wall_s": 86.7,
       "warnings": [
         "busy: mediaanalysisd 116%, OrbStack Helper 48%",
@@ -791,6 +821,7 @@
       "status": "timeout",
       "tool_calls": 0,
       "tools_executed": false,
+      "trajectory": false,
       "wall_s": 900.0,
       "warnings": [
         "busy: OrbStack Helper 236%, mediaanalysisd 100%",
@@ -816,6 +847,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": false,
       "wall_s": 1.1,
       "warnings": [
         "busy: OrbStack Helper 23%",
@@ -840,6 +872,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": false,
       "wall_s": 1.1,
       "warnings": [
         "swap in use: 2.042 GB (the model may be paging)"
@@ -865,6 +898,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": null,
+      "trajectory": false,
       "wall_s": 89.3,
       "warnings": [
         "busy: OrbStack Helper 276%, mediaanalysisd 39%",
@@ -890,6 +924,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": false,
+      "trajectory": false,
       "wall_s": 7.5,
       "warnings": [
         "busy: OrbStack Helper 20%",
@@ -915,6 +950,7 @@
       "status": "error",
       "tool_calls": 0,
       "tools_executed": false,
+      "trajectory": false,
       "wall_s": 6.7,
       "warnings": [
         "busy: mediaanalysisd 109%, OrbStack Helper 27%",
@@ -942,6 +978,7 @@
       "status": "timeout",
       "tool_calls": 0,
       "tools_executed": false,
+      "trajectory": false,
       "wall_s": 900.0,
       "warnings": [
         "busy: OrbStack Helper 262%",

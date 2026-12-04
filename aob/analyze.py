@@ -99,7 +99,8 @@ def collect(out):
                                                      or {}).get("client_line") or ""),
                     # a run with no evaluated trajectory did not pass
                     "passed": passed.get(rec["run_id"], False),
-                    "answer": (traj or {}).get("answer"), "tool_calls": len(calls),
+                    "answer": (traj or {}).get("answer"), "trajectory": traj is not None,
+                    "tool_calls": len(calls),
                     "servers_ok": sorted(ok), "required": sorted(req),
                     "tools_executed": (req <= ok) if is_tool else None,
                     "warnings": warn,
@@ -204,11 +205,15 @@ def verdicts(rows):
     return out
 
 
+def sheet_seed(out):
+    # per-round seed: rounds share row order, so one seed would give identical keys
+    return 20261204 if out.name == "aob-pilot" else f"20261204-{out.name}"
+
+
 def rating_sheet(rows, out, seed=None):
     sheet, key = out / "ratings_blind.csv", out / "ratings_key.json"
     if seed is None:
-        # per-round seed: rounds share row order, so one seed would give identical keys
-        seed = 20261204 if out.name == "aob-pilot" else f"20261204-{out.name}"
+        seed = sheet_seed(out)
     tool = [r for r in rows if r["agent"] == TOOL_AGENT]
     if sheet.exists() or not tool:
         return
@@ -238,6 +243,17 @@ def ratings(out):
             if (row.get("effort") or "").strip() in ("0", "1", "2", "3"):
                 got[mapping[row["item"]]] = int(row["effort"])
     return got
+
+
+def effort_summary(rows, rated):
+    """Per model: effort counts over completed runs (trajectory recorded) and,
+    separately, over incomplete runs (aob/PROTOCOL.md, 2026-12-05)."""
+    done = {f"{r['model']}/{r['session']}/{r['run_id']}": r["trajectory"] for r in rows}
+    out = {}
+    for k, e in rated.items():
+        part = out.setdefault(k.split("/")[0], {"completed": [0] * 4, "incomplete": [0] * 4})
+        part["completed" if done[k] else "incomplete"][e] += 1
+    return out
 
 
 def markdown(rows, v, rated):
@@ -288,10 +304,10 @@ def markdown(rows, v, rated):
                 f"Runs: {', '.join(dead)}.")
     if rated:
         lines += ["", "## Correction effort (blinded, one rater)", ""]
-        for model in sorted({k.split('/')[0] for k in rated}):
-            vals = [e for k, e in rated.items() if k.startswith(model + "/")]
-            lines.append(f"- {model}: n={len(vals)}, "
-                         + ", ".join(f"{e}: {vals.count(e)}" for e in range(4)))
+        for model, part in sorted(effort_summary(rows, rated).items()):
+            for name, c in part.items():
+                lines.append(f"- {model}, {name} runs: n={sum(c)}, "
+                             + ", ".join(f"{e}: {c[e]}" for e in range(4)))
     return "\n".join(lines) + "\n"
 
 
@@ -304,7 +320,8 @@ def main(out=None):
     rating_sheet(rows, out)
     rated = ratings(out)
     (out / "summary.json").write_text(json.dumps(
-        {"rows": rows, "verdicts": v, "effort": rated}, indent=2, sort_keys=True) + "\n")
+        {"rows": rows, "verdicts": v, "effort": rated,
+         "effort_summary": effort_summary(rows, rated)}, indent=2, sort_keys=True) + "\n")
     (out / "summary.md").write_text(markdown(rows, v, rated))
     print((out / "summary.md").read_text())
 
