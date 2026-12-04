@@ -93,6 +93,33 @@ class TestAnalysis(unittest.TestCase):
             s3 = [r for r in rows if r["scenario"] == "3" and r["agent"] == "stirrup_no_code"]
             self.assertTrue(all(r["tools_executed"] is False for r in s3))
 
+    def test_post_hoc_server_dead(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            runs = out / "m1" / "s1" / "runs"
+            # (run_id, status, wall_s, 404 in log): order = start order
+            spec = [("direct_llm_1", "error", 2.0, True),        # before the timeout
+                    ("stirrup_no_code_3", "timeout", 900.0, False),
+                    ("direct_llm_3", "error", 86.0, True),       # too slow to count
+                    ("stirrup_no_code_1", "error", 7.5, True),   # labelled
+                    ("direct_llm_2", "error", 1.1, False),       # no 404 in log
+                    ("stirrup_no_code_2", "done", 5.0, False)]
+            for n, (run_id, status, wall, has_404) in enumerate(spec):
+                agent, sid = run_id.rsplit("_", 1)
+                write(runs / f"{run_id}.json",
+                      {"run_id": run_id, "agent": agent, "scenario": sid, "status": status,
+                       "wall_s": wall, "started": f"2026-12-04T20:0{n}:00+00:00"})
+                log = out / "logs" / f"m1-s1-{run_id}.txt"
+                log.parent.mkdir(exist_ok=True)
+                log.write_text("openai.NotFoundError: Error code: 404 - {}" if has_404 else "x")
+            rows = analyze.collect(out)
+            labelled = {r["run_id"] for r in rows if r["post_hoc"] == analyze.SERVER_DEAD}
+            self.assertEqual(labelled, {"stirrup_no_code_1"})
+            v = analyze.verdicts(rows)["m1"]
+            self.assertEqual(v["timeouts_or_errors"], 5)  # primary count unchanged
+            self.assertEqual(v["post_hoc"]["tool_agent_runs_measured"], 2)
+            self.assertIn("Post hoc", analyze.markdown(rows, analyze.verdicts(rows), {}))
+
     def test_blind_sheet_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)

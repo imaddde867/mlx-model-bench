@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "aob" / "pilot.json").read_text())
 TOOL_AGENT = "stirrup_no_code"
 SKIP_DIRS = {"logs", "smoke"}
+SERVER_DEAD = "not_measured_server_dead"  # post hoc, after round 2 (aob/PROTOCOL.md)
+DEAD_WITHIN_S = 10
 
 
 def load(path):
@@ -85,7 +87,8 @@ def collect(out):
                 rows.append({
                     "model": model_dir.name, "session": sess.name, "agent": rec["agent"],
                     "scenario": rec["scenario"], "run_id": rec["run_id"], "status": rec.get("status"),
-                    "wall_s": rec.get("wall_s"),
+                    "wall_s": rec.get("wall_s"), "started": rec.get("started"),
+                    "log_404": got_404(out / "logs" / f"{model_dir.name}-{sess.name}-{rec['run_id']}.txt"),
                     # a run with no evaluated trajectory did not pass
                     "passed": passed.get(rec["run_id"], False),
                     "answer": (traj or {}).get("answer"), "tool_calls": len(calls),
@@ -93,7 +96,27 @@ def collect(out):
                     "tools_executed": (req <= ok) if is_tool else None,
                     "warnings": warn,
                 })
+    label_server_dead(rows)
     return rows
+
+
+def got_404(log):
+    """The client log (git-ignored) holds the server's reply; absent log = no evidence."""
+    return log.exists() and "Error code: 404" in log.read_text(errors="replace")
+
+
+def label_server_dead(rows):
+    """Post hoc: an error within DEAD_WITHIN_S with a 404, after a timeout in the same
+    model session, was not measured (the server died); pre-registered verdicts ignore it."""
+    for key in {(r["model"], r["session"]) for r in rows}:
+        timed_out = False
+        for r in sorted((r for r in rows if (r["model"], r["session"]) == key),
+                        key=lambda r: r["started"] or ""):
+            r["post_hoc"] = None
+            if (timed_out and r["status"] == "error" and r["log_404"]
+                    and (r["wall_s"] or 0) <= DEAD_WITHIN_S):
+                r["post_hoc"] = SERVER_DEAD
+            timed_out = timed_out or r["status"] == "timeout"
 
 
 def verdicts(rows):
@@ -136,6 +159,13 @@ def verdicts(rows):
             "baseline_runs": len(mine) - len(tool),
             "timeouts_or_errors": sum(1 for r in mine if r["status"] != "done"),
             "runs_with_warnings": sum(1 for r in mine if r["warnings"]),
+            "post_hoc": {
+                SERVER_DEAD: [f"{r['session']}/{r['run_id']}" for r in mine
+                              if r.get("post_hoc") == SERVER_DEAD],
+                "tool_agent_runs_measured": sum(1 for r in tool if r.get("post_hoc") != SERVER_DEAD),
+                "baseline_runs_measured": sum(1 for r in mine if r["agent"] != TOOL_AGENT
+                                              and r.get("post_hoc") != SERVER_DEAD),
+            },
         }
     return out
 
@@ -211,6 +241,17 @@ def markdown(rows, v, rated):
             f"runs with condition warnings {d['runs_with_warnings']}/{d['runs']}.")
         for u in d["unsupported_scores"]:
             lines.append(f"  - unsupported: {u['run']} ({'; '.join(u['why'])})")
+        dead = d["post_hoc"][SERVER_DEAD]
+        if dead:
+            ph = d["post_hoc"]
+            lines.append(
+                f"  - *Post hoc, not pre-registered:* {len(dead)} of the "
+                f"{d['timeouts_or_errors']} timeouts or errors are `{SERVER_DEAD}` "
+                f"(error with a 404 within {DEAD_WITHIN_S} s, after a timed-out run in the "
+                f"same session); measured runs: tool agent "
+                f"{d['tool_agent_passes']}/{ph['tool_agent_runs_measured']}, baseline "
+                f"{d['baseline_passes']}/{ph['baseline_runs_measured']}. "
+                f"Runs: {', '.join(dead)}.")
     if rated:
         lines += ["", "## Correction effort (blinded, one rater)", ""]
         for model in sorted({k.split('/')[0] for k in rated}):
