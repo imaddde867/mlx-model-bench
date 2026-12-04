@@ -1,0 +1,214 @@
+{
+  "run_id": "stirrup_no_code_2",
+  "scenario_id": "2",
+  "runner": "stirrup-agent",
+  "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+  "question": "During a maintenance review at the main site, reliability engineers are separating failure-driven corrective work from routine preventive and predictive activity. Please count how many work orders at the main site describe corrective action taken in response to an identified failure or defect. Exclude scheduled preventive maintenance and exploratory or investigative jobs where no failure has been confirmed. Return only the final count as a single integer. Do not include anything beyond this.",
+  "answer": "1",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "iot__sites",
+            "input": {},
+            "id": "b4f5cb2b-5401-4bbe-bd60-8eddf12549f6",
+            "output": "{\n  \"error\": \"the data source does not exist or is unreachable in this environment; the data is unavailable, do not retry with other arguments\"\n}",
+            "duration_ms": 3.565832997992402
+          }
+        ],
+        "input_tokens": 21519,
+        "output_tokens": 10,
+        "duration_ms": 55739.77845800255
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "iot__asset_ids",
+            "input": {
+              "site_name": "MAIN"
+            },
+            "id": "7edeb50e-3c98-47d8-8dbc-317df4e84596",
+            "output": "{\n  \"error\": \"the data source does not exist or is unreachable in this environment; the data is unavailable, do not retry with other arguments\"\n}",
+            "duration_ms": 3.4038749981846195
+          }
+        ],
+        "input_tokens": 21579,
+        "output_tokens": 19,
+        "duration_ms": 1015.7960409997031
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__list_workorders",
+            "input": {
+              "site_id": "MAIN"
+            },
+            "id": "99fa60aa-c747-4405-a5d9-3da876a8e178",
+            "output": "{\n  \"site_id\": \"MAIN\",\n  \"status\": null,\n  \"labor_code\": null,\n  \"total\": 2,\n  \"work_orders\": [\n    {\n      \"wonum\": \"1000046\",\n      \"description\": \"Bearing wear failure mode on Pump 3 - corrective action\",\n      \"description_longdescription\": null,\n      \"siteid\": \"MAIN\",\n      \"orgid\": null,\n      \"assetnum\": \"PUMP3\",\n      \"location\": \"MAIN-PUMPHOUSE\",\n      \"status\": \"APPR\",\n      \"status_date\": null,\n      \"worktype\": \"CM\",\n      \"wopriority\": 1,\n      \"reportdate\": \"2020-05-02T10:45:00+00:00\",\n      \"reportedby\": \"AGENT.FMSR\",\n      \"failurecode\": \"BEARING-WEAR\",\n      \"parent\": null,\n      \"taskid\": null,\n      \"lead\": null,\n      \"jpnum\": null,\n      \"schedstart\": null,\n      \"schedfinish\": null,\n      \"targstartdate\": null,\n      \"targcompdate\": \"2020-05-03T12:00:00+00:00\",\n      \"actstart\": null,\n      \"actfinish\": null,\n      \"estlabhrs\": 6.0,\n      \"actlabhrs\": null,\n      \"estlabcost\": null,\n      \"actlabcost\": null,\n      \"estmatcost\": 320.0,\n      \"actmatcost\": null,\n      \"estservcost\": null,\n      \"actservcost\": null,\n      \"esttoolcost\": null,\n      \"acttoolcost\": null,\n      \"estatapprtotalcost\": null,\n      \"esttotalcost\": null,\n      \"acttotalcost\": null,\n      \"wplabor\": [\n        {\n          \"laborcode\": \"MECHTECH2\",\n          \"craft\": \"MECH\",\n          \"laborhrs\": 6.0,\n          \"startdate\": \"2020-05-03T07:00:00+00:00\"\n        }\n      ],\n      \"aob_source\": null,\n      \"aob_asset_class\": null,\n      \"_id\": \"wo:MAIN:1000046\",\n      \"dataset\": \"workorder\",\n      \"type\": \"workorder\"\n    },\n    {\n      \"wonum\": \"1000045\",\n      \"description\": \"Investigate anomaly on Chiller 6 condenser water flow\",\n      \"description_longdescription\": null,\n      \"siteid\": \"MAIN\",\n      \"orgid\": null,\n      \"assetnum\": \"CHILLER6\",\n      \"location\": \"MAIN-MECH-CH6\",\n      \"status\": \"WAPPR\",\n      \"status_date\": null,\n      \"worktype\": \"PdM\",\n      \"wopriority\": 2,\n      \"reportdate\": \"2020-04-28T09:15:00+00:00\",\n      \"reportedby\": \"AGENT.TSFM\",\n      \"failurecode\": null,\n      \"parent\": null,\n      \"taskid\": null,\n      \"lead\": null,\n      \"jpnum\": null,\n      \"schedstart\": null,\n      \"schedfinish\": null,\n      \"targstartdate\": \"2020-04-29T08:00:00+00:00\",\n      \"targcompdate\": \"2020-04-30T17:00:00+00:00\",\n      \"actstart\": null,\n      \"actfinish\": null,\n      \"estlabhrs\": 4.0,\n      \"actlabhrs\": null,\n      \"estlabcost\": null,\n      \"actlabcost\": null,\n      \"estmatcost\": null,\n      \"actmatcost\": null,\n      \"estservcost\": null,\n      \"actservcost\": null,\n      \"esttoolcost\": null,\n      \"acttoolcost\": null,\n      \"estatapprtotalcost\": null,\n      \"esttotalcost\": null,\n      \"acttotalcost\": null,\n      \"wplabor\": [\n        {\n          \"laborcode\": \"HVACTECH1\",\n          \"craft\": \"HVAC\",\n          \"laborhrs\": 4.0,\n          \"startdate\": \"2020-04-29T08:00:00+00:00\"\n        }\n      ],\n      \"aob_source\": null,\n      \"aob_asset_class\": null,\n      \"_id\": \"wo:MAIN:1000045\",\n      \"dataset\": \"workorder\",\n      \"type\": \"workorder\"\n    }\n  ],\n  \"message\": \"Found 2 work order(s).\"\n}",
+            "duration_ms": 53.07770899889874
+          }
+        ],
+        "input_tokens": 21648,
+        "output_tokens": 21,
+        "duration_ms": 1075.2670410001883
+      },
+      {
+        "index": 3,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_workorder_costs",
+            "input": {
+              "wonum": "1000046",
+              "site_id": "MAIN"
+            },
+            "id": "fba49d5c-b528-42d8-b578-2aa32139eb9d",
+            "output": "{\n  \"wonum\": \"1000046\",\n  \"site_id\": \"MAIN\",\n  \"status\": \"APPR\",\n  \"assetnum\": \"PUMP3\",\n  \"location\": \"MAIN-PUMPHOUSE\",\n  \"actual_hours\": 0.0,\n  \"total_cost\": 0.0,\n  \"breakdown\": [\n    {\n      \"category\": \"labor\",\n      \"amount\": 0.0,\n      \"share_pct\": 0.0\n    },\n    {\n      \"category\": \"material\",\n      \"amount\": 0.0,\n      \"share_pct\": 0.0\n    },\n    {\n      \"category\": \"service\",\n      \"amount\": 0.0,\n      \"share_pct\": 0.0\n    },\n    {\n      \"category\": \"tool\",\n      \"amount\": 0.0,\n      \"share_pct\": 0.0\n    }\n  ],\n  \"message\": \"Cost breakdown for 1000046.\"\n}",
+            "duration_ms": 12.605583000549814
+          }
+        ],
+        "input_tokens": 22699,
+        "output_tokens": 33,
+        "duration_ms": 5253.955707998102
+      },
+      {
+        "index": 4,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_workorder_actuals_vs_planned",
+            "input": {
+              "wonum": "1000046",
+              "site_id": "MAIN"
+            },
+            "id": "c08a9da5-32b7-4a8b-8378-21ddde4bb8e7",
+            "output": "{\n  \"wonum\": \"1000046\",\n  \"site_id\": \"MAIN\",\n  \"status\": \"APPR\",\n  \"worktype\": \"CM\",\n  \"labor_hours\": {\n    \"estimated\": 6.0,\n    \"actual\": 0.0,\n    \"variance_abs\": -6.0,\n    \"variance_pct\": -100.0,\n    \"over_budget\": false\n  },\n  \"labor_cost\": {\n    \"estimated\": 0.0,\n    \"actual\": 0.0,\n    \"variance_abs\": 0.0,\n    \"variance_pct\": null,\n    \"over_budget\": false\n  },\n  \"material_cost\": {\n    \"estimated\": 320.0,\n    \"actual\": 0.0,\n    \"variance_abs\": -320.0,\n    \"variance_pct\": -100.0,\n    \"over_budget\": false\n  },\n  \"service_cost\": {\n    \"estimated\": 0.0,\n    \"actual\": 0.0,\n    \"variance_abs\": 0.0,\n    \"variance_pct\": null,\n    \"over_budget\": false\n  },\n  \"tool_cost\": {\n    \"estimated\": 0.0,\n    \"actual\": 0.0,\n    \"variance_abs\": 0.0,\n    \"variance_pct\": null,\n    \"over_budget\": false\n  },\n  \"total_cost\": {\n    \"estimated\": 320.0,\n    \"actual\": 0.0,\n    \"variance_abs\": -320.0,\n    \"variance_pct\": -100.0,\n    \"over_budget\": false\n  },\n  \"message\": \"Actuals vs planned for 1000046.\"\n}",
+            "duration_ms": 14.259457999287406
+          }
+        ],
+        "input_tokens": 22966,
+        "output_tokens": 38,
+        "duration_ms": 2419.2055000021355
+      },
+      {
+        "index": 5,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_workorder_kpis",
+            "input": {
+              "site_id": "MAIN"
+            },
+            "id": "970a5340-e93d-4d86-9e61-5fef5547071f",
+            "output": "{\n  \"site_id\": \"MAIN\",\n  \"period_months\": 3,\n  \"total_workorders\": 0,\n  \"completed\": 0,\n  \"backlog\": 0,\n  \"overdue\": 0,\n  \"avg_completion_hrs\": 0.0,\n  \"priority_breakdown\": {},\n  \"top_assets_by_wo_count\": [],\n  \"message\": \"KPIs for MAIN over 3 month(s).\"\n}",
+            "duration_ms": 12.875749998784158
+          }
+        ],
+        "input_tokens": 23400,
+        "output_tokens": 23,
+        "duration_ms": 2557.5874999994994
+      },
+      {
+        "index": 6,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_failure_codes",
+            "input": {},
+            "id": "85a8ea86-bc62-425c-9f38-01200b5ffb25",
+            "output": "{\n  \"error\": \"the data source does not exist or is unreachable in this environment; the data is unavailable, do not retry with other arguments\"\n}",
+            "duration_ms": 12.861582999903476
+          }
+        ],
+        "input_tokens": 23541,
+        "output_tokens": 13,
+        "duration_ms": 1133.301833000587
+      },
+      {
+        "index": 7,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_workorder_tasks",
+            "input": {
+              "wonum": "1000046",
+              "site_id": "MAIN"
+            },
+            "id": "3b1b2c59-8425-4f76-8570-939f10f32a7d",
+            "output": "{\n  \"parent_wonum\": \"1000046\",\n  \"site_id\": \"MAIN\",\n  \"total\": 0,\n  \"tasks\": [],\n  \"message\": \"0 task(s) under 1000046.\"\n}",
+            "duration_ms": 54.04820799958543
+          }
+        ],
+        "input_tokens": 23604,
+        "output_tokens": 33,
+        "duration_ms": 1796.2124580008094
+      },
+      {
+        "index": 8,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_workorder_tasks",
+            "input": {
+              "wonum": "1000045",
+              "site_id": "MAIN"
+            },
+            "id": "4b224bea-ad83-435d-9e80-df7a3e5b9fab",
+            "output": "{\n  \"parent_wonum\": \"1000045\",\n  \"site_id\": \"MAIN\",\n  \"total\": 0,\n  \"tasks\": [],\n  \"message\": \"0 task(s) under 1000045.\"\n}",
+            "duration_ms": 33.96649999922374
+          }
+        ],
+        "input_tokens": 23704,
+        "output_tokens": 33,
+        "duration_ms": 1633.2096250007453
+      },
+      {
+        "index": 9,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__get_workorder",
+            "input": {
+              "wonum": "1000046",
+              "site_id": "MAIN"
+            },
+            "id": "7e126a97-0ec5-4105-9205-a59efbbcf02e",
+            "output": "{\n  \"work_order\": {\n    \"wonum\": \"1000046\",\n    \"description\": \"Bearing wear failure mode on Pump 3 - corrective action\",\n    \"description_longdescription\": null,\n    \"siteid\": \"MAIN\",\n    \"orgid\": null,\n    \"assetnum\": \"PUMP3\",\n    \"location\": \"MAIN-PUMPHOUSE\",\n    \"status\": \"APPR\",\n    \"status_date\": null,\n    \"worktype\": \"CM\",\n    \"wopriority\": 1,\n    \"reportdate\": \"2020-05-02T10:45:00+00:00\",\n    \"reportedby\": \"AGENT.FMSR\",\n    \"failurecode\": \"BEARING-WEAR\",\n    \"parent\": null,\n    \"taskid\": null,\n    \"lead\": null,\n    \"jpnum\": null,\n    \"schedstart\": null,\n    \"schedfinish\": null,\n    \"targstartdate\": null,\n    \"targcompdate\": \"2020-05-03T12:00:00+00:00\",\n    \"actstart\": null,\n    \"actfinish\": null,\n    \"estlabhrs\": 6.0,\n    \"actlabhrs\": null,\n    \"estlabcost\": null,\n    \"actlabcost\": null,\n    \"estmatcost\": 320.0,\n    \"actmatcost\": null,\n    \"estservcost\": null,\n    \"actservcost\": null,\n    \"esttoolcost\": null,\n    \"acttoolcost\": null,\n    \"estatapprtotalcost\": null,\n    \"esttotalcost\": null,\n    \"acttotalcost\": null,\n    \"wplabor\": [\n      {\n        \"laborcode\": \"MECHTECH2\",\n        \"craft\": \"MECH\",\n        \"laborhrs\": 6.0,\n        \"startdate\": \"2020-05-03T07:00:00+00:00\"\n      }\n    ],\n    \"aob_source\": null,\n    \"aob_asset_class\": null,\n    \"_id\": \"wo:MAIN:1000046\",\n    \"dataset\": \"workorder\",\n    \"type\": \"workorder\"\n  },\n  \"message\": \"Work order 1000046 at MAIN.\"\n}",
+            "duration_ms": 30.046374999074033
+          }
+        ],
+        "input_tokens": 23804,
+        "output_tokens": 31,
+        "duration_ms": 1525.3032499967958
+      },
+      {
+        "index": 10,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "finish",
+            "input": {
+              "answer": "1",
+              "reason": "Of the 2 work orders at MAIN, only WO 1000046 (\"Bearing wear failure mode on Pump 3 - corrective action\" with failure code BEARING-WEAR) describes corrective action taken in response to an identified failure or defect. WO 1000045 (\"Investigate anomaly on Chiller 6 condenser water flow\") is an exploratory/investigative job with no confirmed failure.",
+              "paths": []
+            },
+            "id": "2b738f5b-7556-4562-8e19-ecd6eebfa761",
+            "output": "1",
+            "duration_ms": 1.913084000989329
+          }
+        ],
+        "input_tokens": 24379,
+        "output_tokens": 108,
+        "duration_ms": 6061.135500000091
+      }
+    ],
+    "started_at": "2026-12-04T18:42:46.049871+00:00"
+  }
+}

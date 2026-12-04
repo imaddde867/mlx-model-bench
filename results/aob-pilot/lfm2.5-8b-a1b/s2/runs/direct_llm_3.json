@@ -1,0 +1,114 @@
+{
+  "after": {
+    "at": "2026-12-04T18:50:07+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.47,
+      "low_power_mode": 0,
+      "mem_free_pct": 37,
+      "power": "ac",
+      "swap_used_gb": 1.9,
+      "top_cpu": [
+        {
+          "cpu_pct": 19.2,
+          "proc": "python"
+        },
+        {
+          "cpu_pct": 1.1,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 1.0,
+          "proc": "WindowServer"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 1.9 GB (the model may be paging)",
+      "busy: python 19%"
+    ]
+  },
+  "agent": "direct_llm",
+  "before": {
+    "at": "2026-12-04T18:49:56+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.16,
+      "low_power_mode": 0,
+      "mem_free_pct": 83,
+      "power": "ac",
+      "swap_used_gb": 1.9,
+      "top_cpu": [
+        {
+          "cpu_pct": 227.9,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 50.9,
+          "proc": "mediaanalysisd"
+        },
+        {
+          "cpu_pct": 11.7,
+          "proc": "mdworker_shared"
+        },
+        {
+          "cpu_pct": 11.4,
+          "proc": "mdworker_shared"
+        },
+        {
+          "cpu_pct": 10.6,
+          "proc": "mdworker_shared"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 1.9 GB (the model may be paging)",
+      "busy: OrbStack Helper 228%, mediaanalysisd 51%"
+    ]
+  },
+  "checkpoint": "mlx-4bit",
+  "cmd": [
+    "uv",
+    "run",
+    "direct-llm-agent",
+    "--model-id",
+    "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+    "--scenario-id",
+    "3",
+    "--run-id",
+    "direct_llm_3",
+    "<question>"
+  ],
+  "ended": "2026-12-04T18:50:07+00:00",
+  "exit": 0,
+  "model": "lfm2.5-8b-a1b",
+  "run_id": "direct_llm_3",
+  "scenario": "3",
+  "server": {
+    "chat_template_args": {
+      "preserve_thinking": false
+    },
+    "cmd": [
+      "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+      "-m",
+      "mlx_lm.server",
+      "--model",
+      "/Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8090",
+      "--chat-template-args",
+      "{\"preserve_thinking\": false}",
+      "--max-tokens",
+      "4096"
+    ],
+    "max_tokens": 4096,
+    "ready_s": 2.0
+  },
+  "session": "s2",
+  "started": "2026-12-04T18:49:56+00:00",
+  "status": "done",
+  "trajectory": "results/aob-pilot/lfm2.5-8b-a1b/s2/trajectories/direct_llm_3.json",
+  "wall_s": 10.4
+}

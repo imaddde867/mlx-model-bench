@@ -1,0 +1,122 @@
+{
+  "after": {
+    "at": "2026-12-04T18:42:44+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.54,
+      "low_power_mode": 0,
+      "mem_free_pct": 75,
+      "power": "ac",
+      "swap_used_gb": 2.711,
+      "top_cpu": [
+        {
+          "cpu_pct": 94.4,
+          "proc": "mediaanalysisd"
+        },
+        {
+          "cpu_pct": 9.9,
+          "proc": "mDNSResponder"
+        },
+        {
+          "cpu_pct": 7.4,
+          "proc": "python"
+        },
+        {
+          "cpu_pct": 5.4,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 1.6,
+          "proc": "WindowServer"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 2.711 GB (the model may be paging)",
+      "busy: mediaanalysisd 94%"
+    ]
+  },
+  "agent": "direct_llm",
+  "before": {
+    "at": "2026-12-04T18:42:42+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.54,
+      "low_power_mode": 0,
+      "mem_free_pct": 78,
+      "power": "ac",
+      "swap_used_gb": 2.727,
+      "top_cpu": [
+        {
+          "cpu_pct": 60.7,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 15.1,
+          "proc": "NotificationCenter"
+        },
+        {
+          "cpu_pct": 8.3,
+          "proc": "WindowServer"
+        },
+        {
+          "cpu_pct": 1.4,
+          "proc": "BatteriesAvocadoWidgetExtension"
+        },
+        {
+          "cpu_pct": 1.2,
+          "proc": "mediaanalysisd"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 2.727 GB (the model may be paging)",
+      "busy: OrbStack Helper 61%, NotificationCenter 15%"
+    ]
+  },
+  "checkpoint": "mlx-4bit",
+  "cmd": [
+    "uv",
+    "run",
+    "direct-llm-agent",
+    "--model-id",
+    "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+    "--scenario-id",
+    "2",
+    "--run-id",
+    "direct_llm_2",
+    "<question>"
+  ],
+  "ended": "2026-12-04T18:42:44+00:00",
+  "exit": 0,
+  "model": "minicpm5-2b",
+  "run_id": "direct_llm_2",
+  "scenario": "2",
+  "server": {
+    "chat_template_args": {
+      "enable_thinking": false
+    },
+    "cmd": [
+      "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+      "-m",
+      "mlx_lm.server",
+      "--model",
+      "/Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8090",
+      "--chat-template-args",
+      "{\"enable_thinking\": false}",
+      "--max-tokens",
+      "4096"
+    ],
+    "max_tokens": 4096,
+    "ready_s": 2.0
+  },
+  "session": "s2",
+  "started": "2026-12-04T18:42:42+00:00",
+  "status": "done",
+  "trajectory": "results/aob-pilot/minicpm5-2b/s2/trajectories/direct_llm_2.json",
+  "wall_s": 1.6
+}

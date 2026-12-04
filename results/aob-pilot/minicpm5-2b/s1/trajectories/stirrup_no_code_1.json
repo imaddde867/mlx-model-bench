@@ -1,0 +1,112 @@
+{
+  "run_id": "stirrup_no_code_1",
+  "scenario_id": "1",
+  "runner": "stirrup-agent",
+  "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+  "question": "During a site-level maintenance review, reliability engineers are separating work belonging to the primary plant from work recorded against other facilities. Please count how many work orders are logged at the main site, including every work order regardless of status, priority, or work type. Exclude any work order recorded against a different site. Return only the final count as a single integer. Do not include anything beyond this.",
+  "answer": "2",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "iot__sites",
+            "input": {},
+            "id": "370eaabc-e848-4fbf-8a63-c1666fa85708",
+            "output": "{\n  \"error\": \"the data source does not exist or is unreachable in this environment; the data is unavailable, do not retry with other arguments\"\n}",
+            "duration_ms": 3.698374999657972
+          }
+        ],
+        "input_tokens": 21517,
+        "output_tokens": 10,
+        "duration_ms": 55811.05920799746
+      },
+      {
+        "index": 1,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "iot__asset_ids",
+            "input": {
+              "site_name": "MAIN"
+            },
+            "id": "a3f1ccef-82ef-4b10-9bf7-9cf4789a354d",
+            "output": "{\n  \"error\": \"the data source does not exist or is unreachable in this environment; the data is unavailable, do not retry with other arguments\"\n}",
+            "duration_ms": 3.4436250025464687
+          }
+        ],
+        "input_tokens": 21577,
+        "output_tokens": 19,
+        "duration_ms": 1010.2222500026983
+      },
+      {
+        "index": 2,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "iot__list_workorders",
+            "input": {
+              "site_id": "MAIN",
+              "page_size": "0"
+            },
+            "id": "bb47f040-eeba-41d8-b66b-deb72e1547fb",
+            "output": "iot__list_workorders is not a valid tool",
+            "duration_ms": 0.012332999176578596
+          }
+        ],
+        "input_tokens": 21646,
+        "output_tokens": 29,
+        "duration_ms": 1304.9383750003472
+      },
+      {
+        "index": 3,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "wo__list_workorders",
+            "input": {
+              "site_id": "MAIN",
+              "page_size": 0
+            },
+            "id": "3ee59090-13fe-4f35-b883-d69b8adfa559",
+            "output": "{\n  \"site_id\": \"MAIN\",\n  \"status\": null,\n  \"labor_code\": null,\n  \"total\": 2,\n  \"work_orders\": [\n    {\n      \"wonum\": \"1000046\",\n      \"description\": \"Bearing wear failure mode on Pump 3 - corrective action\",\n      \"description_longdescription\": null,\n      \"siteid\": \"MAIN\",\n      \"orgid\": null,\n      \"assetnum\": \"PUMP3\",\n      \"location\": \"MAIN-PUMPHOUSE\",\n      \"status\": \"APPR\",\n      \"status_date\": null,\n      \"worktype\": \"CM\",\n      \"wopriority\": 1,\n      \"reportdate\": \"2020-05-02T10:45:00+00:00\",\n      \"reportedby\": \"AGENT.FMSR\",\n      \"failurecode\": \"BEARING-WEAR\",\n      \"parent\": null,\n      \"taskid\": null,\n      \"lead\": null,\n      \"jpnum\": null,\n      \"schedstart\": null,\n      \"schedfinish\": null,\n      \"targstartdate\": null,\n      \"targcompdate\": \"2020-05-03T12:00:00+00:00\",\n      \"actstart\": null,\n      \"actfinish\": null,\n      \"estlabhrs\": 6.0,\n      \"actlabhrs\": null,\n      \"estlabcost\": null,\n      \"actlabcost\": null,\n      \"estmatcost\": 320.0,\n      \"actmatcost\": null,\n      \"estservcost\": null,\n      \"actservcost\": null,\n      \"esttoolcost\": null,\n      \"acttoolcost\": null,\n      \"estatapprtotalcost\": null,\n      \"esttotalcost\": null,\n      \"acttotalcost\": null,\n      \"wplabor\": [\n        {\n          \"laborcode\": \"MECHTECH2\",\n          \"craft\": \"MECH\",\n          \"laborhrs\": 6.0,\n          \"startdate\": \"2020-05-03T07:00:00+00:00\"\n        }\n      ],\n      \"aob_source\": null,\n      \"aob_asset_class\": null,\n      \"_id\": \"wo:MAIN:1000046\",\n      \"dataset\": \"workorder\",\n      \"type\": \"workorder\"\n    },\n    {\n      \"wonum\": \"1000045\",\n      \"description\": \"Investigate anomaly on Chiller 6 condenser water flow\",\n      \"description_longdescription\": null,\n      \"siteid\": \"MAIN\",\n      \"orgid\": null,\n      \"assetnum\": \"CHILLER6\",\n      \"location\": \"MAIN-MECH-CH6\",\n      \"status\": \"WAPPR\",\n      \"status_date\": null,\n      \"worktype\": \"PdM\",\n      \"wopriority\": 2,\n      \"reportdate\": \"2020-04-28T09:15:00+00:00\",\n      \"reportedby\": \"AGENT.TSFM\",\n      \"failurecode\": null,\n      \"parent\": null,\n      \"taskid\": null,\n      \"lead\": null,\n      \"jpnum\": null,\n      \"schedstart\": null,\n      \"schedfinish\": null,\n      \"targstartdate\": \"2020-04-29T08:00:00+00:00\",\n      \"targcompdate\": \"2020-04-30T17:00:00+00:00\",\n      \"actstart\": null,\n      \"actfinish\": null,\n      \"estlabhrs\": 4.0,\n      \"actlabhrs\": null,\n      \"estlabcost\": null,\n      \"actlabcost\": null,\n      \"estmatcost\": null,\n      \"actmatcost\": null,\n      \"estservcost\": null,\n      \"actservcost\": null,\n      \"esttoolcost\": null,\n      \"acttoolcost\": null,\n      \"estatapprtotalcost\": null,\n      \"esttotalcost\": null,\n      \"acttotalcost\": null,\n      \"wplabor\": [\n        {\n          \"laborcode\": \"HVACTECH1\",\n          \"craft\": \"HVAC\",\n          \"laborhrs\": 4.0,\n          \"startdate\": \"2020-04-29T08:00:00+00:00\"\n        }\n      ],\n      \"aob_source\": null,\n      \"aob_asset_class\": null,\n      \"_id\": \"wo:MAIN:1000045\",\n      \"dataset\": \"workorder\",\n      \"type\": \"workorder\"\n    }\n  ],\n  \"message\": \"Found 2 work order(s).\"\n}",
+            "duration_ms": 53.98925000190502
+          }
+        ],
+        "input_tokens": 21703,
+        "output_tokens": 29,
+        "duration_ms": 1203.4514580009272
+      },
+      {
+        "index": 4,
+        "text": "2",
+        "tool_calls": [],
+        "input_tokens": 22762,
+        "output_tokens": 2,
+        "duration_ms": 4264.012042000104
+      },
+      {
+        "index": 5,
+        "text": "",
+        "tool_calls": [
+          {
+            "name": "finish",
+            "input": {
+              "answer": "2",
+              "paths": []
+            },
+            "id": "3b3a47b9-7808-42df-9270-9a71ffb81304",
+            "output": "2",
+            "duration_ms": 0.03699999797390774
+          }
+        ],
+        "input_tokens": 22781,
+        "output_tokens": 21,
+        "duration_ms": 1067.4566659981792
+      }
+    ],
+    "started_at": "2026-12-04T18:40:03.143137+00:00"
+  }
+}
