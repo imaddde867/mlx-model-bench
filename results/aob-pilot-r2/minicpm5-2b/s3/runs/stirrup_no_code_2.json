@@ -1,0 +1,111 @@
+{
+  "after": {
+    "at": "2026-12-04T21:33:08+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.2,
+      "low_power_mode": 0,
+      "mem_free_pct": 70,
+      "power": "ac",
+      "swap_used_gb": 2.042,
+      "top_cpu": [
+        {
+          "cpu_pct": 7.3,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 1.3,
+          "proc": "claude"
+        },
+        {
+          "cpu_pct": 1.0,
+          "proc": "WindowServer"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 2.042 GB (the model may be paging)"
+    ]
+  },
+  "agent": "stirrup_no_code",
+  "before": {
+    "at": "2026-12-04T21:33:01+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.13,
+      "low_power_mode": 0,
+      "mem_free_pct": 72,
+      "power": "ac",
+      "swap_used_gb": 2.049,
+      "top_cpu": [
+        {
+          "cpu_pct": 109.2,
+          "proc": "mediaanalysisd"
+        },
+        {
+          "cpu_pct": 27.2,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 1.2,
+          "proc": "WindowServer"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 2.049 GB (the model may be paging)",
+      "busy: mediaanalysisd 109%, OrbStack Helper 27%"
+    ]
+  },
+  "checkpoint": "mlx-4bit",
+  "cmd": [
+    "uv",
+    "run",
+    "stirrup-agent",
+    "--no-code",
+    "--model-id",
+    "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+    "--temperature",
+    "0",
+    "--scenario-id",
+    "2",
+    "--run-id",
+    "stirrup_no_code_2",
+    "<question>"
+  ],
+  "ended": "2026-12-04T21:33:08+00:00",
+  "exit": 1,
+  "model": "minicpm5-2b",
+  "run_id": "stirrup_no_code_2",
+  "scenario": "2",
+  "server": {
+    "chat_template_args": {
+      "enable_thinking": false
+    },
+    "cmd": [
+      "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+      "-m",
+      "mlx_lm.server",
+      "--model",
+      "/Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8090",
+      "--prompt-cache-size",
+      "1",
+      "--chat-template-args",
+      "{\"enable_thinking\": false}",
+      "--max-tokens",
+      "4096"
+    ],
+    "max_tokens": 4096,
+    "prompt_cache_size": 1,
+    "ready_s": 2.0
+  },
+  "session": "s3",
+  "started": "2026-12-04T21:33:01+00:00",
+  "status": "error",
+  "trajectory": null,
+  "wall_s": 6.7
+}

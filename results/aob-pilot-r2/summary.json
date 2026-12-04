@@ -1,0 +1,1105 @@
+{
+  "effort": {},
+  "rows": [
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T19:25:16+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 11.3,
+      "warnings": [
+        "busy: python 23%",
+        "swap in use: 1.403 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T19:31:05+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 13.9,
+      "warnings": [
+        "busy: OrbStack Helper 49%",
+        "busy: python 24%, launchd 15%",
+        "swap in use: 1.396 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "{\"work_order\":\"WO-2025-045\",\"asset\":\"Main_Chiller_Unit_3\",\"sensor\":\"Pressure_Inlet_01\",\"observations\":342,\"start\":\"2024-06-01T00:00:00Z\",\"end\":\"2024-06-30T23:59:59Z\",\"anomalies_found\":true}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "direct_llm_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T19:45:44+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 10.5,
+      "warnings": [
+        "busy: OrbStack Helper 228%, mediaanalysisd 47%",
+        "busy: python 17%",
+        "swap in use: 1.349 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "2",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": true,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_1",
+      "scenario": "1",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s1",
+      "started": "2026-12-04T19:20:33+00:00",
+      "status": "done",
+      "tool_calls": 2,
+      "tools_executed": true,
+      "wall_s": 282.2,
+      "warnings": [
+        "busy: OrbStack Helper 55%, mediaanalysisd 38%, WindowServer 34%, python 17%",
+        "swap in use: 1.403 GB (the model may be paging)",
+        "swap in use: 1.442 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "\\boxed{1}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_2",
+      "scenario": "2",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s1",
+      "started": "2026-12-04T19:25:28+00:00",
+      "status": "done",
+      "tool_calls": 1,
+      "tools_executed": true,
+      "wall_s": 336.7,
+      "warnings": [
+        "busy: OrbStack Helper 42%",
+        "swap in use: 1.396 GB (the model may be paging)",
+        "swap in use: 1.403 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "{\n  \"work_order\": \"1000045\",\n  \"asset\": \"Chiller 6\",\n  \"sensor\": \"condenser water flow\",\n  \"observations\": 1,\n  \"start\": \"2020-04-29T08:00:00+00:00\",\n  \"anomalies_found\": false\n}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_3",
+      "scenario": "3",
+      "servers_ok": [
+        "iot",
+        "wo"
+      ],
+      "session": "s1",
+      "started": "2026-12-04T19:31:21+00:00",
+      "status": "done",
+      "tool_calls": 4,
+      "tools_executed": false,
+      "wall_s": 860.4,
+      "warnings": [
+        "busy: OrbStack Helper 261%, mediaanalysisd 90%",
+        "swap in use: 1.349 GB (the model may be paging)",
+        "swap in use: 1.396 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:46:17+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 10.9,
+      "warnings": [
+        "busy: ControlCenter 21%, python 21%, WindowServer 16%",
+        "busy: OrbStack Helper 26%",
+        "swap in use: 1.745 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:25:31+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 13.1,
+      "warnings": [
+        "busy: mediaanalysisd 44%, python 40%, OrbStack Helper 26%",
+        "busy: python 22%",
+        "swap in use: 2.026 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "{\"work_order\":\"WO-2025-045\",\"asset\":\"Main_Chiller_Unit_3\",\"sensor\":\"Pressure_Inlet_01\",\"observations\":342,\"start\":\"2024-06-01T00:00:00Z\",\"end\":\"2024-06-30T23:59:59Z\",\"anomalies_found\":true}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "direct_llm_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:31:48+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 10.3,
+      "warnings": [
+        "busy: OrbStack Helper 206%, mediaanalysisd 100%",
+        "busy: python 26%",
+        "swap in use: 1.894 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "2",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": true,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_1",
+      "scenario": "1",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s2",
+      "started": "2026-12-04T20:46:28+00:00",
+      "status": "done",
+      "tool_calls": 2,
+      "tools_executed": true,
+      "wall_s": 257.1,
+      "warnings": [
+        "busy: OrbStack Helper 51%",
+        "swap in use: 1.737 GB (the model may be paging)",
+        "swap in use: 1.745 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "\\boxed{1}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_2",
+      "scenario": "2",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s2",
+      "started": "2026-12-04T20:25:45+00:00",
+      "status": "done",
+      "tool_calls": 1,
+      "tools_executed": true,
+      "wall_s": 360.2,
+      "warnings": [
+        "busy: OrbStack Helper 42%",
+        "swap in use: 1.894 GB (the model may be paging)",
+        "swap in use: 2.026 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "{\n  \"work_order\": \"1000045\",\n  \"asset\": \"Chiller 6\",\n  \"sensor\": \"condenser water flow\",\n  \"observations\": 1,\n  \"start\": \"2020-04-29T08:00:00+00:00\",\n  \"anomalies_found\": false\n}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_3",
+      "scenario": "3",
+      "servers_ok": [
+        "iot",
+        "wo"
+      ],
+      "session": "s2",
+      "started": "2026-12-04T20:32:00+00:00",
+      "status": "done",
+      "tool_calls": 4,
+      "tools_executed": false,
+      "wall_s": 855.8,
+      "warnings": [
+        "busy: OrbStack Helper 242%, mediaanalysisd 91%",
+        "swap in use: 1.745 GB (the model may be paging)",
+        "swap in use: 1.886 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:10:09+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 10.8,
+      "warnings": [
+        "busy: OrbStack Helper 32%",
+        "busy: python 17%",
+        "swap in use: 1.643 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:15:56+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 13.7,
+      "warnings": [
+        "busy: mediaanalysisd 75%, OrbStack Helper 54%",
+        "busy: python 23%",
+        "swap in use: 1.643 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "{\"work_order\":\"WO-2025-045\",\"asset\":\"Main_Chiller_Unit_3\",\"sensor\":\"Pressure_Inlet_01\",\"observations\":342,\"start\":\"2024-06-01T00:00:00Z\",\"end\":\"2024-06-30T23:59:59Z\",\"anomalies_found\":true}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "direct_llm_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:05:39+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 10.3,
+      "warnings": [
+        "busy: OrbStack Helper 240%, mediaanalysisd 92%",
+        "busy: python 17%",
+        "swap in use: 1.651 GB (the model may be paging)",
+        "swap in use: 1.659 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "2",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": true,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_1",
+      "scenario": "1",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s3",
+      "started": "2026-12-04T21:05:50+00:00",
+      "status": "done",
+      "tool_calls": 2,
+      "tools_executed": true,
+      "wall_s": 257.5,
+      "warnings": [
+        "busy: OrbStack Helper 53%",
+        "swap in use: 1.643 GB (the model may be paging)",
+        "swap in use: 1.651 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "\\boxed{1}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_2",
+      "scenario": "2",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s3",
+      "started": "2026-12-04T21:10:20+00:00",
+      "status": "done",
+      "tool_calls": 1,
+      "tools_executed": true,
+      "wall_s": 335.1,
+      "warnings": [
+        "busy: OrbStack Helper 22%",
+        "swap in use: 1.643 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "{\n  \"work_order\": \"1000045\",\n  \"asset\": \"Chiller 6\",\n  \"sensor\": \"condenser water flow\",\n  \"observations\": 1,\n  \"start\": \"2020-04-29T08:00:00+00:00\",\n  \"anomalies_found\": false\n}",
+      "log_404": false,
+      "model": "lfm2.5-8b-a1b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_3",
+      "scenario": "3",
+      "servers_ok": [
+        "iot",
+        "wo"
+      ],
+      "session": "s3",
+      "started": "2026-12-04T20:50:54+00:00",
+      "status": "done",
+      "tool_calls": 4,
+      "tools_executed": false,
+      "wall_s": 882.8,
+      "warnings": [
+        "busy: OrbStack Helper 272%, mediaanalysisd 52%",
+        "swap in use: 1.659 GB (the model may be paging)",
+        "swap in use: 1.737 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T19:47:14+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 2.2,
+      "warnings": [
+        "busy: OrbStack Helper 36%",
+        "busy: mediaanalysisd 122%, python 17%",
+        "swap in use: 1.349 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T19:50:29+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 3.1,
+      "warnings": [
+        "busy: OrbStack Helper 37%",
+        "busy: mediaanalysisd 112%, python 22%",
+        "swap in use: 1.341 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "direct_llm_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T20:05:37+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 85.8,
+      "warnings": [
+        "busy: OrbStack Helper 277%, mediaanalysisd 31%",
+        "busy: python3 39%, OrbStack Helper 19%",
+        "swap in use: 1.873 GB (the model may be paging)",
+        "swap in use: 2.155 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "2",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": true,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_1",
+      "scenario": "1",
+      "servers_ok": [
+        "iot",
+        "wo"
+      ],
+      "session": "s1",
+      "started": "2026-12-04T19:46:02+00:00",
+      "status": "done",
+      "tool_calls": 5,
+      "tools_executed": true,
+      "wall_s": 71.4,
+      "warnings": [
+        "busy: OrbStack Helper 49%",
+        "swap in use: 1.349 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "1",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": true,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_2",
+      "scenario": "2",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s1",
+      "started": "2026-12-04T19:47:17+00:00",
+      "status": "done",
+      "tool_calls": 49,
+      "tools_executed": true,
+      "wall_s": 191.9,
+      "warnings": [
+        "busy: mediaanalysisd 122%, OrbStack Helper 22%",
+        "swap in use: 1.341 GB (the model may be paging)",
+        "swap in use: 1.349 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s1",
+      "started": "2026-12-04T19:50:35+00:00",
+      "status": "timeout",
+      "tool_calls": 0,
+      "tools_executed": false,
+      "wall_s": 900.0,
+      "warnings": [
+        "busy: OrbStack Helper 258%, mediaanalysisd 100%",
+        "swap in use: 1.341 GB (the model may be paging)",
+        "swap in use: 1.873 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:23:49+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 86.3,
+      "warnings": [
+        "busy: OrbStack Helper 57%, launchd 29%",
+        "memory free 6%: under pressure",
+        "swap in use: 1.901 GB (the model may be paging)",
+        "swap in use: 2.097 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "0",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:07:11+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 1.7,
+      "warnings": [
+        "busy: OrbStack Helper 32%",
+        "busy: mediaanalysisd 97%",
+        "swap in use: 2.037 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": "{\"work_order\":\"WAIT\",\"asset\":\"WAIT\",\"sensor\":\"WAIT\",\"observations\":0,\"start\":\"2023-01-01T00:00:00Z\",\"end\":\"2023-01-01T00:00:00Z\",\"anomalies_found\":false}",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "direct_llm_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:08:42+00:00",
+      "status": "done",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 3.6,
+      "warnings": [
+        "busy: OrbStack Helper 204%, mediaanalysisd 86%",
+        "swap in use: 1.998 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": "not_measured_server_dead",
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:25:17+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": false,
+      "wall_s": 7.5,
+      "warnings": [
+        "busy: OrbStack Helper 40%",
+        "swap in use: 2.026 GB (the model may be paging)",
+        "swap in use: 2.034 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": "1",
+      "log_404": false,
+      "model": "minicpm5-2b",
+      "passed": true,
+      "post_hoc": null,
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_2",
+      "scenario": "2",
+      "servers_ok": [
+        "wo"
+      ],
+      "session": "s2",
+      "started": "2026-12-04T20:07:13+00:00",
+      "status": "done",
+      "tool_calls": 11,
+      "tools_executed": true,
+      "wall_s": 86.7,
+      "warnings": [
+        "busy: mediaanalysisd 116%, OrbStack Helper 48%",
+        "swap in use: 2.006 GB (the model may be paging)",
+        "swap in use: 2.03 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s2",
+      "started": "2026-12-04T20:08:48+00:00",
+      "status": "timeout",
+      "tool_calls": 0,
+      "tools_executed": false,
+      "wall_s": 900.0,
+      "warnings": [
+        "busy: OrbStack Helper 236%, mediaanalysisd 100%",
+        "swap in use: 1.901 GB (the model may be paging)",
+        "swap in use: 1.998 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": "not_measured_server_dead",
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:33:00+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 1.1,
+      "warnings": [
+        "busy: OrbStack Helper 23%",
+        "swap in use: 2.049 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": "not_measured_server_dead",
+      "required": [
+        "wo"
+      ],
+      "run_id": "direct_llm_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:33:09+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 1.1,
+      "warnings": [
+        "swap in use: 2.042 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "direct_llm",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "direct_llm_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:31:21+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": null,
+      "wall_s": 89.3,
+      "warnings": [
+        "busy: OrbStack Helper 276%, mediaanalysisd 39%",
+        "swap in use: 1.799 GB (the model may be paging)",
+        "swap in use: 2.206 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": "not_measured_server_dead",
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_1",
+      "scenario": "1",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:32:51+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": false,
+      "wall_s": 7.5,
+      "warnings": [
+        "busy: OrbStack Helper 20%",
+        "swap in use: 2.049 GB (the model may be paging)",
+        "swap in use: 2.073 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": "not_measured_server_dead",
+      "required": [
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_2",
+      "scenario": "2",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:33:01+00:00",
+      "status": "error",
+      "tool_calls": 0,
+      "tools_executed": false,
+      "wall_s": 6.7,
+      "warnings": [
+        "busy: mediaanalysisd 109%, OrbStack Helper 27%",
+        "swap in use: 2.042 GB (the model may be paging)",
+        "swap in use: 2.049 GB (the model may be paging)"
+      ]
+    },
+    {
+      "agent": "stirrup_no_code",
+      "answer": null,
+      "log_404": true,
+      "model": "minicpm5-2b",
+      "passed": false,
+      "post_hoc": null,
+      "required": [
+        "iot",
+        "tsfm",
+        "wo"
+      ],
+      "run_id": "stirrup_no_code_3",
+      "scenario": "3",
+      "servers_ok": [],
+      "session": "s3",
+      "started": "2026-12-04T21:16:18+00:00",
+      "status": "timeout",
+      "tool_calls": 0,
+      "tools_executed": false,
+      "wall_s": 900.0,
+      "warnings": [
+        "busy: OrbStack Helper 262%",
+        "swap in use: 1.643 GB (the model may be paging)",
+        "swap in use: 1.807 GB (the model may be paging)"
+      ]
+    }
+  ],
+  "verdicts": {
+    "lfm2.5-8b-a1b": {
+      "baseline_passes": 0,
+      "baseline_runs": 9,
+      "device_rung_agent": true,
+      "post_hoc": {
+        "baseline_runs_measured": 9,
+        "not_measured_server_dead": [],
+        "tool_agent_runs_measured": 9
+      },
+      "runs": 18,
+      "runs_with_warnings": 18,
+      "sessions": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "stability": {
+        "direct_llm/1": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "direct_llm/2": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "direct_llm/3": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "stirrup_no_code/1": {
+          "passed": [
+            true,
+            true,
+            true
+          ],
+          "stable": true
+        },
+        "stirrup_no_code/2": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "stirrup_no_code/3": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        }
+      },
+      "timeouts_or_errors": 0,
+      "tool_agent_executed": 6,
+      "tool_agent_passes": 3,
+      "tool_agent_runs": 9,
+      "unsupported_scores": []
+    },
+    "minicpm5-2b": {
+      "baseline_passes": 0,
+      "baseline_runs": 9,
+      "device_rung_agent": false,
+      "post_hoc": {
+        "baseline_runs_measured": 7,
+        "not_measured_server_dead": [
+          "s2/stirrup_no_code_1",
+          "s3/direct_llm_1",
+          "s3/direct_llm_2",
+          "s3/stirrup_no_code_1",
+          "s3/stirrup_no_code_2"
+        ],
+        "tool_agent_runs_measured": 6
+      },
+      "runs": 18,
+      "runs_with_warnings": 18,
+      "sessions": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "stability": {
+        "direct_llm/1": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "direct_llm/2": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "direct_llm/3": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        },
+        "stirrup_no_code/1": {
+          "passed": [
+            true,
+            false,
+            false
+          ],
+          "stable": false
+        },
+        "stirrup_no_code/2": {
+          "passed": [
+            true,
+            true,
+            false
+          ],
+          "stable": false
+        },
+        "stirrup_no_code/3": {
+          "passed": [
+            false,
+            false,
+            false
+          ],
+          "stable": true
+        }
+      },
+      "timeouts_or_errors": 11,
+      "tool_agent_executed": 3,
+      "tool_agent_passes": 3,
+      "tool_agent_runs": 9,
+      "unsupported_scores": []
+    }
+  }
+}

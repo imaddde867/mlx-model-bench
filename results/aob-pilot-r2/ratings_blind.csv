@@ -1,0 +1,40 @@
+item,scenario,answer,tool_calls,servers_ok,effort,note
+item01,2,1,11,wo,,
+item02,1,2,5,iot wo,,
+item03,2,\boxed{1},1,wo,,
+item04,1,2,2,wo,,
+item05,3,,0,,,
+item06,2,\boxed{1},1,wo,,
+item07,1,,0,,,
+item08,3,,0,,,
+item09,1,2,2,wo,,
+item10,2,,0,,,
+item11,2,\boxed{1},1,wo,,
+item12,3,"{
+  ""work_order"": ""1000045"",
+  ""asset"": ""Chiller 6"",
+  ""sensor"": ""condenser water flow"",
+  ""observations"": 1,
+  ""start"": ""2020-04-29T08:00:00+00:00"",
+  ""anomalies_found"": false
+}",4,iot wo,,
+item13,3,"{
+  ""work_order"": ""1000045"",
+  ""asset"": ""Chiller 6"",
+  ""sensor"": ""condenser water flow"",
+  ""observations"": 1,
+  ""start"": ""2020-04-29T08:00:00+00:00"",
+  ""anomalies_found"": false
+}",4,iot wo,,
+item14,3,,0,,,
+item15,1,2,2,wo,,
+item16,2,1,49,wo,,
+item17,3,"{
+  ""work_order"": ""1000045"",
+  ""asset"": ""Chiller 6"",
+  ""sensor"": ""condenser water flow"",
+  ""observations"": 1,
+  ""start"": ""2020-04-29T08:00:00+00:00"",
+  ""anomalies_found"": false
+}",4,iot wo,,
+item18,1,,0,,,

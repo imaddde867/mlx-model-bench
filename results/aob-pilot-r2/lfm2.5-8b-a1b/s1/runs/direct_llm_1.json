@@ -1,0 +1,104 @@
+{
+  "after": {
+    "at": "2026-12-04T19:25:27+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.72,
+      "low_power_mode": 0,
+      "mem_free_pct": 50,
+      "power": "ac",
+      "swap_used_gb": 1.403,
+      "top_cpu": [
+        {
+          "cpu_pct": 22.9,
+          "proc": "python"
+        },
+        {
+          "cpu_pct": 1.4,
+          "proc": "OrbStack Helper"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 1.403 GB (the model may be paging)",
+      "busy: python 23%"
+    ]
+  },
+  "agent": "direct_llm",
+  "before": {
+    "at": "2026-12-04T19:25:16+00:00",
+    "snap": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.67,
+      "low_power_mode": 0,
+      "mem_free_pct": 47,
+      "power": "ac",
+      "swap_used_gb": 1.403,
+      "top_cpu": [
+        {
+          "cpu_pct": 10.6,
+          "proc": "mdworker_shared"
+        },
+        {
+          "cpu_pct": 8.2,
+          "proc": "OrbStack Helper"
+        },
+        {
+          "cpu_pct": 1.2,
+          "proc": "WindowServer"
+        }
+      ]
+    },
+    "warnings": [
+      "swap in use: 1.403 GB (the model may be paging)"
+    ]
+  },
+  "checkpoint": "mlx-4bit",
+  "cmd": [
+    "uv",
+    "run",
+    "direct-llm-agent",
+    "--model-id",
+    "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+    "--scenario-id",
+    "1",
+    "--run-id",
+    "direct_llm_1",
+    "<question>"
+  ],
+  "ended": "2026-12-04T19:25:27+00:00",
+  "exit": 0,
+  "model": "lfm2.5-8b-a1b",
+  "run_id": "direct_llm_1",
+  "scenario": "1",
+  "server": {
+    "chat_template_args": {
+      "preserve_thinking": false
+    },
+    "cmd": [
+      "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+      "-m",
+      "mlx_lm.server",
+      "--model",
+      "/Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8090",
+      "--prompt-cache-size",
+      "1",
+      "--chat-template-args",
+      "{\"preserve_thinking\": false}",
+      "--max-tokens",
+      "4096"
+    ],
+    "max_tokens": 4096,
+    "prompt_cache_size": 1,
+    "ready_s": 2.1
+  },
+  "session": "s1",
+  "started": "2026-12-04T19:25:16+00:00",
+  "status": "done",
+  "trajectory": "results/aob-pilot-r2/lfm2.5-8b-a1b/s1/trajectories/direct_llm_1.json",
+  "wall_s": 11.3
+}

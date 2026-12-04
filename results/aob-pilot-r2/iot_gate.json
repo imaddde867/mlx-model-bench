@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-04T19:20:29+00:00",
+  "exit": 0,
+  "ok": true,
+  "result": {
+    "asset_id": "Chiller 6",
+    "assettype": "CHILLER",
+    "description": "Chiller 6 (chilled-water plant)",
+    "installdate": null,
+    "location": "MAIN-MECH-CH6",
+    "message": "asset Chiller 6 is a CHILLER at MAIN-MECH-CH6 with 12 installed sensors.",
+    "n_installed_sensors": 12,
+    "site_name": "MAIN",
+    "status": "OPERATING",
+    "vintage": null
+  },
+  "server": {
+    "args": [
+      "run",
+      "--directory",
+      "/Users/imadeddine/projects/AssetOpsBench",
+      "iot-mcp-server"
+    ],
+    "command": "uv",
+    "cwd": "/Users/imadeddine/projects/AssetOpsBench",
+    "env": null
+  }
+}
