@@ -15,7 +15,7 @@ changes in the paper, change it here in the same commit.
 | OptiQ engine failure | 10.5 GiB request vs 8.88 GiB per-allocation limit | `P0.md` §"Verdicts" |
 | Complete-trial rule | warm-up + 5 kept trials | `bench.py` (`MIN_PUBLISHABLE_TRIALS`), commit `bd42da9` |
 | Blind slot check | warning at >= 1.0-point spread | `score_quality.py:131`, commit `956868d` |
-| Offline tests | 271 | `python3 -m unittest discover -s tests` (2026-12-04: 271 OK) |
+| Offline tests | 273 | `python3 -m unittest discover -s tests` (2026-12-06: 273 OK) |
 | Replicated design | 5 blocks x 4 models, fresh process, median of 5 session medians; two studies, reported separately | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md` (December, quoted); `results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md` (October) |
 | LFM long response | 12.604 s (October 12.632), 8,542 prompt / 290 generated tokens | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md`, main table |
 | Nemotron long response | 14.356 s (October 14.462), 8,369 prompt / 4 generated tokens | same file |
