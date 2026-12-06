@@ -318,9 +318,13 @@ LFM2.5 used \texttt{CHILLER6} after the registry listed \texttt{Chiller 6},
 called a nonexistent tool, and skipped the time-series server. After 30 turns
 it reported 1 observation and no anomalies as a completed check. The scorer
 recorded a failure against 2{,}876 observations with anomalies present.
-For completed round-2 tool-agent runs, one blinded rater gave scores of 0, 1, 2,
-and 3 to (3, 3, 0, 3) LFM2.5 runs and (3, 0, 0, 0) MiniCPM5 runs, respectively,
-and all six incomplete runs (all MiniCPM5) received a 3 by rule.
+
+A single blinded rater scored correction effort on a 0 to 3 scale
+(0 for a correct, tool-grounded answer needing no correction and 3 for a
+restart or unsafe answer) for the 12 completed round-2 tool-agent runs:
+LFM2.5's nine runs received three 0s, three 1s and three 3s, and MiniCPM5's
+three runs all received 0 (only three of nine completed). All six incomplete
+runs (all MiniCPM5) were scored 3 by rule.
 
 Only LFM2.5 met the device rung for the agent in all three sessions. Both
 models fell short of the agent reliability rung.
