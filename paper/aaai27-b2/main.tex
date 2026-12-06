@@ -58,9 +58,8 @@ from published benchmark tables. A table reports measurements under specific
 conditions; a deployment decision requires evidence about the intended task,
 context length and system load. This paper asks, for each type of deployment
 claim, what evidence an open local benchmark~\citep{mlxbench} produced and
-whether that evidence was sufficient. The answer takes the form of a
-claim--evidence ladder that can serve as a worksheet for the kind of audit this
-Bridge conducts: setting deployment criteria, reviewing the evidence and
+whether that evidence was sufficient. Our answer is a claim--evidence ladder,
+usable as a worksheet for the kind of audit this Bridge conducts: setting deployment criteria, reviewing the evidence and
 identifying missing checks.
 
 The benchmark compares four models selected to fit a 16\,GB Apple M4:
@@ -111,11 +110,10 @@ the study. The status column is produced from the committed records by
 \label{tab:ladder}
 \end{table*}
 
-The status column is not written by hand: a script in the repository reads
-the provenance records, load tests, replicated sessions, blind-round summaries
-and agent-evaluation records of a checkpoint and reports which rungs they
-support, applying the rule that a rung counts only if every rung below it is
-met. Our study meets the first two rungs and part of the third. It supports a
+A script in the repository produces the status column. It reads the
+provenance records, load tests, replicated sessions, blind-round summaries and
+agent-evaluation records of a checkpoint and reports which rungs they support;
+a rung counts only if every rung below it is met. Our study meets the first two rungs and part of the third. It supports a
 provisional shortlist for one machine and one retrieval workload. It does not support a
 general ranking, a quality ranking or a claim of agent reliability.
 
@@ -163,7 +161,7 @@ differs from the published version.
 
 \section{Measurement Choices and Conclusions}
 
-All values below are taken from committed result files~\citep{mlxbench}.
+All values below come from committed result files~\citep{mlxbench}.
 Prompt-token counts depend on each model's tokenizer and are not comparable
 across models.
 
@@ -216,9 +214,8 @@ LFM2.5 4-bit (53 prompt tokens, 256 generated; 8.47B total and about 1.3B active
 parameters) measured 86.1\,tok/s [82.6--86.6], compared with 70.9
 [69.8--73.1] in the original run: a 21\% difference with non-overlapping ranges
 for the same checkpoint and prompt. The repeated run was recorded with other
-applications open and was nevertheless faster, so background load does not
-explain the difference, and the earlier run lacks the system snapshots needed to
-explain it. The difference exceeds the gap between two models in the original
+applications open and was still faster, so background load does not explain
+the difference. The earlier run lacks the system snapshots needed to explain it. The difference exceeds the gap between two models in the original
 table (MiniCPM5 4-bit at 69.0\,tok/s with 55 prompt tokens and LFM2.5 4-bit at
 70.9\,tok/s with 53, each with 256 generated tokens). The replicated
 studies therefore use the session, not the request, as the unit of analysis.
@@ -245,9 +242,9 @@ operating-system update: no swap was in use and the CPU speed limit read 100\%
 in all 460 snapshots, but background processes, mainly file indexing, exceeded
 the 15\% CPU warning threshold in all 20 sessions. Response times in the two
 studies differ by less than 2.3\% per cell. We did not pool the studies or
-exclude or relabel any session. Planned conditions
-therefore do not establish measured conditions; the per-trial records are
-required to determine which measurements were taken without interference.
+exclude or relabel any session. A plan for clean runs therefore does not show
+that the runs were clean; only the per-trial records can show which
+measurements were taken without interference.
 
 \section{Pilot: AssetOpsBench on the Same Device}
 
@@ -356,7 +353,7 @@ derived from a single study and should be tested against others.
 A local benchmark with enforced checks can establish that a checkpoint is the
 named file, that it runs on the target device, and what its latency and memory
 are on a stated workload. Our study provides no evidence beyond these; the
-agent pilot gives counts that reach no further rung. The choice of endpoint, grader and unit of analysis each changed a
+agent pilot gives counts that reach no further rung. The choices of endpoint, grader and unit of analysis each changed a
 conclusion, and the defects found during the study are now caught by checks in
 an open harness that others can reuse. We recommend that benchmark reports state which rungs of
 the claim--evidence ladder their evidence supports.
