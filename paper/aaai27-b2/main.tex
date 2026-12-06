@@ -12,6 +12,7 @@
 \usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
 \frenchspacing  % DO NOT CHANGE THIS
 \usepackage{booktabs}
+\usepackage{array}
 \pdfinfo{
 /TemplateVersion (2027.1)
 }
@@ -56,10 +57,9 @@ Practitioners who deploy language models on 16\,GB devices often select a model
 from published benchmark tables. A table reports measurements under specific
 conditions; a deployment decision requires evidence about the intended task,
 context length and system load. This paper asks, for each type of deployment
-claim, what evidence an open local benchmark \citep{mlxbench} produced and
-whether that evidence was sufficient. The answer takes the form of a
-claim--evidence ladder that can serve as a worksheet for the kind of audit this
-Bridge conducts: setting deployment criteria, reviewing the evidence and
+claim, what evidence an open local benchmark~\citep{mlxbench} produced and
+whether that evidence was sufficient. Our answer is a claim--evidence ladder,
+usable as a worksheet for the kind of audit this Bridge conducts: setting deployment criteria, reviewing the evidence and
 identifying missing checks.
 
 The benchmark compares four models selected to fit a 16\,GB Apple M4:
@@ -91,7 +91,7 @@ recommendation.
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{p{0.21\textwidth}p{0.37\textwidth}p{0.33\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
 \toprule
 Claim & Minimum evidence & This study \\
 \midrule
@@ -110,11 +110,10 @@ the study. The status column is produced from the committed records by
 \label{tab:ladder}
 \end{table*}
 
-The status column is not written by hand: a script in the repository reads
-the provenance records, load tests, replicated sessions, blind-round summaries
-and agent-evaluation records of a checkpoint and reports which rungs they
-support, applying the rule that a rung counts only if every rung below it is
-met. Our study meets the first two rungs and part of the third. It supports a
+A script in the repository produces the status column. It reads the
+provenance records, load tests, replicated sessions, blind-round summaries and
+agent-evaluation records of a checkpoint and reports which rungs they support;
+a rung counts only if every rung below it is met. Our study meets the first two rungs and part of the third. It supports a
 provisional shortlist for one machine and one retrieval workload. It does not support a
 general ranking, a quality ranking or a claim of agent reliability.
 
@@ -155,14 +154,14 @@ the scoring script reports the mean score per slot and warns when the spread is
 one point or more.
 \end{itemize}
 
-An offline suite of 271 tests checks this logic without models or hardware.
+An offline suite of 273 tests checks this logic without models or hardware.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
 differs from the published version.
 
 \section{Measurement Choices and Conclusions}
 
-All values below are taken from committed result files \citep{mlxbench}.
+All values below come from committed result files~\citep{mlxbench}.
 Prompt-token counts depend on each model's tokenizer and are not comparable
 across models.
 
@@ -184,7 +183,7 @@ fastest therefore depends on the endpoint and on prompt length
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig_endpoint.pdf}
+\includegraphics[width=\columnwidth]{fig_outlined.pdf}
 \caption{Response-end time against prompt length for the four 4-bit
 checkpoints in the second replicated study: median of five session medians, with
 the range of session medians as error bars. Prompt-token counts are per
@@ -215,9 +214,8 @@ LFM2.5 4-bit (53 prompt tokens, 256 generated; 8.47B total and about 1.3B active
 parameters) measured 86.1\,tok/s [82.6--86.6], compared with 70.9
 [69.8--73.1] in the original run: a 21\% difference with non-overlapping ranges
 for the same checkpoint and prompt. The repeated run was recorded with other
-applications open and was nevertheless faster, so background load does not
-explain the difference, and the earlier run lacks the system snapshots needed to
-explain it. The difference exceeds the gap between two models in the original
+applications open and was still faster, so background load does not explain
+the difference. The earlier run lacks the system snapshots needed to explain it. The difference exceeds the gap between two models in the original
 table (MiniCPM5 4-bit at 69.0\,tok/s with 55 prompt tokens and LFM2.5 4-bit at
 70.9\,tok/s with 53, each with 256 generated tokens). The replicated
 studies therefore use the session, not the request, as the unit of analysis.
@@ -244,17 +242,17 @@ operating-system update: no swap was in use and the CPU speed limit read 100\%
 in all 460 snapshots, but background processes, mainly file indexing, exceeded
 the 15\% CPU warning threshold in all 20 sessions. Response times in the two
 studies differ by less than 2.3\% per cell. We did not pool the studies or
-exclude or relabel any session. Planned conditions
-therefore do not establish measured conditions; the per-trial records are
-required to determine which measurements were taken without interference.
+exclude or relabel any session. A plan for clean runs therefore does not show
+that the runs were clean; only the per-trial records can show which
+measurements were taken without interference.
 
 \section{Pilot: AssetOpsBench on the Same Device}
 
-AssetOpsBench (AOB) \citep{patel2025assetopsbench} evaluates tool-using agents
+AssetOpsBench (AOB)~\citep{patel2025assetopsbench} evaluates tool-using agents
 on industrial asset operations and maintenance scenarios, scores structured
 answers with a deterministic strict exact-match scorer and asks users to record
-the dataset revision, configuration and code commit \citep{aobrepo}. Its CODS
-2025 retrospective \citep{patel2026cods} reports public and private scores
+the dataset revision, configuration and code commit~\citep{aobrepo}. Its CODS
+2025 retrospective~\citep{patel2026cods} reports public and private scores
 correlating at $r=0.69$ for planning but $r=-0.13$ for execution, and changing
 the scaling of one term in the composite score would exchange the top two
 teams. In ladder terms, a leaderboard position supports a claim about the
@@ -276,7 +274,7 @@ Table~\ref{tab:aob} gives the primary round.
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lcccc}
+\begin{tabular}{lrrrr}
 \toprule
  & \multicolumn{3}{c}{Tool agent, scenario} & No tools \\
 Model & 1 & 2 & 3 & 1 to 3 \\
@@ -327,19 +325,17 @@ three runs all received 0 (only three of nine completed). All six incomplete
 runs (all MiniCPM5) were scored 3 by rule.
 
 Only LFM2.5 met the device rung for the agent in all three sessions. Both
-models fell short of the agent reliability rung.
+models fell short of the agent-reliability rung.
 
 \section{Related Work}
 
-HELM reports multiple metrics across scenarios \citep{liang2022helm}, and
-MLPerf Inference fixes measurement rules for latency and throughput
-\citep{reddi2020mlperf}. We add weight provenance and determinism checks on a
-single consumer device. Work on benchmark variance \citep{madaan2024variance}
-and statistical reporting \citep{miller2024errorbars} relates model differences
+HELM reports multiple metrics across scenarios~\citep{liang2022helm}, and
+MLPerf Inference fixes measurement rules for latency and throughput~\citep{reddi2020mlperf}. We add weight provenance and determinism checks on a
+single consumer device. Work on benchmark variance~\citep{madaan2024variance}
+and statistical reporting~\citep{miller2024errorbars} relates model differences
 to measurement variability. Our unit-of-analysis case shows this for latency.
-Position bias in model-based judges \citep{wang2023fair} motivates our balanced
-blind slots for human raters. For agents, the Agentic Benchmark Checklist
-\citep{zhu2025abc} shows that flaws in task and outcome validity can change
+Position bias in model-based judges~\citep{wang2023fair} motivates our balanced
+blind slots for human raters. For agents, the Agentic Benchmark Checklist~\citep{zhu2025abc} shows that flaws in task and outcome validity can change
 measured performance substantially. The ladder complements such checklists by
 recording which deployment claims a body of evidence supports.
 
@@ -357,7 +353,7 @@ derived from a single study and should be tested against others.
 A local benchmark with enforced checks can establish that a checkpoint is the
 named file, that it runs on the target device, and what its latency and memory
 are on a stated workload. Our study provides no evidence beyond these; the
-agent pilot gives counts that reach no further rung. The choice of endpoint, grader and unit of analysis each changed a
+agent pilot gives counts that reach no further rung. The choices of endpoint, grader and unit of analysis each changed a
 conclusion, and the defects found during the study are now caught by checks in
 an open harness that others can reuse. We recommend that benchmark reports state which rungs of
 the claim--evidence ladder their evidence supports.
