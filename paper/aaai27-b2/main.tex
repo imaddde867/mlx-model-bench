@@ -12,6 +12,7 @@
 \usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
 \frenchspacing  % DO NOT CHANGE THIS
 \usepackage{booktabs}
+\usepackage{array}
 \pdfinfo{
 /TemplateVersion (2027.1)
 }
@@ -56,7 +57,7 @@ Practitioners who deploy language models on 16\,GB devices often select a model
 from published benchmark tables. A table reports measurements under specific
 conditions; a deployment decision requires evidence about the intended task,
 context length and system load. This paper asks, for each type of deployment
-claim, what evidence an open local benchmark \citep{mlxbench} produced and
+claim, what evidence an open local benchmark~\citep{mlxbench} produced and
 whether that evidence was sufficient. The answer takes the form of a
 claim--evidence ladder that can serve as a worksheet for the kind of audit this
 Bridge conducts: setting deployment criteria, reviewing the evidence and
@@ -91,7 +92,7 @@ recommendation.
 \begin{table*}[t]
 \centering
 \small
-\begin{tabular}{p{0.21\textwidth}p{0.37\textwidth}p{0.33\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
 \toprule
 Claim & Minimum evidence & This study \\
 \midrule
@@ -162,7 +163,7 @@ differs from the published version.
 
 \section{Measurement Choices and Conclusions}
 
-All values below are taken from committed result files \citep{mlxbench}.
+All values below are taken from committed result files~\citep{mlxbench}.
 Prompt-token counts depend on each model's tokenizer and are not comparable
 across models.
 
@@ -250,11 +251,11 @@ required to determine which measurements were taken without interference.
 
 \section{Pilot: AssetOpsBench on the Same Device}
 
-AssetOpsBench (AOB) \citep{patel2025assetopsbench} evaluates tool-using agents
+AssetOpsBench (AOB)~\citep{patel2025assetopsbench} evaluates tool-using agents
 on industrial asset operations and maintenance scenarios, scores structured
 answers with a deterministic strict exact-match scorer and asks users to record
-the dataset revision, configuration and code commit \citep{aobrepo}. Its CODS
-2025 retrospective \citep{patel2026cods} reports public and private scores
+the dataset revision, configuration and code commit~\citep{aobrepo}. Its CODS
+2025 retrospective~\citep{patel2026cods} reports public and private scores
 correlating at $r=0.69$ for planning but $r=-0.13$ for execution, and changing
 the scaling of one term in the composite score would exchange the top two
 teams. In ladder terms, a leaderboard position supports a claim about the
@@ -276,7 +277,7 @@ Table~\ref{tab:aob} gives the primary round.
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lcccc}
+\begin{tabular}{lrrrr}
 \toprule
  & \multicolumn{3}{c}{Tool agent, scenario} & No tools \\
 Model & 1 & 2 & 3 & 1 to 3 \\
@@ -327,19 +328,17 @@ three runs all received 0 (only three of nine completed). All six incomplete
 runs (all MiniCPM5) were scored 3 by rule.
 
 Only LFM2.5 met the device rung for the agent in all three sessions. Both
-models fell short of the agent reliability rung.
+models fell short of the agent-reliability rung.
 
 \section{Related Work}
 
-HELM reports multiple metrics across scenarios \citep{liang2022helm}, and
-MLPerf Inference fixes measurement rules for latency and throughput
-\citep{reddi2020mlperf}. We add weight provenance and determinism checks on a
-single consumer device. Work on benchmark variance \citep{madaan2024variance}
-and statistical reporting \citep{miller2024errorbars} relates model differences
+HELM reports multiple metrics across scenarios~\citep{liang2022helm}, and
+MLPerf Inference fixes measurement rules for latency and throughput~\citep{reddi2020mlperf}. We add weight provenance and determinism checks on a
+single consumer device. Work on benchmark variance~\citep{madaan2024variance}
+and statistical reporting~\citep{miller2024errorbars} relates model differences
 to measurement variability. Our unit-of-analysis case shows this for latency.
-Position bias in model-based judges \citep{wang2023fair} motivates our balanced
-blind slots for human raters. For agents, the Agentic Benchmark Checklist
-\citep{zhu2025abc} shows that flaws in task and outcome validity can change
+Position bias in model-based judges~\citep{wang2023fair} motivates our balanced
+blind slots for human raters. For agents, the Agentic Benchmark Checklist~\citep{zhu2025abc} shows that flaws in task and outcome validity can change
 measured performance substantially. The ladder complements such checklists by
 recording which deployment claims a body of evidence supports.
 
