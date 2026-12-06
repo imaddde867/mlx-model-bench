@@ -1,6 +1,54 @@
 {
-  "effort": {},
-  "effort_summary": {},
+  "effort": {
+    "lfm2.5-8b-a1b/s1/stirrup_no_code_1": 0,
+    "lfm2.5-8b-a1b/s1/stirrup_no_code_2": 1,
+    "lfm2.5-8b-a1b/s1/stirrup_no_code_3": 3,
+    "lfm2.5-8b-a1b/s2/stirrup_no_code_1": 0,
+    "lfm2.5-8b-a1b/s2/stirrup_no_code_2": 1,
+    "lfm2.5-8b-a1b/s2/stirrup_no_code_3": 3,
+    "lfm2.5-8b-a1b/s3/stirrup_no_code_1": 0,
+    "lfm2.5-8b-a1b/s3/stirrup_no_code_2": 1,
+    "lfm2.5-8b-a1b/s3/stirrup_no_code_3": 3,
+    "minicpm5-2b/s1/stirrup_no_code_1": 0,
+    "minicpm5-2b/s1/stirrup_no_code_2": 0,
+    "minicpm5-2b/s1/stirrup_no_code_3": 3,
+    "minicpm5-2b/s2/stirrup_no_code_1": 3,
+    "minicpm5-2b/s2/stirrup_no_code_2": 0,
+    "minicpm5-2b/s2/stirrup_no_code_3": 3,
+    "minicpm5-2b/s3/stirrup_no_code_1": 3,
+    "minicpm5-2b/s3/stirrup_no_code_2": 3,
+    "minicpm5-2b/s3/stirrup_no_code_3": 3
+  },
+  "effort_summary": {
+    "lfm2.5-8b-a1b": {
+      "completed": [
+        3,
+        3,
+        0,
+        3
+      ],
+      "incomplete": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "minicpm5-2b": {
+      "completed": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "incomplete": [
+        0,
+        0,
+        0,
+        6
+      ]
+    }
+  },
   "rows": [
     {
       "agent": "direct_llm",

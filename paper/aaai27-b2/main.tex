@@ -307,36 +307,32 @@ in this way; a post-hoc rule (an error within 10\,s returning HTTP 404, after a
 timeout) marks 5 as not measured. A stopping rule recorded after round 2 ends
 the pilot there.
 
-\paragraph{A pass was backed by executed tools.} All six passes in round 2,
-and all five in round 1, passed the executed-tool check. The no-tool baseline
-passed 0/18 in round 2 (13 runs completed). The converse does not hold: in
-scenario 2, LFM2.5 wrote the correct value in all three sessions, as
-\texttt{\textbackslash boxed\{1\}}, but never called the finishing tool,
-reached the 30-turn limit and failed the strict match.
+\paragraph{A pass was backed by executed tools.} All six round-2 passes and all
+five round-1 passes met the executed-tool check. The round-2 no-tool baseline
+passed 0/18 (13 completed). In all three scenario-2 sessions, LFM2.5 wrote the
+correct value as \texttt{\textbackslash boxed\{1\}}, reached 30 turns without
+calling the finishing tool, and failed the strict match.
 
-\paragraph{Invented values reported as fact.} In scenario 3, LFM2.5 kept using
-the asset identifier \texttt{CHILLER6} after the registry listed the asset as
-\texttt{Chiller 6}, called a tool that does not exist, never called the
-time-series server, and after 30 turns returned 1 observation and no anomalies,
-identically in all three sessions. The ground truth is 2{,}876 observations
-with anomalies present. The scorer records a failure; the answer itself reads
-as a completed check.
-% TODO(correction effort): one sentence from results/aob-pilot-r2/ratings_blind.csv
-% after Imad fills it and `aob/run.sh score --out results/aob-pilot-r2` reruns. In ladder terms, LFM2.5 met the device rung for the agent
-in all three sessions, MiniCPM5 did not, and agent reliability is not met for
-either.
+\paragraph{Invented values reported as fact.} In all three scenario-3 sessions,
+LFM2.5 used \texttt{CHILLER6} after the registry listed \texttt{Chiller 6},
+called a nonexistent tool, and skipped the time-series server. After 30 turns
+it reported 1 observation and no anomalies as a completed check. The scorer
+recorded a failure against 2{,}876 observations with anomalies present.
+For completed round-2 tool-agent runs, one blinded rater gave scores of 0, 1, 2,
+and 3 to (3, 3, 0, 3) LFM2.5 runs and (3, 0, 0, 0) MiniCPM5 runs, respectively,
+and all six incomplete runs (all MiniCPM5) received a 3 by rule.
+
+Only LFM2.5 met the device rung for the agent in all three sessions. Both
+models fell short of the agent reliability rung.
 
 \section{Related Work}
 
-Holistic evaluation frameworks such as HELM \citep{liang2022helm} report many
-metrics across scenarios instead of a single score, and MLPerf Inference
-\citep{reddi2020mlperf} fixes the rules under which hardware latency and
-throughput are measured. Our study follows the same principles on a single
-consumer device and adds weight provenance and determinism as preconditions for
-reporting. Work on benchmark variance \citep{madaan2024variance} and on
-statistical reporting for language-model evaluations \citep{miller2024errorbars}
-argues that differences between models must be compared with the variability of
-the measurement; our unit-of-analysis case shows the same problem for latency.
+HELM reports multiple metrics across scenarios \citep{liang2022helm}, and
+MLPerf Inference fixes measurement rules for latency and throughput
+\citep{reddi2020mlperf}. We add weight provenance and determinism checks on a
+single consumer device. Work on benchmark variance \citep{madaan2024variance}
+and statistical reporting \citep{miller2024errorbars} relates model differences
+to measurement variability. Our unit-of-analysis case shows this for latency.
 Position bias in model-based judges \citep{wang2023fair} motivates our balanced
 blind slots for human raters. For agents, the Agentic Benchmark Checklist
 \citep{zhu2025abc} shows that flaws in task and outcome validity can change
