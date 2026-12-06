@@ -1,0 +1,23 @@
+# item18 (scenario 1)
+
+## Question
+
+```
+During a site-level maintenance review, reliability engineers are separating work belonging to the primary plant from work recorded against other facilities. Please count how many work orders are logged at the main site, including every work order regardless of status, priority, or work type. Exclude any work order recorded against a different site. Return only the final count as a single integer. Do not include anything beyond this.
+```
+
+## Ground truth
+
+```
+2
+```
+
+## Tool calls
+
+No trajectory was recorded: the run did not complete.
+
+## Final answer
+
+```
+
+```
