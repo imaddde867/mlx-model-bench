@@ -12,3 +12,6 @@ __pycache__/
 # Paper preview: keep only the built PDF.
 /paper/aaai27-b2/preview/*
 !/paper/aaai27-b2/preview/main.pdf
+
+# AOB pilot: raw logs stay local; run records, trajectories and reports are evidence.
+/results/aob-pilot*/logs/

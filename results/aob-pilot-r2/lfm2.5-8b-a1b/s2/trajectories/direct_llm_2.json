@@ -1,0 +1,21 @@
+{
+  "run_id": "direct_llm_2",
+  "scenario_id": "2",
+  "runner": "direct-llm-agent",
+  "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+  "question": "During a maintenance review at the main site, reliability engineers are separating failure-driven corrective work from routine preventive and predictive activity. Please count how many work orders at the main site describe corrective action taken in response to an identified failure or defect. Exclude scheduled preventive maintenance and exploratory or investigative jobs where no failure has been confirmed. Return only the final count as a single integer. Do not include anything beyond this.",
+  "answer": "0",
+  "trajectory": {
+    "turns": [
+      {
+        "index": 0,
+        "text": "0",
+        "tool_calls": [],
+        "input_tokens": 231,
+        "output_tokens": 946,
+        "duration_ms": 12060.363250006048
+      }
+    ],
+    "started_at": "2026-12-04T20:25:32.722405+00:00"
+  }
+}

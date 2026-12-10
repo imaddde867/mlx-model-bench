@@ -1,0 +1,13 @@
+{
+  "aob_build_note": "litellm built from source with RUSTUP_TOOLCHAIN=stable",
+  "aob_head": "7f1c092f533c23bab6dc60cfefc2681ae70534cd",
+  "at": "2026-12-04T18:20:16+00:00",
+  "chip": "Apple M4",
+  "couchdb": "{\"couchdb\":\"Welcome\",\"version\":\"3.5.3\",\"git_sha\":\"7a1f97558\",\"uuid\":\"863d4f3509c2307f5606eb97d50877f7\",\"features\":[\"access-ready\",\"partitioned\",\"pluggable-storage-engines\",\"reshard\",\"scheduler\"],\"vendor\":{\"name\":\"The Apache Software Foundation\"}}\n",
+  "docker": "29.8.2",
+  "macos": "27.2.1",
+  "mlx_versions": "0.32.4 0.32.2",
+  "ram_bytes": "17179869184",
+  "repo_head": "2f101e3271c95aa4fb1a188f359cdaf557fe3314",
+  "uv": "uv 0.10.9 (f675560f3 2026-03-06)"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "agents": [
+      "stirrup_no_code",
+      "direct_llm"
+    ],
+    "models": [
+      "lfm2.5-8b-a1b",
+      "minicpm5-2b"
+    ],
+    "scenarios": [
+      "1",
+      "2",
+      "3"
+    ],
+    "session": "s1"
+  },
+  {
+    "agents": [
+      "direct_llm",
+      "stirrup_no_code"
+    ],
+    "models": [
+      "minicpm5-2b",
+      "lfm2.5-8b-a1b"
+    ],
+    "scenarios": [
+      "2",
+      "3",
+      "1"
+    ],
+    "session": "s2"
+  },
+  {
+    "agents": [
+      "stirrup_no_code",
+      "direct_llm"
+    ],
+    "models": [
+      "lfm2.5-8b-a1b",
+      "minicpm5-2b"
+    ],
+    "scenarios": [
+      "3",
+      "1",
+      "2"
+    ],
+    "session": "s3"
+  }
+]

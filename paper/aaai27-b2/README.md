@@ -18,6 +18,8 @@ Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its 
 - [ ] Run `python3 paper/aaai27-b2/style_check.py`; it must report 0 hits after any edit.
 - [ ] If the 4-page limit includes references, trim (current preview: body plus references fill 4 pages).
 - [ ] Regenerate evidence: `python3 paper/aaai27-b2/make_figure.py` and `python3 evidence_card.py --all`.
+      After `make_figure.py`, re-outline the figure fonts (the paper includes the outlined copy):
+      `cd paper/aaai27-b2 && gs -o fig_outlined.pdf -sDEVICE=pdfwrite -dNoOutputFonts fig_endpoint.pdf`
 - [ ] At submission, tag the exact commit the paper cites:
       `git tag -a aaai27-b2-submission -m "AAAI-27 Bridge B2 submission" && git push origin aaai27-b2-submission`
 - [ ] Submit by Dec 7 AoE. Aim for Dec 6 evening Helsinki time.

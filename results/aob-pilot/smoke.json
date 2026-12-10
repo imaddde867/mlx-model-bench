@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-04T18:25:29+00:00",
+  "results": {
+    "lfm2.5-8b-a1b": {
+      "server": {
+        "chat_template_args": {
+          "preserve_thinking": false
+        },
+        "cmd": [
+          "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+          "-m",
+          "mlx_lm.server",
+          "--model",
+          "/Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8090",
+          "--chat-template-args",
+          "{\"preserve_thinking\": false}",
+          "--max-tokens",
+          "4096"
+        ],
+        "max_tokens": 4096,
+        "ready_s": 2.5
+      },
+      "server_help": "Calling `python -m mlx_lm.server...` directly is deprecated. Use `mlx_lm.server...` or `python -m mlx_lm server ...` instead.\nusage: server.py [-h] [--model MODEL] [--adapter-path ADAPTER_PATH]\n                 [--host HOST] [--port PORT]\n                 [--allowed-origins ALLOWED_ORIGINS]\n                 [--draft-model DRAFT_MODEL]\n                 [--num-draft-tokens NUM_DRAFT_TOKENS] [--trust-remote-code]\n                 [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}]\n                 [--chat-template CHAT_TEMPLATE] [--use-default-chat-template]\n                 [--temp TEMP] [--top-p TOP_P] [--top-k TOP_K] [--min-p MIN_P]\n                 [--max-tokens MAX_TOKENS]\n                 [--chat-template-args CHAT_TEMPLATE_ARGS]\n                 [--decode-concurrency DECODE_CONCURRENCY]\n                 [--prompt-concurrency PROMPT_CONCURRENCY]\n                 [--prefill-step-size PREFILL_STEP_SIZE]\n                 [--prompt-cache-size PROMPT_CACHE_SIZE]\n                 [--prompt-cache-bytes PROMPT_CACHE_BYTES] [--kv-bits KV_BITS]\n                 [--kv-group-size KV_GROUP_SIZE]\n                 [--quantized-kv-start QUANTIZED_KV_START] [--pipeline]\n\nMLX Http Server.\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL         The path to the MLX model weights, tokenizer, and\n                        config\n  --adapter-path ADAPTER_PATH\n                        Optional path for the trained adapter weights and\n                        config.\n  --host HOST           Host for the HTTP server (default: 127.0.0.1)\n  --port PORT           Port for the HTTP server (default: 8080)\n  --allowed-origins ALLOWED_ORIGINS\n                        Allowed origins (default: *)\n  --draft-model DRAFT_MODEL\n                        A model to be used for speculative decoding.\n  --num-draft-tokens NUM_DRAFT_TOKENS\n                        Number of tokens to draft when using speculative\n                        decoding.\n  --trust-remote-code   Enable trusting remote code for tokenizer\n  --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}\n                        Set the logging level (default: INFO)\n  --chat-template CHAT_TEMPLATE\n                        Specify a chat template for the tokenizer\n  --use-default-chat-template\n                        Use the default chat template\n  --temp TEMP           Default sampling temperature (default: 0.0)\n  --top-p TOP_P         Default nucleus sampling top-p (default: 1.0)\n  --top-k TOP_K         Default top-k sampling (default: 0, disables top-k)\n  --min-p MIN_P         Default min-p sampling (default: 0.0, disables min-p)\n  --max-tokens MAX_TOKENS\n                        Default maximum number of tokens to generate (default:\n                        512)\n  --chat-template-args CHAT_TEMPLATE_ARGS\n                        A JSON formatted string of arguments for the\n                        tokenizer's apply_chat_template, e.g.\n                        '{\"enable_thinking\":false}'\n  --decode-concurrency DECODE_CONCURRENCY\n                        When a request is batchable then decode that many\n                        requests in parallel\n  --prompt-concurrency PROMPT_CONCURRENCY\n                        When a request is batchable then process that many\n                        prompts in parallel\n  --prefill-step-size PREFILL_STEP_SIZE\n                        Step size for prefill processing (default: 2048)\n  --prompt-cache-size PROMPT_CACHE_SIZE\n                        Maximum number of distinct KV caches to hold in the\n                        prompt cache\n  --prompt-cache-bytes PROMPT_CACHE_BYTES\n                        Maximum size in bytes of the KV caches\n  --kv-bits KV_BITS     Number of bits for KV cache quantization (e.g., 4 or\n                        8). Reduces memory usage for long contexts. Disables\n                        batching, so requests are served one at a time.\n                        Default: None (full precision)\n  --kv-group-size KV_GROUP_SIZE\n                   ",
+      "tool_probe": {
+        "content": "",
+        "ok": true,
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "get_time"
+            },
+            "id": "affa9fa8-6dd9-4d52-bb4c-eb98706e773c",
+            "type": "function"
+          }
+        ]
+      }
+    },
+    "minicpm5-2b": {
+      "server": {
+        "chat_template_args": {
+          "enable_thinking": false
+        },
+        "cmd": [
+          "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+          "-m",
+          "mlx_lm.server",
+          "--model",
+          "/Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "8090",
+          "--chat-template-args",
+          "{\"enable_thinking\": false}",
+          "--max-tokens",
+          "4096"
+        ],
+        "max_tokens": 4096,
+        "ready_s": 2.0
+      },
+      "server_help": "Calling `python -m mlx_lm.server...` directly is deprecated. Use `mlx_lm.server...` or `python -m mlx_lm server ...` instead.\nusage: server.py [-h] [--model MODEL] [--adapter-path ADAPTER_PATH]\n                 [--host HOST] [--port PORT]\n                 [--allowed-origins ALLOWED_ORIGINS]\n                 [--draft-model DRAFT_MODEL]\n                 [--num-draft-tokens NUM_DRAFT_TOKENS] [--trust-remote-code]\n                 [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}]\n                 [--chat-template CHAT_TEMPLATE] [--use-default-chat-template]\n                 [--temp TEMP] [--top-p TOP_P] [--top-k TOP_K] [--min-p MIN_P]\n                 [--max-tokens MAX_TOKENS]\n                 [--chat-template-args CHAT_TEMPLATE_ARGS]\n                 [--decode-concurrency DECODE_CONCURRENCY]\n                 [--prompt-concurrency PROMPT_CONCURRENCY]\n                 [--prefill-step-size PREFILL_STEP_SIZE]\n                 [--prompt-cache-size PROMPT_CACHE_SIZE]\n                 [--prompt-cache-bytes PROMPT_CACHE_BYTES] [--kv-bits KV_BITS]\n                 [--kv-group-size KV_GROUP_SIZE]\n                 [--quantized-kv-start QUANTIZED_KV_START] [--pipeline]\n\nMLX Http Server.\n\noptions:\n  -h, --help            show this help message and exit\n  --model MODEL         The path to the MLX model weights, tokenizer, and\n                        config\n  --adapter-path ADAPTER_PATH\n                        Optional path for the trained adapter weights and\n                        config.\n  --host HOST           Host for the HTTP server (default: 127.0.0.1)\n  --port PORT           Port for the HTTP server (default: 8080)\n  --allowed-origins ALLOWED_ORIGINS\n                        Allowed origins (default: *)\n  --draft-model DRAFT_MODEL\n                        A model to be used for speculative decoding.\n  --num-draft-tokens NUM_DRAFT_TOKENS\n                        Number of tokens to draft when using speculative\n                        decoding.\n  --trust-remote-code   Enable trusting remote code for tokenizer\n  --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}\n                        Set the logging level (default: INFO)\n  --chat-template CHAT_TEMPLATE\n                        Specify a chat template for the tokenizer\n  --use-default-chat-template\n                        Use the default chat template\n  --temp TEMP           Default sampling temperature (default: 0.0)\n  --top-p TOP_P         Default nucleus sampling top-p (default: 1.0)\n  --top-k TOP_K         Default top-k sampling (default: 0, disables top-k)\n  --min-p MIN_P         Default min-p sampling (default: 0.0, disables min-p)\n  --max-tokens MAX_TOKENS\n                        Default maximum number of tokens to generate (default:\n                        512)\n  --chat-template-args CHAT_TEMPLATE_ARGS\n                        A JSON formatted string of arguments for the\n                        tokenizer's apply_chat_template, e.g.\n                        '{\"enable_thinking\":false}'\n  --decode-concurrency DECODE_CONCURRENCY\n                        When a request is batchable then decode that many\n                        requests in parallel\n  --prompt-concurrency PROMPT_CONCURRENCY\n                        When a request is batchable then process that many\n                        prompts in parallel\n  --prefill-step-size PREFILL_STEP_SIZE\n                        Step size for prefill processing (default: 2048)\n  --prompt-cache-size PROMPT_CACHE_SIZE\n                        Maximum number of distinct KV caches to hold in the\n                        prompt cache\n  --prompt-cache-bytes PROMPT_CACHE_BYTES\n                        Maximum size in bytes of the KV caches\n  --kv-bits KV_BITS     Number of bits for KV cache quantization (e.g., 4 or\n                        8). Reduces memory usage for long contexts. Disables\n                        batching, so requests are served one at a time.\n                        Default: None (full precision)\n  --kv-group-size KV_GROUP_SIZE\n                   ",
+      "tool_probe": {
+        "content": "",
+        "ok": true,
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{}",
+              "name": "get_time"
+            },
+            "id": "80773fab-8540-43a1-b978-d83314b4b1f0",
+            "type": "function"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+"""AssetOpsBench pilot: schedule and analysis logic, no models or services."""
+
+import csv
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "aob"))
+sys.path.insert(0, str(ROOT))
+
+import analyze
+import driver
+
+
+def traj(run_id, sid, answer, calls):
+    return {"run_id": run_id, "scenario_id": sid, "runner": "x", "model": "m",
+            "question": "q", "answer": answer,
+            "trajectory": {"turns": [{"index": 0, "text": "", "tool_calls": calls}]}}
+
+
+def write(path, doc):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc))
+
+
+def make_session(out, model, sess, runs):
+    """runs: list of (agent, sid, passed, calls, status)."""
+    folder = out / model / sess
+    results = []
+    for agent, sid, passed, calls, status in runs:
+        run_id = f"{agent}_{sid}"
+        write(folder / "runs" / f"{run_id}.json",
+              {"run_id": run_id, "agent": agent, "scenario": sid, "status": status,
+               "wall_s": 1.0, "before": {"warnings": []}, "after": {"warnings": []}})
+        if status == "done":
+            write(folder / "trajectories" / f"{run_id}.json", traj(run_id, sid, "2", calls))
+            results.append({"run_id": run_id, "score": {"passed": passed}})
+    write(folder / "reports" / "_aggregate.json", {"results": results})
+
+
+WO_OK = [{"name": "wo__list_workorders", "input": {}, "output": '{"count": 2}'}]
+WO_ERR = [{"name": "wo__list_workorders", "input": {}, "output": '{"error": "no db"}'}]
+
+
+class TestSchedule(unittest.TestCase):
+    def test_counterbalanced(self):
+        plan = driver.schedule()
+        self.assertEqual([p["session"] for p in plan], ["s1", "s2", "s3"])
+        self.assertNotEqual(plan[0]["models"], plan[1]["models"])
+        self.assertEqual(sorted(plan[1]["scenarios"]), ["1", "2", "3"])
+        firsts = {p["scenarios"][0] for p in plan}
+        self.assertEqual(firsts, {"1", "2", "3"})
+        self.assertNotEqual(plan[0]["agents"], plan[1]["agents"])
+
+
+class TestAnalysis(unittest.TestCase):
+    def test_is_error(self):
+        self.assertTrue(analyze.is_error(None))
+        self.assertTrue(analyze.is_error(""))
+        self.assertTrue(analyze.is_error('{"error": "x"}'))
+        self.assertTrue(analyze.is_error({"error": "x"}))
+        self.assertTrue(analyze.is_error("Error: boom"))
+        self.assertFalse(analyze.is_error('{"count": 2}'))
+        self.assertFalse(analyze.is_error("Chiller 6"))
+
+    def test_verdicts_and_unsupported(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for s in ("s1", "s2", "s3"):
+                make_session(out, "m1", s, [
+                    ("stirrup_no_code", "1", True, WO_OK, "done"),
+                    ("direct_llm", "1", s == "s2", [], "done"),
+                    ("stirrup_no_code", "2", True, WO_ERR, "done"),
+                    ("direct_llm", "2", False, [], "done"),
+                    ("stirrup_no_code", "3", False, WO_OK, "done" if s != "s3" else "timeout"),
+                    ("direct_llm", "3", False, [], "done"),
+                ])
+            rows = analyze.collect(out)
+            self.assertEqual(len(rows), 18)
+            v = analyze.verdicts(rows)["m1"]
+            self.assertFalse(v["device_rung_agent"])  # one timeout
+            self.assertEqual(v["timeouts_or_errors"], 1)
+            self.assertTrue(v["stability"]["stirrup_no_code/1"]["stable"])
+            self.assertFalse(v["stability"]["direct_llm/1"]["stable"])
+            runs = {u["run"]: u["why"] for u in v["unsupported_scores"]}
+            self.assertEqual(runs["s2/stirrup_no_code_1"], ["no-tool baseline also passed"])
+            self.assertIn("required tools not executed", runs["s1/stirrup_no_code_2"])
+            self.assertNotIn("s1/stirrup_no_code_1", runs)
+            # scenario 3 needs iot and tsfm too: wo alone is not enough
+            s3 = [r for r in rows if r["scenario"] == "3" and r["agent"] == "stirrup_no_code"]
+            self.assertTrue(all(r["tools_executed"] is False for r in s3))
+
+    def test_post_hoc_server_dead(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            runs = out / "m1" / "s1" / "runs"
+            # (run_id, status, wall_s, 404 in log): order = start order
+            spec = [("direct_llm_1", "error", 2.0, True),        # before the timeout
+                    ("stirrup_no_code_3", "timeout", 900.0, False),
+                    ("direct_llm_3", "error", 86.0, True),       # too slow to count
+                    ("stirrup_no_code_1", "error", 7.5, True),   # labelled
+                    ("direct_llm_2", "error", 1.1, False),       # no 404 in log
+                    ("stirrup_no_code_2", "done", 5.0, False)]
+            for n, (run_id, status, wall, has_404) in enumerate(spec):
+                agent, sid = run_id.rsplit("_", 1)
+                write(runs / f"{run_id}.json",
+                      {"run_id": run_id, "agent": agent, "scenario": sid, "status": status,
+                       "wall_s": wall, "started": f"2026-12-04T20:0{n}:00+00:00",
+                       "ended": f"2026-12-04T20:0{n}:30+00:00"})
+                log = out / "logs" / f"m1-s1-{run_id}.txt"
+                log.parent.mkdir(exist_ok=True)
+                log.write_text("openai.NotFoundError: Error code: 404 - {}" if has_404 else "x")
+            # server access log is in local time; one 404 inside stirrup_no_code_1's window
+            local = datetime(2026, 12, 4, 20, 3, 10, tzinfo=timezone.utc).astimezone()
+            (out / "logs" / "m1-s1-server.txt").write_text(
+                f'127.0.0.1 - - [{local:%d/%b/%Y %H:%M:%S}] "POST /v1/chat/completions HTTP/1.1" 404 -\n')
+            ev = analyze.extract_evidence(out)
+            self.assertEqual(len(ev), 5)  # errors and the timeout, not the done run
+            self.assertEqual([h["at_utc"] for h in ev["m1/s1/stirrup_no_code_1"]["server_404"]],
+                             ["2026-12-04T20:03:10+00:00"])
+            shutil.rmtree(out / "logs")  # labels must come from the committed evidence file
+            rows = analyze.collect(out)
+            labelled = {r["run_id"] for r in rows if r["post_hoc"] == analyze.SERVER_DEAD}
+            self.assertEqual(labelled, {"stirrup_no_code_1"})
+            v = analyze.verdicts(rows)["m1"]
+            self.assertEqual(v["timeouts_or_errors"], 5)  # primary count unchanged
+            self.assertEqual(v["post_hoc"]["tool_agent_runs_measured"], 2)
+            self.assertIn("Post hoc", analyze.markdown(rows, analyze.verdicts(rows), {}))
+
+    def test_blind_sheet_roundtrip(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            make_session(out, "m1", "s1", [("stirrup_no_code", "1", True, WO_OK, "done"),
+                                           ("stirrup_no_code", "2", False, WO_OK, "done")])
+            rows = analyze.collect(out)
+            analyze.rating_sheet(rows, out)
+            text = (out / "ratings_blind.csv").read_text()
+            self.assertNotIn("m1", text)
+            with open(out / "ratings_blind.csv") as fh:
+                items = list(csv.DictReader(fh))
+            for it in items:
+                it["effort"] = "1"
+            with open(out / "ratings_blind.csv", "w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(items[0].keys()))
+                w.writeheader()
+                w.writerows(items)
+            rated = analyze.ratings(out)
+            self.assertEqual(sorted(rated.values()), [1, 1])
+            md = analyze.markdown(rows, analyze.verdicts(rows), rated)
+            self.assertIn("Correction effort", md)
+
+    def test_effort_split_completed_incomplete(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            make_session(out, "m1", "s1", [("stirrup_no_code", "1", True, WO_OK, "done"),
+                                           ("stirrup_no_code", "2", False, WO_OK, "done"),
+                                           ("stirrup_no_code", "3", False, [], "timeout")])
+            rows = analyze.collect(out)
+            rated = {"m1/s1/stirrup_no_code_1": 0, "m1/s1/stirrup_no_code_2": 2,
+                     "m1/s1/stirrup_no_code_3": 3}
+            self.assertEqual(analyze.effort_summary(rows, rated),
+                             {"m1": {"completed": [1, 0, 1, 0], "incomplete": [0, 0, 0, 1]}})
+            md = analyze.markdown(rows, analyze.verdicts(rows), rated)
+            self.assertIn("m1, completed runs: n=2, 0: 1, 1: 0, 2: 1, 3: 0", md)
+            self.assertIn("m1, incomplete runs: n=1, 0: 0, 1: 0, 2: 0, 3: 1", md)
+
+
+if __name__ == "__main__":
+    unittest.main()

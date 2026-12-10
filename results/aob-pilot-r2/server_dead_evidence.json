@@ -1,0 +1,157 @@
+{
+  "minicpm5-2b/s1/direct_llm_3": {
+    "client_line": "openai.NotFoundError: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s1-direct_llm_3.txt",
+    "ended": "2026-12-04T20:07:03+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T20:07:03+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 22:07:03] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      },
+      {
+        "at_utc": "2026-12-04T20:07:03+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 22:07:03] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s1-server.txt",
+    "started": "2026-12-04T20:05:37+00:00",
+    "wall_s": 85.8
+  },
+  "minicpm5-2b/s1/stirrup_no_code_3": {
+    "client_line": "Error: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s1-stirrup_no_code_3.txt",
+    "ended": "2026-12-04T20:05:35+00:00",
+    "server_404": [],
+    "server_log": "logs/minicpm5-2b-s1-server.txt",
+    "started": "2026-12-04T19:50:35+00:00",
+    "wall_s": 900.0
+  },
+  "minicpm5-2b/s2/direct_llm_1": {
+    "client_line": "openai.NotFoundError: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s2-direct_llm_1.txt",
+    "ended": "2026-12-04T20:25:16+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T20:25:15+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 22:25:15] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      },
+      {
+        "at_utc": "2026-12-04T20:25:15+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 22:25:15] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s2-server.txt",
+    "started": "2026-12-04T20:23:49+00:00",
+    "wall_s": 86.3
+  },
+  "minicpm5-2b/s2/stirrup_no_code_1": {
+    "client_line": "Error: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s2-stirrup_no_code_1.txt",
+    "ended": "2026-12-04T20:25:24+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T20:25:24+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 22:25:24] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s2-server.txt",
+    "started": "2026-12-04T20:25:17+00:00",
+    "wall_s": 7.5
+  },
+  "minicpm5-2b/s2/stirrup_no_code_3": {
+    "client_line": "Error: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s2-stirrup_no_code_3.txt",
+    "ended": "2026-12-04T20:23:48+00:00",
+    "server_404": [],
+    "server_log": "logs/minicpm5-2b-s2-server.txt",
+    "started": "2026-12-04T20:08:48+00:00",
+    "wall_s": 900.0
+  },
+  "minicpm5-2b/s3/direct_llm_1": {
+    "client_line": "openai.NotFoundError: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s3-direct_llm_1.txt",
+    "ended": "2026-12-04T21:33:01+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T21:33:01+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:33:01] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s3-server.txt",
+    "started": "2026-12-04T21:33:00+00:00",
+    "wall_s": 1.1
+  },
+  "minicpm5-2b/s3/direct_llm_2": {
+    "client_line": "openai.NotFoundError: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s3-direct_llm_2.txt",
+    "ended": "2026-12-04T21:33:10+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T21:33:10+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:33:10] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s3-server.txt",
+    "started": "2026-12-04T21:33:09+00:00",
+    "wall_s": 1.1
+  },
+  "minicpm5-2b/s3/direct_llm_3": {
+    "client_line": "openai.NotFoundError: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s3-direct_llm_3.txt",
+    "ended": "2026-12-04T21:32:50+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T21:32:50+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:32:50] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      },
+      {
+        "at_utc": "2026-12-04T21:32:50+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:32:50] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s3-server.txt",
+    "started": "2026-12-04T21:31:21+00:00",
+    "wall_s": 89.3
+  },
+  "minicpm5-2b/s3/stirrup_no_code_1": {
+    "client_line": "Error: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s3-stirrup_no_code_1.txt",
+    "ended": "2026-12-04T21:32:59+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T21:32:58+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:32:58] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s3-server.txt",
+    "started": "2026-12-04T21:32:51+00:00",
+    "wall_s": 7.5
+  },
+  "minicpm5-2b/s3/stirrup_no_code_2": {
+    "client_line": "Error: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s3-stirrup_no_code_2.txt",
+    "ended": "2026-12-04T21:33:08+00:00",
+    "server_404": [
+      {
+        "at_utc": "2026-12-04T21:33:01+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:33:01] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      },
+      {
+        "at_utc": "2026-12-04T21:33:07+00:00",
+        "line": "127.0.0.1 - - [04/Dec/2026 23:33:07] \"POST /v1/chat/completions HTTP/1.1\" 404 -"
+      }
+    ],
+    "server_log": "logs/minicpm5-2b-s3-server.txt",
+    "started": "2026-12-04T21:33:01+00:00",
+    "wall_s": 6.7
+  },
+  "minicpm5-2b/s3/stirrup_no_code_3": {
+    "client_line": "Error: Error code: 404 - {'error': 'generation thread died'}",
+    "client_log": "logs/minicpm5-2b-s3-stirrup_no_code_3.txt",
+    "ended": "2026-12-04T21:31:18+00:00",
+    "server_404": [],
+    "server_log": "logs/minicpm5-2b-s3-server.txt",
+    "started": "2026-12-04T21:16:18+00:00",
+    "wall_s": 900.0
+  }
+}

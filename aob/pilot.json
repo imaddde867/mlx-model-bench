@@ -1,0 +1,19 @@
+{
+  "aob_repo": "https://github.com/IBM/AssetOpsBench.git",
+  "aob_commit": "7f1c092",
+  "aob_dir": "~/projects/AssetOpsBench",
+  "port": 8090,
+  "server_max_tokens": 4096,
+  "run_timeout_s": 900,
+  "temperature": 0,
+  "sessions": 3,
+  "models": [
+    {"id": "lfm2.5-8b-a1b", "checkpoint": "mlx-4bit"},
+    {"id": "minicpm5-2b", "checkpoint": "mlx-4bit"}
+  ],
+  "fallback_model": {"id": "qwen3-4b-outside-study", "hf_repo": "mlx-community/Qwen3-4B-4bit"},
+  "agents": ["stirrup_no_code", "direct_llm"],
+  "scenarios": ["1", "2", "3"],
+  "required_servers": {"1": ["wo"], "2": ["wo"], "3": ["wo", "iot", "tsfm"]},
+  "out": "results/aob-pilot"
+}

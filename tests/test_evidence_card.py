@@ -90,6 +90,15 @@ class EvidenceCardTest(unittest.TestCase):
         self.assertEqual(rung[1], "not met")
         self.assertIn("pilot_unvalidated", rung[2])
 
+    def test_aob_pilot_is_reported_but_not_met(self):
+        write(self.res / "aob-pilot-r2" / "summary.json", {"verdicts": {CFG.id: {
+            "tool_agent_passes": 3, "tool_agent_runs": 9, "tool_agent_executed": 3,
+            "baseline_passes": 0, "baseline_runs": 9}}})
+        rung = evidence_card.card(CFG, CKPT, self.res)[5]
+        self.assertEqual(rung[1], "not met")
+        self.assertIn("tool agent 3/9", rung[2])
+        self.assertIn("baseline 0/9", rung[2])
+
     def test_committed_evidence_matches_paper_table(self):
         rows = evidence_card.card(CFG, CKPT)
         self.assertEqual([s for _, s, _ in rows],

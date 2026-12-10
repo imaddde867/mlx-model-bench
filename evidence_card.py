@@ -108,6 +108,15 @@ def quality(cfg, ckpt, results):
 
 
 def agent(cfg, ckpt, results):
+    # AOB pilot: primary round per aob/PROTOCOL.md; its rule keeps this rung "not met"
+    pilot = json.loads((ROOT / "aob" / "pilot.json").read_text())
+    if {"id": cfg.id, "checkpoint": ckpt.tag} in pilot["models"]:
+        v = ((_load(results / "aob-pilot-r2" / "summary.json") or {}).get("verdicts") or {}).get(cfg.id)
+        if v:
+            return "not met", (
+                f"aob-pilot-r2: 3 scenarios, tool agent {v['tool_agent_passes']}/{v['tool_agent_runs']}"
+                f" (tools executed {v['tool_agent_executed']}), no-tool baseline "
+                f"{v['baseline_passes']}/{v['baseline_runs']}; counts, not a rate")
     for path in sorted(results.glob(f"p4-*/{cfg.id}/p4/{ckpt.tag}-results.json")):
         s = _load(path) or {}
         if s.get("status") == "validated":
