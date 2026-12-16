@@ -146,8 +146,8 @@ is skipped (`driver.py`, `recorded()`), and no server is started for it.
 
 ## 5. Sanity checks before committing
 
-If any run timed out, a leftover agent may have kept running after the 900 s kill
-(the timeout kills `uv run`, maybe not the agent it started). Check during and after the stage:
+The driver kills the whole agent process group on a timeout (PROTOCOL.md, 2026-12-16 harness fix).
+As a backstop, check during and after the stage that no agent is left:
 
 ```bash
 pgrep -fl 'stirrup-agent|direct-llm-agent'   # between runs and at the end: must print nothing

@@ -291,5 +291,38 @@ class TestAnalysis(unittest.TestCase):
             self.assertIn("m1, incomplete runs: n=1, 0: 0, 1: 0, 2: 0, 3: 1", md)
 
 
+class RunKillsProcessGroupTest(unittest.TestCase):
+    """A timeout must kill the agent that `uv run` started, not only `uv` (issue #44)."""
+
+    def test_timeout_kills_grandchild(self):
+        import os
+        import subprocess
+        import time
+        import driver
+        with tempfile.TemporaryDirectory() as tmp:
+            pidfile = Path(tmp) / "child.pid"
+            # parent shell starts a long-lived grandchild, records its pid, then waits
+            script = f"sleep 60 & echo $! > {pidfile}; wait"
+            with self.assertRaises(subprocess.TimeoutExpired):
+                driver.run(["sh", "-c", script], log=Path(tmp) / "log.txt", timeout=1, check=False)
+            pid = int(pidfile.read_text().strip())
+            deadline = time.time() + 5
+            alive = True
+            while time.time() < deadline:
+                try:
+                    os.kill(pid, 0)
+                except ProcessLookupError:
+                    alive = False
+                    break
+                time.sleep(0.1)
+            self.assertFalse(alive, "grandchild survived the timeout")
+
+    def test_normal_exit_returns_output(self):
+        import driver
+        res = driver.run(["sh", "-c", "echo hi"], check=False)
+        self.assertEqual(res.returncode, 0)
+        self.assertIn("hi", res.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

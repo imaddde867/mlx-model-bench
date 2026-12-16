@@ -60,9 +60,17 @@ def write_json(path, doc):
 def run(cmd, cwd=None, env=None, log=None, timeout=None, check=True):
     say("$ " + " ".join(str(c) for c in cmd)[:300])
     stream = open(log, "a") if log else None
+    # Own process group (start_new_session), so a timeout or Ctrl-C kills the whole
+    # tree: `uv run` starts the agent as a child, and killing only `uv` could leave
+    # the agent sending requests to the next run's server (round 3, issue #44).
+    proc = subprocess.Popen([str(c) for c in cmd], cwd=cwd, env=env, start_new_session=True,
+                            stdout=stream or subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
-        res = subprocess.run([str(c) for c in cmd], cwd=cwd, env=env, timeout=timeout,
-                             stdout=stream or subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+        out, _ = proc.communicate(timeout=timeout)
+        res = subprocess.CompletedProcess(proc.args, proc.returncode, out, None)
+    except BaseException:  # TimeoutExpired, KeyboardInterrupt, anything: no orphans
+        kill_group(proc)
+        raise
     finally:
         if stream:
             stream.close()
@@ -70,6 +78,30 @@ def run(cmd, cwd=None, env=None, log=None, timeout=None, check=True):
         tail = "" if log else "\n" + (res.stdout or "")[-3000:]
         raise SystemExit(f"command failed ({res.returncode}): {cmd[0]} ... see {log or 'output'}{tail}")
     return res
+
+
+def kill_group(proc, grace=5):
+    """SIGTERM the process group, then SIGKILL what is left after `grace` seconds; reap."""
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(proc.pid, sig)
+        except (ProcessLookupError, PermissionError):
+            break
+        try:
+            proc.wait(timeout=grace)
+            if sig == signal.SIGTERM:
+                # leader is gone; children may linger in the group, so kill the rest too
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    pass
+            break
+        except subprocess.TimeoutExpired:
+            continue
+    try:
+        proc.wait(timeout=grace)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 def out_of(cmd):
