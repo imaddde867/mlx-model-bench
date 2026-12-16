@@ -203,6 +203,23 @@ class TestAnalysis(unittest.TestCase):
             self.assertEqual(v["post_hoc"]["tool_agent_runs_measured"], 2)
             self.assertIn("Post hoc", analyze.markdown(rows, analyze.verdicts(rows), {}))
 
+    def test_evidence_reads_per_run_server_log(self):
+        """Round 3 (--server-per-run) writes one server log per run, not per session."""
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            write(out / "m1" / "s1" / "runs" / "direct_llm_1.json",
+                  {"run_id": "direct_llm_1", "agent": "direct_llm", "scenario": "1",
+                   "status": "error", "wall_s": 2.0, "started": "2026-12-04T20:00:00+00:00",
+                   "ended": "2026-12-04T20:00:30+00:00"})
+            (out / "logs").mkdir()
+            (out / "logs" / "m1-s1-direct_llm_1.txt").write_text("Error code: 404")
+            local = datetime(2026, 12, 4, 20, 0, 10, tzinfo=timezone.utc).astimezone()
+            (out / "logs" / "m1-s1-direct_llm_1-server.txt").write_text(
+                f'127.0.0.1 - - [{local:%d/%b/%Y %H:%M:%S}] "POST /v1/chat/completions HTTP/1.1" 404 -\n')
+            ev = analyze.extract_evidence(out)["m1/s1/direct_llm_1"]
+            self.assertEqual(ev["server_log"], "logs/m1-s1-direct_llm_1-server.txt")
+            self.assertEqual(len(ev["server_404"]), 1)
+
     def test_blind_sheet_roundtrip(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d)
