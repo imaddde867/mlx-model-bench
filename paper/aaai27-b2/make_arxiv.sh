@@ -14,10 +14,11 @@ rm -rf "$out" && mkdir -p "$out/src"
 cp main.tex aaai2027.sty aaai2027.bst references.bib fig_outlined.pdf "$out/src/"
 (
   cd "$out/src"
-  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
-  bibtex main >/dev/null
-  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
-  pdflatex -interaction=nonstopmode -halt-on-error main.tex > ../latex.log
+  fail() { echo "$1 failed; see $out/$2" >&2; exit 1; }
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex > ../latex-pass1.log || fail pdflatex latex-pass1.log
+  bibtex main > ../bibtex.log || fail bibtex bibtex.log
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex > ../latex-pass2.log || fail pdflatex latex-pass2.log
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex > ../latex.log || fail pdflatex latex.log
 )
 if grep -qE "undefined|Citation .* undefined" "$out/latex.log"; then
   echo "unresolved references; see $out/latex.log" >&2; exit 1
@@ -26,9 +27,10 @@ cp "$out/src/main.pdf" "$out/main.pdf"
 
 # Read the text first: with pipefail, grep -q closing the pipe early would hide a match.
 pdftotext "$out/main.pdf" "$out/main.txt"
-if grep -q "PENDING" "$out/main.txt"; then
+# Check the source too: TeX may hyphenate or split the marker in the PDF text.
+if grep -q "PENDING" "$out/main.txt" || grep -qE '^[^%]*\\pending\{' main.tex; then
   if [[ "$allow_pending" != "--allow-pending" ]]; then
-    echo "PDF still contains [PENDING: ...] placeholders (issues #44, #45); not bundling." >&2
+    echo "main.tex still has \\pending{} placeholders; not bundling." >&2
     exit 1
   fi
   echo "warning: bundling with placeholders (--allow-pending); do not upload this." >&2
