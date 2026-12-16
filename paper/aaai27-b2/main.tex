@@ -1,9 +1,12 @@
-% AAAI-27 Bridge B2 short paper (up to four pages including references), non-archival.
-% Preamble follows AnonymousSubmission2027.tex from the AAAI-27 Author Kit; compile
-% with aaai2027.sty and aaai2027.bst from that kit. Do not change fonts or margins.
+% arXiv preprint of the AAAI-27 Bridge B2 paper (accepted, non-archival), revised
+% after review. The submitted version is tag aaai27-b2-submission; do not edit it.
+% Preamble follows the AAAI-27 Author Kit with the kit's preprint option; compile
+% with aaai2027.sty and aaai2027.bst. Do not change fonts or margins.
 % Every number in this file is traced to a committed file in EVIDENCE.md.
+% \pending{} marks text that waits for Mac reruns (issues #44, #45). make_arxiv.sh
+% refuses to bundle while any \pending{} remains.
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
-\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[preprint]{aaai2027}  % arXiv version; submission used [submission]
 \usepackage[hyphens]{url}  % DO NOT CHANGE THIS
 \usepackage{graphicx} % DO NOT CHANGE THIS
 \urlstyle{rm} % DO NOT CHANGE THIS
@@ -13,18 +16,23 @@
 \frenchspacing  % DO NOT CHANGE THIS
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\copyrighttext{Accepted at the AAAI-27 Bridge Program B2, From Agent Benchmarks to
+Deployment Evidence (non-archival). This preprint revises the workshop version in
+response to its reviews.}
 \pdfinfo{
 /TemplateVersion (2027.1)
 }
 \setcounter{secnumdepth}{0}
 
 \title{What Can One Benchmark Support?\\Evidence Gates for Deploying Local Language Models on 16\,GB of Unified Memory}
-% Double-blind review (OpenReview hides authors). Camera-ready author block:
-%   \author{Imad Eddine El Mouss} \affiliations{Independent researcher\\ Turku, Finland}
 \author{
-    Anonymous Submission
+    Imad Eddine El Mouss
 }
 \affiliations{
+    Independent researcher\\
+    Turku, Finland
 }
 
 \begin{document}
@@ -138,6 +146,20 @@ the scoring script reports the mean score per slot and warns when the spread is
 one point or more.
 \end{itemize}
 
+\paragraph{Portability.} We ran the harness only on Apple silicon. The
+provenance checks and four of the five checks above do not depend on the
+platform: explicit template flags checked against the prompt-token count, the
+incomplete-trial rules and balanced rater slots carry over as written, and the
+cache nonce applies to any server that reuses cached prefixes across requests,
+which includes CUDA serving engines such as vLLM and SGLang. The engine memory
+check is specific to Metal's per-allocation limit. On a discrete GPU the
+corresponding checks are whether the engine reserves memory for its cache at
+startup, whether an out-of-memory error ends the trial as a failure, and
+whether other processes share the GPU. The machine-condition snapshots would
+record GPU clocks, temperature and memory in place of swap and unified-memory
+pressure. The ladder names claims and evidence rather than hardware; we have
+not tested it on another platform.
+
 The offline suite contains 273 tests and runs without model weights.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
@@ -247,7 +269,8 @@ checkpoints, LFM2.5 (4.58 bits per weight) and MiniCPM5 (4.55), served by
 \texttt{mlx\_lm.server} at temperature 0, drove AOB's Stirrup agent with tool
 servers and no code execution; the same model without tools was the baseline.
 Each model ran three sessions with a fresh server process, counterbalanced
-order and a 900\,s limit per run, 36 runs per round, scored by the unmodified
+order and a 900\,s limit per run: nine runs per model and agent (three
+scenarios in three sessions), 36 per round, scored by the unmodified
 AOB scorer. The protocol required the device check to hold across all three sessions:
 every tool-agent run had to finish and call a tool. It treated the three
 scenarios as insufficient for an agent-reliability claim. Later amendments are dated.
@@ -284,10 +307,14 @@ cache grew to 9.74\,GB for MiniCPM5 until Metal ran out of memory, after which
 calls the IoT server before the round. The run logs exposed a third fault: in each session
 a MiniCPM5 scenario-3 run timed out with about 53k tokens of context, the server
 kept prefilling the killed request, the next request was batched with it, and
-memory ran out again. Eight of MiniCPM5's 11 incomplete runs followed a timeout
+memory ran out again. Eight of MiniCPM5's 11 incomplete runs (of 18, both agents) followed a timeout
 in this way; a post-hoc rule (an error within 10\,s returning HTTP 404, after a
-timeout) marks 5 as not measured. A stopping rule recorded after round 2 ends
-the pilot there.
+timeout) marks 5 as not measured. A stopping rule recorded after round 2 ended
+the pilot there for the submission. To separate tasks MiniCPM5 cannot finish from failures carried
+over from an earlier timeout, a dated protocol amendment repeats all 18 of its
+round-2 runs, chosen without regard to their outcome, with a fresh server
+process for each run, reported separately from
+Table~\ref{tab:aob}: \pending{round-3 passed / completed / scheduled per scenario, from results/aob-pilot-r3}.
 
 \paragraph{What a successful tool call establishes.} In all six round-2 passes
 and all five round-1 passes, each required server returned at least one
@@ -316,6 +343,12 @@ that an engineer hold an anomaly report for review whenever the trace fails to
 establish the asset and sensor identity, the observation count for the requested
 interval, or the detector result. A supervised pilot should measure how often
 engineers catch unsupported clearances and how long verification takes.
+The rule detects missing evidence. It does not detect a model that calls the
+right detector and misreads its output, so tool use is necessary but not
+sufficient. A further check would compare each value the report states (asset,
+observation count, anomaly flag) with the value in the corresponding tool
+result, and route free-text interpretation to a human reviewer. We have not
+implemented or tested this check.
 Only LFM2.5 completed the device check for the agent across all three sessions.
 Neither model established reliability on a representative set of work orders.
 
@@ -333,12 +366,19 @@ recording which deployment claims a body of evidence supports.
 
 \section{Limitations}
 
-The study used one machine, one operator and four models. The prompt sets were
-written by hand, the blind round had a single rater, and the replication covers
-a retrieval workload only. Historical matrix results were recorded before
-machine conditions were logged. The results therefore describe these
+All measurements come from one 16\,GB Apple M4, one operator and four models.
+The operator was also the only rater, in the blind quality round and in the
+AssetOpsBench correction ratings. The prompt sets were written by hand, and the
+replication covers a retrieval workload only. The agent pilot covers two
+checkpoints on three scenarios with nine scheduled tool-agent runs each, too
+few to estimate pass rates or to test the ladder on other workflows. Several
+harness checks were added after earlier results had been inspected; the
+historical rows they would have flagged are labelled but were not re-run under
+the current checks. Historical matrix results were recorded before machine
+conditions were logged. The results therefore describe these
 checkpoints on this machine and do not support a general ranking. The ladder is
-derived from a single study and should be tested against others.
+derived from a single study and should be tested against others, including
+on CUDA hardware.
 
 \section{Conclusion}
 
@@ -347,6 +387,11 @@ need to verify a plausible but unsupported sensor report. For the other, the
 first question is whether the service can finish the job after a timeout.
 Reporting completion alongside the score and retaining the tool trace make
 those decisions visible.
+
+\section{Acknowledgments}
+
+We thank the two anonymous reviewers of the AAAI-27 Bridge B2 program, whose
+comments shaped this revision.
 
 \bibliography{references}
 

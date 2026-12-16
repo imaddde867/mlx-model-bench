@@ -23,3 +23,20 @@ Files: `main.tex` (draft), `references.bib`, `EVIDENCE.md` (every number to its 
 - [ ] At submission, tag the exact commit the paper cites:
       `git tag -a aaai27-b2-submission -m "AAAI-27 Bridge B2 submission" && git push origin aaai27-b2-submission`
 - [ ] Submit by Dec 7 AoE. Aim for Dec 6 evening Helsinki time.
+
+## Accepted; arXiv preprint revision (Dec 2026)
+
+Accepted 14 Dec 2026 (non-archival). The submitted text stays at tag `aaai27-b2-submission`;
+`main.tex` on main is now the arXiv preprint (author block, `[preprint]` option, acceptance
+note in the first-page slug, de-anonymized repo citation, review-driven revisions).
+
+Review points are tracked as issues #44 to #48. #44 and #45 need Mac runs; until #44 lands,
+`main.tex` carries a red `\pending{}` placeholder.
+The #44 Mac rerun (round 3, MiniCPM5, fresh server per run) is in `aob/RERUN-r3.md`.
+
+- Build and bundle: `bash paper/aaai27-b2/make_arxiv.sh` writes `build/main.pdf` and
+  `build/arxiv-src.tar.gz` (ships `main.bbl`, since arXiv does not run BibTeX). It refuses to
+  bundle while a `[PENDING: ...]` placeholder remains; `--allow-pending` builds a preview only.
+- arXiv comments field: `5 pages, 1 figure, 2 tables. Accepted at the AAAI-27 Bridge Program B2
+  (From Agent Benchmarks to Deployment Evidence), non-archival.` Leave journal-ref empty.
+- Primary category cs.AI (cross-list cs.LG). First cs submission needs a personal endorser.

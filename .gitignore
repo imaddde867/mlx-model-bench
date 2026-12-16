@@ -5,6 +5,10 @@ __pycache__/
 *.pyc
 *.log
 .vscode/
+.idea/
+.serena/
+*.swp
+.pytest_cache/
 # Local replicated sessions contain raw observations; curate before committing.
 /results/replicated/
 /results/lfm3-study-20261029/
@@ -15,3 +19,15 @@ __pycache__/
 
 # AOB pilot: raw logs stay local; run records, trajectories and reports are evidence.
 /results/aob-pilot*/logs/
+
+# Paper: make_arxiv.sh writes build/ (main.pdf, latex.log, arxiv-src.tar.gz). LaTeX
+# intermediates stay local; the arXiv bundle ships main.bbl from build/src only.
+/paper/aaai27-b2/build/
+/paper/**/*.aux
+/paper/**/*.bbl
+/paper/**/*.blg
+/paper/**/*.out
+/paper/**/*.fls
+/paper/**/*.fdb_latexmk
+/paper/**/*.synctex.gz
+/paper/**/*.tar.gz

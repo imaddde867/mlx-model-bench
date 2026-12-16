@@ -5,7 +5,9 @@ Stages:
   setup     clone AOB at the pinned commit, uv sync, start CouchDB, create the
             pinned MLX venv, fetch and sha-gate the two checkpoints
   smoke     per model: server help, tool-call probe, one unscored scenario-1 run
-  sessions  the pre-registered schedule (resumable: finished runs are skipped)
+  sessions  the pre-registered schedule (resumable: finished runs are skipped);
+            --server-per-run starts a fresh mlx_lm.server for every run (round 3,
+            issue #44) and needs --out, so earlier rounds are never written to
   score     AOB static_json evaluation per session, then aob/analyze.py
   plan      print the pre-registered schedule
 
@@ -58,9 +60,17 @@ def write_json(path, doc):
 def run(cmd, cwd=None, env=None, log=None, timeout=None, check=True):
     say("$ " + " ".join(str(c) for c in cmd)[:300])
     stream = open(log, "a") if log else None
+    # Own process group (start_new_session), so a timeout or Ctrl-C kills the whole
+    # tree: `uv run` starts the agent as a child, and killing only `uv` could leave
+    # the agent sending requests to the next run's server (round 3, issue #44).
+    proc = subprocess.Popen([str(c) for c in cmd], cwd=cwd, env=env, start_new_session=True,
+                            stdout=stream or subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
-        res = subprocess.run([str(c) for c in cmd], cwd=cwd, env=env, timeout=timeout,
-                             stdout=stream or subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False)
+        out, _ = proc.communicate(timeout=timeout)
+        res = subprocess.CompletedProcess(proc.args, proc.returncode, out, None)
+    except BaseException:  # TimeoutExpired, KeyboardInterrupt, anything: no orphans
+        kill_group(proc)
+        raise
     finally:
         if stream:
             stream.close()
@@ -68,6 +78,30 @@ def run(cmd, cwd=None, env=None, log=None, timeout=None, check=True):
         tail = "" if log else "\n" + (res.stdout or "")[-3000:]
         raise SystemExit(f"command failed ({res.returncode}): {cmd[0]} ... see {log or 'output'}{tail}")
     return res
+
+
+def kill_group(proc, grace=5):
+    """SIGTERM the process group, then SIGKILL what is left after `grace` seconds; reap."""
+    for sig in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(proc.pid, sig)
+        except (ProcessLookupError, PermissionError):
+            break
+        try:
+            proc.wait(timeout=grace)
+            if sig == signal.SIGTERM:
+                # leader is gone; children may linger in the group, so kill the rest too
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except (ProcessLookupError, PermissionError):
+                    pass
+            break
+        except subprocess.TimeoutExpired:
+            continue
+    try:
+        proc.wait(timeout=grace)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 def out_of(cmd):
@@ -202,6 +236,10 @@ class Server:
         else:
             self.flags["max_tokens"] = "server default"
         self.flags["cmd"] = cmd
+        # A leftover server on the port would pass the readiness check below in place
+        # of this one (and the new one would then fail to bind), so refuse to start.
+        if http_get(f"{BASE}/v1/models") is not None:
+            raise SystemExit(f"port {PORT} already answers; stop the leftover server first")
         say(f"starting server: {self.model.id} {self.ckpt.tag}")
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self.fh = open(self.log, "a")
@@ -224,6 +262,7 @@ class Server:
                 self.proc.wait(timeout=30)
             except subprocess.TimeoutExpired:
                 self.proc.kill()
+                self.proc.wait()
         if self.fh:
             self.fh.close()
             self.fh = None
@@ -263,10 +302,15 @@ def load_scenario(sid, log):
     run(["uv", "run", "python", "src/couchdb/init_data.py", sid], cwd=AOB, env=env, log=log)
 
 
+def recorded(folder, run_id):
+    rec_path = folder / "runs" / f"{run_id}.json"
+    return rec_path.exists() and json.loads(rec_path.read_text()).get("status") in ("done", "timeout", "error")
+
+
 def one_run(folder, agent, sid, server):
     run_id = f"{agent}_{sid}"
     rec_path = folder / "runs" / f"{run_id}.json"
-    if rec_path.exists() and json.loads(rec_path.read_text()).get("status") in ("done", "timeout", "error"):
+    if recorded(folder, run_id):
         say(f"skip {folder.parent.name}/{folder.name}/{run_id} (recorded)")
         return
     traj_dir = folder / "trajectories"
@@ -367,20 +411,41 @@ def stage_sessions(args):
     iot_gate()
     plan = schedule()
     write_json(OUT / "schedule.json", plan)
+    per_run = getattr(args, "server_per_run", False)
     for block in plan:
         if args.session and block["session"] != args.session:
             continue
         for mid in block["models"]:
+            if getattr(args, "model", None) and mid != args.model:
+                continue
             folder = OUT / mid / block["session"]
+            if per_run:
+                for sid, agent in run_order(block):
+                    run_id = f"{agent}_{sid}"
+                    if recorded(folder, run_id):
+                        say(f"skip {mid}/{block['session']}/{run_id} (recorded)")
+                        continue
+                    srv = Server(mid, ckpt_of(mid), LOGS / f"{mid}-{block['session']}-{run_id}-server.txt")
+                    srv.flags["server_per_run"] = True
+                    try:
+                        srv.start()
+                        one_run(folder, agent, sid, srv)
+                    finally:
+                        srv.stop()
+                continue
             srv = Server(mid, ckpt_of(mid), LOGS / f"{mid}-{block['session']}-server.txt")
             try:
                 srv.start()
-                for sid in block["scenarios"]:
-                    for agent in block["agents"]:
-                        one_run(folder, agent, sid, srv)
+                for sid, agent in run_order(block):
+                    one_run(folder, agent, sid, srv)
             finally:
                 srv.stop()
     say("sessions done")
+
+
+def run_order(block):
+    """(scenario, agent) pairs in the pre-registered order of one session block."""
+    return [(sid, agent) for sid in block["scenarios"] for agent in block["agents"]]
 
 
 def stage_score(args):
@@ -397,10 +462,19 @@ def stage_score(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("stage", choices=("setup", "smoke", "sessions", "score", "plan"))
-    ap.add_argument("--model", help="smoke: one model id only")
+    ap.add_argument("--model", help="smoke or sessions: one model id only")
     ap.add_argument("--session", help="sessions: one session only, e.g. s1")
     ap.add_argument("--out", help=f"output directory (default {CONFIG['out']})")
+    ap.add_argument("--server-per-run", action="store_true",
+                    help="sessions: fresh mlx_lm.server per run (round 3); requires --out")
     args = ap.parse_args(argv)
+    if args.model and args.model not in [m["id"] for m in CONFIG["models"]]:
+        ap.error(f"unknown --model {args.model}; one of {[m['id'] for m in CONFIG['models']]}")
+    if args.server_per_run and (args.stage != "sessions" or not args.out):
+        ap.error("--server-per-run is for the sessions stage and needs --out (a new round folder)")
+    if args.out and args.stage == "sessions" and args.server_per_run and \
+            Path(args.out).name in ("aob-pilot", "aob-pilot-r2"):
+        ap.error(f"{args.out} is an earlier round; use a new folder such as results/aob-pilot-r3")
     if args.out:
         global OUT, LOGS
         OUT = ROOT / args.out
