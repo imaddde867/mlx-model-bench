@@ -66,6 +66,10 @@ Round 3 re-runs all 18, not only the 11, so the selection does not depend on rou
    lsof -nP -iTCP:8090 -sTCP:LISTEN      # must print nothing
    ```
    A leftover server on 8090 would answer the readiness check in place of the new one; the driver now refuses to start a server while the port answers.
+   Also check no agent process is left from an earlier run:
+   ```bash
+   pgrep -fl 'stirrup-agent|direct-llm-agent'   # must print nothing
+   ```
 9. **Machine state.** Mains power on, Low Power Mode off (`pmset -g | grep lowpowermode` shows 0),
    other apps closed. CouchDB/OrbStack stays open (it is part of the system under test).
    Power and Low Power Mode are recorded before and after every run, warnings are reported, not used to drop runs.
@@ -132,6 +136,7 @@ is skipped (`driver.py`, `recorded()`), and no server is started for it.
 
 1. Check nothing is left on the server port: `lsof -nP -iTCP:8090 -sTCP:LISTEN`.
    If a `mlx_lm.server` is listed, stop it (`kill <PID>`) before resuming.
+   Also run `pgrep -fl 'stirrup-agent|direct-llm-agent'` and stop anything it lists.
 2. Check CouchDB still answers (`curl -s http://localhost:5984/`).
 3. Rerun the exact same `aob/run.sh sessions ...` command. It re-runs the IoT gate,
    skips recorded runs and repeats only the run that was cut off (that run has no record yet).
@@ -141,7 +146,11 @@ is skipped (`driver.py`, `recorded()`), and no server is started for it.
 
 ## 5. Sanity checks before committing
 
+If any run timed out, a leftover agent may have kept running after the 900 s kill
+(the timeout kills `uv run`, maybe not the agent it started). Check during and after the stage:
+
 ```bash
+pgrep -fl 'stirrup-agent|direct-llm-agent'   # between runs and at the end: must print nothing
 ls results/aob-pilot-r3/minicpm5-2b/s*/runs/*.json | wc -l                 # 18
 ls results/aob-pilot-r3/logs/*-server.txt | wc -l                          # 18 (one per run, local only)
 ls results/aob-pilot-r3                                                    # no lfm2.5-8b-a1b folder
