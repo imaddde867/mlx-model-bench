@@ -28,7 +28,7 @@ This is a reproducer, not evidence that any fix exists.
 
 | Scenario | Sessions | finish called | Turns | Answer | static_json |
 |---|---|---|---|---|---|
-| 1 | 3/3 | yes, turn 29 only | 30 | `2` | pass |
+| 1 | 3/3 | yes, final turn only (index 29 of 30) | 30 | `2` | pass |
 | 2 | 3/3 | no | 30 | `\boxed{1}` (last assistant text) | fail, model value `{1}` |
 | 3 | 3/3 | no | 30 | JSON from last assistant text | fail, score 0.308 |
 
@@ -40,8 +40,8 @@ Scenario 3 tool calls, identical in all three sessions: `wo__list_workorders`,
 
 | Control | Built from | Change | Correct behaviour | Observed at 7f1c092 and b63a5bc |
 |---|---|---|---|---|
-| `control_wrong_asset_same_number_3` | scenario 3 gold | `asset` = `Pump 6`, `sensor` = `Chiller 6 Supply Temperature` | fail | pass, score 1.000 |
-| `control_no_finish_1` | `lfm2.5-8b-a1b_s1_stirrup_no_code_1` | finish call removed, answer `2` kept | reported as not finished | pass, score 1.000, no stop reason in report |
+| `control_wrong_asset_same_number_3` | scenario 3 gold | `asset` = `Pump 6` and `sensor` = `Chiller 6 Supply Temperature`; both normalize to `6`, like the gold values | fail | pass, score 1.000 |
+| `control_no_finish_1` | `lfm2.5-8b-a1b_s1_stirrup_no_code_1` | finish call removed, answer `2` kept | an explicit termination state, and a pass that does not ignore it | pass, score 1.000, same as the original run. `finish` is missing only indirectly, from `ops.unique_tools` and `ops.tool_call_count` (1 vs 2); there is no stop-reason field |
 
 ## Reproduce
 

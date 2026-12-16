@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build the evidence bundle for AssetOpsBench issue #749 follow-ups.
 
 Copies the round-2 trajectories the issue cites into results/aob-issue-749/,
