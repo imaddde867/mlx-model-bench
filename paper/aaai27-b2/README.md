@@ -32,6 +32,7 @@ note in the first-page slug, de-anonymized repo citation, review-driven revision
 
 Review points are tracked as issues #44 to #48. #44 and #45 need Mac runs; until #44 lands,
 `main.tex` carries a red `\pending{}` placeholder.
+The #44 Mac rerun (round 3, MiniCPM5, fresh server per run) is in `aob/RERUN-r3.md`.
 
 - Build and bundle: `bash paper/aaai27-b2/make_arxiv.sh` writes `build/main.pdf` and
   `build/arxiv-src.tar.gz` (ships `main.bbl`, since arXiv does not run BibTeX). It refuses to

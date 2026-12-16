@@ -269,7 +269,8 @@ checkpoints, LFM2.5 (4.58 bits per weight) and MiniCPM5 (4.55), served by
 \texttt{mlx\_lm.server} at temperature 0, drove AOB's Stirrup agent with tool
 servers and no code execution; the same model without tools was the baseline.
 Each model ran three sessions with a fresh server process, counterbalanced
-order and a 900\,s limit per run, 36 runs per round, scored by the unmodified
+order and a 900\,s limit per run: nine runs per model and agent (three
+scenarios in three sessions), 36 per round, scored by the unmodified
 AOB scorer. The protocol required the device check to hold across all three sessions:
 every tool-agent run had to finish and call a tool. It treated the three
 scenarios as insufficient for an agent-reliability claim. Later amendments are dated.
@@ -306,12 +307,13 @@ cache grew to 9.74\,GB for MiniCPM5 until Metal ran out of memory, after which
 calls the IoT server before the round. The run logs exposed a third fault: in each session
 a MiniCPM5 scenario-3 run timed out with about 53k tokens of context, the server
 kept prefilling the killed request, the next request was batched with it, and
-memory ran out again. Eight of MiniCPM5's 11 incomplete runs followed a timeout
+memory ran out again. Eight of MiniCPM5's 11 incomplete runs (of 18, both agents) followed a timeout
 in this way; a post-hoc rule (an error within 10\,s returning HTTP 404, after a
-timeout) marks 5 as not measured. A stopping rule recorded after round 2 ends
-the pilot there. To separate tasks MiniCPM5 cannot finish from failures carried
-over from an earlier timeout, a dated protocol amendment repeats its incomplete
-runs with a fresh server process for each request, reported separately from
+timeout) marks 5 as not measured. A stopping rule recorded after round 2 ended
+the pilot there for the submission. To separate tasks MiniCPM5 cannot finish from failures carried
+over from an earlier timeout, a dated protocol amendment repeats all 18 of its
+round-2 runs, chosen without regard to their outcome, with a fresh server
+process for each run, reported separately from
 Table~\ref{tab:aob}: \pending{round-3 passed / completed / scheduled per scenario, from results/aob-pilot-r3}.
 
 \paragraph{What a successful tool call establishes.} In all six round-2 passes
