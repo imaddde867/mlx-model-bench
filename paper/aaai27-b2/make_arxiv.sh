@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Build the arXiv preprint and bundle its sources for upload.
+# Usage: bash paper/aaai27-b2/make_arxiv.sh [--allow-pending]
+# Output (git-ignored scratch): paper/aaai27-b2/build/main.pdf and build/arxiv-src.tar.gz
+# arXiv does not run BibTeX, so the bundle ships main.bbl instead of references.bib.
+set -euo pipefail
+cd "$(dirname "$0")"
+allow_pending=${1:-}
+
+python3 style_check.py main.tex
+
+out=build
+rm -rf "$out" && mkdir -p "$out/src"
+cp main.tex aaai2027.sty aaai2027.bst references.bib fig_outlined.pdf "$out/src/"
+(
+  cd "$out/src"
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+  bibtex main >/dev/null
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null
+  pdflatex -interaction=nonstopmode -halt-on-error main.tex > ../latex.log
+)
+if grep -qE "undefined|Citation .* undefined" "$out/latex.log"; then
+  echo "unresolved references; see $out/latex.log" >&2; exit 1
+fi
+cp "$out/src/main.pdf" "$out/main.pdf"
+
+# Read the text first: with pipefail, grep -q closing the pipe early would hide a match.
+pdftotext "$out/main.pdf" "$out/main.txt"
+if grep -q "PENDING" "$out/main.txt"; then
+  if [[ "$allow_pending" != "--allow-pending" ]]; then
+    echo "PDF still contains [PENDING: ...] placeholders (issues #44, #45); not bundling." >&2
+    exit 1
+  fi
+  echo "warning: bundling with placeholders (--allow-pending); do not upload this." >&2
+fi
+
+tar -czf "$out/arxiv-src.tar.gz" -C "$out/src" main.tex main.bbl aaai2027.sty fig_outlined.pdf
+pdfinfo "$out/main.pdf" | grep -E "Pages|Title"
+echo "bundle: $out/arxiv-src.tar.gz"
