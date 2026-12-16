@@ -58,6 +58,77 @@ class TestSchedule(unittest.TestCase):
         self.assertNotEqual(plan[0]["agents"], plan[1]["agents"])
 
 
+class TestServerPerRun(unittest.TestCase):
+    """Round 3 (#44): a fresh server per run, same order, earlier rounds protected."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.saved = (driver.OUT, driver.LOGS, driver.Server, driver.one_run,
+                      driver.wait_http, driver.iot_gate)
+        driver.OUT, driver.LOGS = self.tmp, self.tmp / "logs"
+        self.events = []
+        events = self.events
+
+        class FakeServer:
+            def __init__(self, mid, ckpt, log):
+                self.mid, self.log, self.flags = mid, log, {}
+
+            def start(self):
+                events.append(("start", self.mid, self.log.name))
+                return self
+
+            def stop(self):
+                events.append(("stop", self.mid))
+
+        def fake_run(folder, agent, sid, srv):
+            events.append(("run", srv.mid, agent, sid, srv.flags.get("server_per_run")))
+
+        driver.Server, driver.one_run = FakeServer, fake_run
+        driver.wait_http = lambda *a, **k: None
+        driver.iot_gate = lambda: None
+
+    def tearDown(self):
+        (driver.OUT, driver.LOGS, driver.Server, driver.one_run,
+         driver.wait_http, driver.iot_gate) = self.saved
+        shutil.rmtree(self.tmp)
+
+    def args(self, **kw):
+        base = {"session": None, "model": "minicpm5-2b", "server_per_run": True}
+        base.update(kw)
+        return type("A", (), base)()
+
+    def test_fresh_server_around_every_run_in_schedule_order(self):
+        driver.stage_sessions(self.args())
+        runs = [e for e in self.events if e[0] == "run"]
+        self.assertEqual(len(runs), 18)
+        self.assertTrue(all(e[1] == "minicpm5-2b" and e[4] for e in runs))
+        expected = [(agent, sid) for b in driver.schedule() for sid, agent in driver.run_order(b)]
+        self.assertEqual([(e[2], e[3]) for e in runs], expected)
+        kinds = [e[0] for e in self.events]
+        self.assertEqual(kinds, ["start", "run", "stop"] * 18)
+        logs = {e[2] for e in self.events if e[0] == "start"}
+        self.assertEqual(len(logs), 18)
+
+    def test_recorded_runs_skip_without_starting_a_server(self):
+        folder = self.tmp / "minicpm5-2b" / "s1" / "runs"
+        folder.mkdir(parents=True)
+        (folder / "stirrup_no_code_1.json").write_text(json.dumps({"status": "timeout"}))
+        driver.stage_sessions(self.args(session="s1"))
+        self.assertEqual(sum(1 for e in self.events if e[0] == "start"), 5)
+
+    def test_shared_server_mode_unchanged(self):
+        driver.stage_sessions(self.args(model=None, server_per_run=False, session="s1"))
+        self.assertEqual(sum(1 for e in self.events if e[0] == "start"), 2)
+        self.assertEqual(sum(1 for e in self.events if e[0] == "run"), 12)
+
+    def test_cli_refuses_earlier_round_folders(self):
+        for argv in (["sessions", "--server-per-run"],
+                     ["sessions", "--server-per-run", "--out", "results/aob-pilot-r2"],
+                     ["smoke", "--server-per-run", "--out", "results/aob-pilot-r3"]):
+            with self.assertRaises(SystemExit):
+                driver.main(argv)
+
+
 class TestAnalysis(unittest.TestCase):
     def test_is_error(self):
         self.assertTrue(analyze.is_error(None))
