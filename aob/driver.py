@@ -204,6 +204,10 @@ class Server:
         else:
             self.flags["max_tokens"] = "server default"
         self.flags["cmd"] = cmd
+        # A leftover server on the port would pass the readiness check below in place
+        # of this one (and the new one would then fail to bind), so refuse to start.
+        if http_get(f"{BASE}/v1/models") is not None:
+            raise SystemExit(f"port {PORT} already answers; stop the leftover server first")
         say(f"starting server: {self.model.id} {self.ckpt.tag}")
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self.fh = open(self.log, "a")
@@ -226,6 +230,7 @@ class Server:
                 self.proc.wait(timeout=30)
             except subprocess.TimeoutExpired:
                 self.proc.kill()
+                self.proc.wait()
         if self.fh:
             self.fh.close()
             self.fh = None
@@ -431,6 +436,8 @@ def main(argv=None):
     ap.add_argument("--server-per-run", action="store_true",
                     help="sessions: fresh mlx_lm.server per run (round 3); requires --out")
     args = ap.parse_args(argv)
+    if args.model and args.model not in [m["id"] for m in CONFIG["models"]]:
+        ap.error(f"unknown --model {args.model}; one of {[m['id'] for m in CONFIG['models']]}")
     if args.server_per_run and (args.stage != "sessions" or not args.out):
         ap.error("--server-per-run is for the sessions stage and needs --out (a new round folder)")
     if args.out and args.stage == "sessions" and args.server_per_run and \

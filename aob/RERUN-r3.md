@@ -65,7 +65,7 @@ Round 3 re-runs all 18, not only the 11, so the selection does not depend on rou
    ```bash
    lsof -nP -iTCP:8090 -sTCP:LISTEN      # must print nothing
    ```
-   A leftover server on 8090 would answer the driver's readiness check in place of the new one.
+   A leftover server on 8090 would answer the readiness check in place of the new one; the driver now refuses to start a server while the port answers.
 9. **Machine state.** Mains power on, Low Power Mode off (`pmset -g | grep lowpowermode` shows 0),
    other apps closed. CouchDB/OrbStack stays open (it is part of the system under test).
    Power and Low Power Mode are recorded before and after every run, warnings are reported, not used to drop runs.
@@ -77,7 +77,7 @@ Round 3 re-runs all 18, not only the 11, so the selection does not depend on rou
 ```bash
 python3 -m unittest discover -s tests
 ```
-Offline test suite. Must end with `OK` (278 tests at the time of writing). Do not start the run if it fails.
+Offline test suite. Must end with `OK` (280 tests at the time of writing). Do not start the run if it fails.
 
 ```bash
 aob/run.sh sessions --model minicpm5-2b --server-per-run --out results/aob-pilot-r3

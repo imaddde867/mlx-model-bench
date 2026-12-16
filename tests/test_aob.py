@@ -128,6 +128,39 @@ class TestServerPerRun(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 driver.main(argv)
 
+    def test_cli_refuses_unknown_model(self):
+        with self.assertRaises(SystemExit):
+            driver.main(["sessions", "--model", "minicpm5", "--server-per-run",
+                         "--out", "results/aob-pilot-r3"])
+
+
+class TestServerLifecycle(unittest.TestCase):
+    def setUp(self):
+        self.saved = (driver.http_get, driver.subprocess.Popen)
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        driver.http_get, driver.subprocess.Popen = self.saved
+        shutil.rmtree(self.tmp)
+
+    def bare_server(self):
+        srv = driver.Server.__new__(driver.Server)
+        ckpt = type("C", (), {"available": True, "tag": "mlx-4bit"})()
+        srv.model = type("M", (), {"id": "m1", "template_kwargs": {}})()
+        srv.ckpt, srv.path, srv.log = ckpt, "/models/m1", self.tmp / "server.txt"
+        srv.proc, srv.fh, srv.flags = None, None, {}
+        srv.help_text = lambda: ""
+        return srv
+
+    def test_refuses_when_port_already_answers(self):
+        """A leftover server would pass the readiness check for the new one."""
+        started = []
+        driver.http_get = lambda *a, **k: '{"data": []}'
+        driver.subprocess.Popen = lambda *a, **k: started.append(a)
+        with self.assertRaises(SystemExit):
+            self.bare_server().start()
+        self.assertEqual(started, [])
+
 
 class TestAnalysis(unittest.TestCase):
     def test_is_error(self):
