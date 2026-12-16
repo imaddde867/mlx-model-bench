@@ -2,7 +2,7 @@
   "run_id": "stirrup_no_code_2",
   "scenario_id": "2",
   "runner": "stirrup-agent",
-  "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+  "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
   "question": "During a maintenance review at the main site, reliability engineers are separating failure-driven corrective work from routine preventive and predictive activity. Please count how many work orders at the main site describe corrective action taken in response to an identified failure or defect. Exclude scheduled preventive maintenance and exploratory or investigative jobs where no failure has been confirmed. Return only the final count as a single integer. Do not include anything beyond this.",
   "answer": "\\boxed{1}",
   "trajectory": {

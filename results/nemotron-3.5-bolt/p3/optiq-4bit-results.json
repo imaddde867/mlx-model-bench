@@ -1,7 +1,7 @@
 {
   "arm": "3",
   "name": "Arm 3 (OptiQ-4bit)",
-  "model_path": "/Users/imadeddine/Documents/GitHub/nemotron-bolt-bench/models/optiq-4bit",
+  "model_path": "<local>/Documents/GitHub/nemotron-bolt-bench/models/optiq-4bit",
   "load_time_s": 3.26,
   "load_peak_gb": 6.533,
   "accuracy_runs": [

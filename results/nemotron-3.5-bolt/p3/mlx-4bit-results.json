@@ -1,7 +1,7 @@
 {
   "arm": "1",
   "name": "Arm 1 (rapid-mlx-4bit)",
-  "model_path": "/Users/imadeddine/Documents/GitHub/nemotron-bolt-bench/models/rapid-mlx-4bit",
+  "model_path": "<local>/Documents/GitHub/nemotron-bolt-bench/models/rapid-mlx-4bit",
   "load_time_s": 2.5,
   "load_peak_gb": 4.201,
   "accuracy_runs": [

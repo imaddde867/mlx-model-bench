@@ -35,7 +35,7 @@
   "model": "LiquidAI/LFM2.5-8B-A1B-MLX-4bit",
   "base_url": "http://127.0.0.1:50065",
   "prompt": "medium",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/medium.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/medium.txt",
   "trial": 3,
   "discarded": false,
   "nonce": true,

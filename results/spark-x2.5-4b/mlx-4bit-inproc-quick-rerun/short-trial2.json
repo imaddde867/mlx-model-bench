@@ -37,7 +37,7 @@
   "load_s": 1.1,
   "load_peak_gb": 2.314,
   "prompt": "short",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
   "trial": 2,
   "discarded": false,
   "nonce": true,

@@ -12,7 +12,7 @@
   "params_active": 4.0,
   "run_id": "mlx-4bit-inproc",
   "session_id": "1d490069216c4431b98d4f38c0c27fdb",
-  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
+  "evidence_dir": "<local>/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
   "transport": "inproc",
   "engine": "mlx_lm",
   "model": "models/rapid-mlx-4bit",
