@@ -1,5 +1,5 @@
 {
-  "model": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/models/lfm2.5-8b-a1b-optiq",
+  "model": "<local>/Documents/GitHub/mlx-model-bench/models/lfm2.5-8b-a1b-optiq",
   "engine": "mlx_lm",
   "versions": {
     "mlx": "0.32.4",

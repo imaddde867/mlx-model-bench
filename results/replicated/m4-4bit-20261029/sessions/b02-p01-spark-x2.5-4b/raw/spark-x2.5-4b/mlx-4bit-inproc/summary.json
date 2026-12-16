@@ -12,7 +12,7 @@
   "params_active": 4.112,
   "run_id": "mlx-4bit-inproc",
   "session_id": "4824a260c6e94594be0e4809444027d7",
-  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
+  "evidence_dir": "<local>/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
   "transport": "inproc",
   "engine": "mlx_lm",
   "model": "models/spark-x2.5-4b-4bit",

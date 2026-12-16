@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-cd /Users/imadeddine/Documents/GitHub/mlx-model-bench
+cd "$HOME"/Documents/GitHub/mlx-model-bench
 study=results/replicated/m4-4bit-20261029
 conditions=results/replicated/conditions-20261029
 trap 'result=$?; date -u +%FT%TZ > "$conditions/batch-ended.txt"; echo "$result" > "$conditions/batch-exit-code.txt"' EXIT

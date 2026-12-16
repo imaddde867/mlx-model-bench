@@ -1,6 +1,6 @@
 {
   "created_utc": "2026-10-29T04:09:52.301212+00:00",
-  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
+  "evidence_dir": "<local>/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
   "machine": {
     "arch": "arm64",
     "chip": "Apple M4",

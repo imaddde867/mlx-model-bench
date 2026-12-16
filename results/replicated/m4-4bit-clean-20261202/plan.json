@@ -1,6 +1,6 @@
 {
   "created_utc": "2026-12-02T15:16:00.838602+00:00",
-  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results",
+  "evidence_dir": "<local>/Documents/GitHub/mlx-model-bench/results",
   "machine": {
     "arch": "arm64",
     "chip": "Apple M4",

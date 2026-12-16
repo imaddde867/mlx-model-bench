@@ -36,7 +36,7 @@
   "model": "rapid-mlx/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-8bit",
   "base_url": "http://127.0.0.1:51752",
   "prompt": "short",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
   "trial": 2,
   "discarded": false,
   "nonce": false,

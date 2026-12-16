@@ -38,7 +38,7 @@
   "load_s": 2.37,
   "load_peak_gb": 4.201,
   "prompt": "decode-short",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/decode-short.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/decode-short.txt",
   "trial": 0,
   "discarded": true,
   "nonce": true,

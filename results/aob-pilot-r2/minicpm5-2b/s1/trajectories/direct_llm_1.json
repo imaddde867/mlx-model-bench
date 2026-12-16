@@ -2,7 +2,7 @@
   "run_id": "direct_llm_1",
   "scenario_id": "1",
   "runner": "direct-llm-agent",
-  "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/minicpm5-2b-4bit",
+  "model": "tokenrouter/<local>/projects/mlx-model-bench/models/minicpm5-2b-4bit",
   "question": "During a site-level maintenance review, reliability engineers are separating work belonging to the primary plant from work recorded against other facilities. Please count how many work orders are logged at the main site, including every work order regardless of status, priority, or work type. Exclude any work order recorded against a different site. Return only the final count as a single integer. Do not include anything beyond this.",
   "answer": "0",
   "trajectory": {

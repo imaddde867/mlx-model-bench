@@ -18,11 +18,11 @@
     "args": [
       "run",
       "--directory",
-      "/Users/imadeddine/projects/AssetOpsBench",
+      "<local>/projects/AssetOpsBench",
       "iot-mcp-server"
     ],
     "command": "uv",
-    "cwd": "/Users/imadeddine/projects/AssetOpsBench",
+    "cwd": "<local>/projects/AssetOpsBench",
     "env": null
   }
 }

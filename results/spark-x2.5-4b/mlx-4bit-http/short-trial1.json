@@ -35,7 +35,7 @@
   "model": "abenzerps/Spark-X2.5-4B-MLX-4bit",
   "base_url": "http://127.0.0.1:62051",
   "prompt": "short",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
   "trial": 1,
   "discarded": false,
   "nonce": true,

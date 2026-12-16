@@ -1,5 +1,5 @@
 {
-  "model": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/models/minicpm5-2b-optiq",
+  "model": "<local>/Documents/GitHub/mlx-model-bench/models/minicpm5-2b-optiq",
   "engine": "mlx_lm",
   "versions": {
     "mlx": "0.32.4",

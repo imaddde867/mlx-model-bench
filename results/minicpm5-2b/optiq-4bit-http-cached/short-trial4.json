@@ -35,7 +35,7 @@
   "model": "mlx-community/MiniCPM5-2B-OptiQ-4bit",
   "base_url": "http://127.0.0.1:57007",
   "prompt": "short",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/short.txt",
   "trial": 4,
   "discarded": false,
   "nonce": false,

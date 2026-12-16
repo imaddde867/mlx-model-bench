@@ -36,7 +36,7 @@
   "load_s": 1.82,
   "load_peak_gb": 4.37,
   "prompt": "decode-long",
-  "prompt_file": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/prompts/speed/decode-long.txt",
+  "prompt_file": "<local>/Documents/GitHub/mlx-model-bench/prompts/speed/decode-long.txt",
   "trial": 2,
   "discarded": false,
   "nonce": true,

@@ -12,7 +12,7 @@
   "params_active": 1.3,
   "run_id": "mlx-4bit-inproc",
   "session_id": "121480dc491746d0b95b9127246b8192",
-  "evidence_dir": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
+  "evidence_dir": "<local>/Documents/GitHub/mlx-model-bench/results/replicated/preflight-20261029",
   "transport": "inproc",
   "engine": "mlx_lm",
   "model": "models/lfm2.5-8b-a1b-4bit",

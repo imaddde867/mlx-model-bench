@@ -72,7 +72,7 @@
     "run",
     "direct-llm-agent",
     "--model-id",
-    "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+    "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
     "--scenario-id",
     "3",
     "--run-id",
@@ -89,11 +89,11 @@
       "preserve_thinking": false
     },
     "cmd": [
-      "/Users/imadeddine/projects/mlx-model-bench/.venv-mlxlm/bin/python",
+      "<local>/projects/mlx-model-bench/.venv-mlxlm/bin/python",
       "-m",
       "mlx_lm.server",
       "--model",
-      "/Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "--host",
       "127.0.0.1",
       "--port",

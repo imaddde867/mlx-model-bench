@@ -1,5 +1,5 @@
 {
-  "model": "/Users/imadeddine/Documents/GitHub/mlx-model-bench/models/rapid-mlx-4bit",
+  "model": "<local>/Documents/GitHub/mlx-model-bench/models/rapid-mlx-4bit",
   "engine": "mlx_lm",
   "versions": {
     "mlx": "0.32.4",

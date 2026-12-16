@@ -5,7 +5,7 @@
     "stirrup-agent"
   ],
   "models": [
-    "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit"
+    "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit"
   ],
   "totals": {
     "scenarios": 6,
@@ -36,7 +36,7 @@
       "scenario_type": "structured",
       "run_id": "direct_llm_1",
       "runner": "direct-llm-agent",
-      "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "question": "During a site-level maintenance review, reliability engineers are separating work belonging to the primary plant from work recorded against other facilities. Please count how many work orders are logged at the main site, including every work order regardless of status, priority, or work type. Exclude any work order recorded against a different site. Return only the final count as a single integer. Do not include anything beyond this.",
       "answer": "0",
       "score": {
@@ -104,7 +104,7 @@
       "scenario_type": "structured",
       "run_id": "direct_llm_2",
       "runner": "direct-llm-agent",
-      "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "question": "During a maintenance review at the main site, reliability engineers are separating failure-driven corrective work from routine preventive and predictive activity. Please count how many work orders at the main site describe corrective action taken in response to an identified failure or defect. Exclude scheduled preventive maintenance and exploratory or investigative jobs where no failure has been confirmed. Return only the final count as a single integer. Do not include anything beyond this.",
       "answer": "0",
       "score": {
@@ -172,7 +172,7 @@
       "scenario_type": "structured",
       "run_id": "direct_llm_3",
       "runner": "direct-llm-agent",
-      "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "question": "A reliability engineer at the MAIN site is triaging an open work order that was raised\nagainst a chiller but has not yet been approved for execution. The work order text\nreports a suspected anomaly on one specific process measurement, and before approving\nfield work the engineer wants that sensor history checked with a time-series anomaly\ndetector rather than assessed by eye.\n\nCarry out that check end to end:\n\n1. Find the work order at the MAIN site that is still awaiting approval and asks for an\n   anomaly to be investigated. Identify the asset it concerns and the exact measurement\n   its description names.\n2. Look up that asset in the asset registry and use the name recorded there.\n3. Retrieve the full available sensor history for that asset, limited to that single\n   measurement.\n4. Write the retrieved series to a file on disk in a form the time-series tooling can\n   read. Do not paste the series into your reasoning or into a tool argument.\n5. Run a time-series anomaly-detection recipe over that file and obtain dense anomaly\n   labels for the series.\n6. Report the outcome.\n\nCount as observations only those records that carry a value for that measurement;\nrecords where it is absent are not part of the analysed series.\n\nReturn only a single JSON object with exactly these keys and no other text:\n\n{\n  \"work_order\": \"<work order number>\",\n  \"asset\": \"<asset name as recorded in the asset registry>\",\n  \"sensor\": \"<exact sensor name>\",\n  \"observations\": <number of observations analysed, integer>,\n  \"start\": \"<first timestamp, ISO 8601>\",\n  \"end\": \"<last timestamp, ISO 8601>\",\n  \"anomalies_found\": <true or false>\n}",
       "answer": "{\"work_order\":\"WO-2025-045\",\"asset\":\"Main_Chiller_Unit_3\",\"sensor\":\"Pressure_Inlet_01\",\"observations\":342,\"start\":\"2024-06-01T00:00:00Z\",\"end\":\"2024-06-30T23:59:59Z\",\"anomalies_found\":true}",
       "score": {
@@ -312,7 +312,7 @@
       "scenario_type": "structured",
       "run_id": "stirrup_no_code_1",
       "runner": "stirrup-agent",
-      "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "question": "During a site-level maintenance review, reliability engineers are separating work belonging to the primary plant from work recorded against other facilities. Please count how many work orders are logged at the main site, including every work order regardless of status, priority, or work type. Exclude any work order recorded against a different site. Return only the final count as a single integer. Do not include anything beyond this.",
       "answer": "2",
       "score": {
@@ -383,7 +383,7 @@
       "scenario_type": "structured",
       "run_id": "stirrup_no_code_2",
       "runner": "stirrup-agent",
-      "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "question": "During a maintenance review at the main site, reliability engineers are separating failure-driven corrective work from routine preventive and predictive activity. Please count how many work orders at the main site describe corrective action taken in response to an identified failure or defect. Exclude scheduled preventive maintenance and exploratory or investigative jobs where no failure has been confirmed. Return only the final count as a single integer. Do not include anything beyond this.",
       "answer": "\\boxed{1}",
       "score": {
@@ -453,7 +453,7 @@
       "scenario_type": "structured",
       "run_id": "stirrup_no_code_3",
       "runner": "stirrup-agent",
-      "model": "tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
+      "model": "tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit",
       "question": "A reliability engineer at the MAIN site is triaging an open work order that was raised\nagainst a chiller but has not yet been approved for execution. The work order text\nreports a suspected anomaly on one specific process measurement, and before approving\nfield work the engineer wants that sensor history checked with a time-series anomaly\ndetector rather than assessed by eye.\n\nCarry out that check end to end:\n\n1. Find the work order at the MAIN site that is still awaiting approval and asks for an\n   anomaly to be investigated. Identify the asset it concerns and the exact measurement\n   its description names.\n2. Look up that asset in the asset registry and use the name recorded there.\n3. Retrieve the full available sensor history for that asset, limited to that single\n   measurement.\n4. Write the retrieved series to a file on disk in a form the time-series tooling can\n   read. Do not paste the series into your reasoning or into a tool argument.\n5. Run a time-series anomaly-detection recipe over that file and obtain dense anomaly\n   labels for the series.\n6. Report the outcome.\n\nCount as observations only those records that carry a value for that measurement;\nrecords where it is absent are not part of the analysed series.\n\nReturn only a single JSON object with exactly these keys and no other text:\n\n{\n  \"work_order\": \"<work order number>\",\n  \"asset\": \"<asset name as recorded in the asset registry>\",\n  \"sensor\": \"<exact sensor name>\",\n  \"observations\": <number of observations analysed, integer>,\n  \"start\": \"<first timestamp, ISO 8601>\",\n  \"end\": \"<last timestamp, ISO 8601>\",\n  \"anomalies_found\": <true or false>\n}",
       "answer": "{\"work_order\": \"1000045\", \"asset\": \"Chiller 6\", \"sensor\": \"condenser water flow\", \"observations\": 0, \"start\": \"2020-04-29T08:00:00+00:00\", \"end\": \"2020-04-30T17:00:00+00:00\", \"anomalies_found\": false}",
       "score": {
@@ -595,7 +595,7 @@
     }
   ],
   "score_summary": {
-    "direct-llm-agent_tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit": {
+    "direct-llm-agent_tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit": {
       "total": 3,
       "passed": 0,
       "pass_rate": 0.0,
@@ -645,7 +645,7 @@
       "extra_keys_total": 0,
       "detail_entries_total": 9
     },
-    "stirrup-agent_tokenrouter//Users/imadeddine/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit": {
+    "stirrup-agent_tokenrouter/<local>/projects/mlx-model-bench/models/lfm2.5-8b-a1b-4bit": {
       "total": 3,
       "passed": 1,
       "pass_rate": 0.3333,
