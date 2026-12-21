@@ -1,0 +1,2030 @@
+{
+ "results/lfm2.5-8b-a1b/p3/mlx-4bit-results.json": {
+  "sha256": "35ba7c6ae54ec19830c69a418439502b5e6e5e93ae0b0b6c1406e0b7910595a2",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    true,
+    false
+   ],
+   "math-02": [
+    false,
+    true,
+    false
+   ],
+   "math-03": [
+    false,
+    true,
+    false
+   ],
+   "math-04": [
+    false,
+    true,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    false,
+    true,
+    false
+   ],
+   "math-08": [
+    false,
+    true,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    false,
+    true,
+    false
+   ],
+   "math-11": [
+    false,
+    true,
+    false
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    false,
+    false,
+    false
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    true,
+    true,
+    true
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    false,
+    false,
+    false
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": true,
+   "math-02": true,
+   "math-03": true,
+   "math-04": true,
+   "math-05": true,
+   "math-06": true,
+   "math-07": true,
+   "math-08": true,
+   "math-09": true,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/lfm2.5-8b-a1b/p3/mlx-8bit-results.json": {
+  "sha256": "dff0ad8580b419355b879db0f6b2b545f5b901478b0d28f8aa066e53e8a360b0",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    true,
+    false
+   ],
+   "math-02": [
+    true,
+    true,
+    true
+   ],
+   "math-03": [
+    true,
+    true,
+    true
+   ],
+   "math-04": [
+    false,
+    true,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    false,
+    true,
+    false
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    false,
+    true,
+    false
+   ],
+   "math-10": [
+    false,
+    true,
+    false
+   ],
+   "math-11": [
+    true,
+    true,
+    true
+   ],
+   "math-12": [
+    false,
+    true,
+    false
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    false,
+    false,
+    false
+   ],
+   "instr-03": [
+    false,
+    false,
+    false
+   ],
+   "instr-04": [
+    true,
+    true,
+    true
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": true,
+   "math-02": true,
+   "math-03": true,
+   "math-04": true,
+   "math-05": true,
+   "math-06": true,
+   "math-07": true,
+   "math-08": false,
+   "math-09": true,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/lfm2.5-8b-a1b/p3/optiq-4bit-results.json": {
+  "sha256": "b2b5b81e24f9fcc87ff1dd1e77175442fa9886b258294d7562c3d18cbd79f57a",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    true,
+    false
+   ],
+   "math-03": [
+    false,
+    true,
+    false
+   ],
+   "math-04": [
+    false,
+    true,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    false,
+    true,
+    false
+   ],
+   "math-08": [
+    false,
+    true,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    false,
+    true,
+    false
+   ],
+   "math-11": [
+    true,
+    true,
+    true
+   ],
+   "math-12": [
+    false,
+    true,
+    false
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    false,
+    false,
+    false
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    true,
+    true,
+    true
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": true,
+   "math-03": true,
+   "math-04": true,
+   "math-05": true,
+   "math-06": true,
+   "math-07": true,
+   "math-08": true,
+   "math-09": true,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/minicpm5-2b/p3/mlx-4bit-results.json": {
+  "sha256": "102ef3b2005eb9bd06fe77783fb9a753c6fe739eed344799b74f312d1211d1b2",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    false,
+    false,
+    false
+   ],
+   "math-07": [
+    false,
+    false,
+    false
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    false,
+    true,
+    false
+   ],
+   "math-10": [
+    false,
+    true,
+    false
+   ],
+   "math-11": [
+    true,
+    true,
+    true
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    false,
+    false,
+    false
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    false,
+    false,
+    false
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": true,
+   "math-06": false,
+   "math-07": false,
+   "math-08": false,
+   "math-09": true,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/minicpm5-2b/p3/mlx-8bit-results.json": {
+  "sha256": "dffe570ce8b01faf6889c682a23c056a603d92af4e271f6c79c04414c6fa5d4d",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    false,
+    false,
+    false
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    false,
+    false,
+    false
+   ],
+   "math-08": [
+    false,
+    true,
+    false
+   ],
+   "math-09": [
+    false,
+    true,
+    false
+   ],
+   "math-10": [
+    false,
+    true,
+    false
+   ],
+   "math-11": [
+    false,
+    true,
+    false
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    false,
+    false,
+    false
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    false,
+    false,
+    false
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": false,
+   "math-06": true,
+   "math-07": false,
+   "math-08": true,
+   "math-09": true,
+   "math-10": false,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/minicpm5-2b/p3/optiq-4bit-results.json": {
+  "sha256": "5cf6fa85b4685524e80357a44449b989ad8fc5a77cf0c90905f7cef4729cef9b",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    true,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    false,
+    false,
+    false
+   ],
+   "math-06": [
+    false,
+    false,
+    false
+   ],
+   "math-07": [
+    false,
+    false,
+    false
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    false,
+    true,
+    false
+   ],
+   "math-10": [
+    false,
+    false,
+    false
+   ],
+   "math-11": [
+    false,
+    false,
+    false
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    false,
+    false,
+    false
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    false,
+    false,
+    false
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": true,
+   "math-04": false,
+   "math-05": false,
+   "math-06": false,
+   "math-07": false,
+   "math-08": false,
+   "math-09": true,
+   "math-10": false,
+   "math-11": false,
+   "math-12": true
+  }
+ },
+ "results/nemotron-3.5-bolt/p3/mlx-4bit-results.json": {
+  "sha256": "397ad952620072f52a6c28a7914306e695f6075d3af3ef026a1eee44088d851c",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    true,
+    true,
+    true
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    false,
+    false,
+    false
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    true,
+    true,
+    true
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    false,
+    false,
+    false
+   ],
+   "math-10": [
+    true,
+    true,
+    true
+   ],
+   "math-11": [
+    true,
+    true,
+    true
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    true,
+    true,
+    true
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    true,
+    true,
+    true
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": true,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": false,
+   "math-06": true,
+   "math-07": true,
+   "math-08": false,
+   "math-09": false,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/nemotron-3.5-bolt/p3/mlx-8bit-results.json": {
+  "sha256": "f62633a85799571503e9004a344c538cbe67b9670e2ee07ccb012ed13edc9303",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    false,
+    false,
+    false
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    true,
+    true,
+    true
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    true,
+    true,
+    true
+   ],
+   "math-11": [
+    true,
+    true,
+    true
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    true,
+    true,
+    true
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    true,
+    true,
+    true
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": false,
+   "math-06": true,
+   "math-07": true,
+   "math-08": false,
+   "math-09": true,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/nemotron-3.5-bolt/p3/optiq-4bit-results.json": {
+  "sha256": "0ffb3aa0cba4b0a6e70695c2ada9b7d0c6c5c530d7b885a122d92beed650931e",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    true,
+    true,
+    true
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    false,
+    false,
+    false
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    true,
+    true,
+    true
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    true,
+    true,
+    true
+   ],
+   "math-11": [
+    true,
+    true,
+    true
+   ],
+   "math-12": [
+    true,
+    true,
+    true
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    true,
+    true,
+    true
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    true,
+    true,
+    true
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": true,
+   "math-04": false,
+   "math-05": false,
+   "math-06": true,
+   "math-07": true,
+   "math-08": false,
+   "math-09": true,
+   "math-10": true,
+   "math-11": true,
+   "math-12": true
+  }
+ },
+ "results/spark-x2.5-4b/p3/mlx-4bit-results.json": {
+  "sha256": "7d076598655202d6724f1d018c7c6722a879573a7d056ce2c840811d1b15d385",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    false,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    false,
+    false,
+    false
+   ],
+   "math-07": [
+    false,
+    false,
+    false
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    false,
+    false,
+    false
+   ],
+   "math-11": [
+    false,
+    false,
+    false
+   ],
+   "math-12": [
+    false,
+    true,
+    false
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    true,
+    false,
+    true
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    false,
+    false,
+    false
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    false,
+    false,
+    false
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": true,
+   "math-06": false,
+   "math-07": false,
+   "math-08": false,
+   "math-09": true,
+   "math-10": false,
+   "math-11": false,
+   "math-12": true
+  }
+ },
+ "results/spark-x2.5-4b/p3/mlx-8bit-results.json": {
+  "sha256": "675b051af337dcbc836a323841dcbcd62ca43db1e890bfbcaabf988593bd965a",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    true,
+    true,
+    true
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    true,
+    true,
+    true
+   ],
+   "math-07": [
+    false,
+    false,
+    false
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    false,
+    false,
+    false
+   ],
+   "math-11": [
+    false,
+    false,
+    false
+   ],
+   "math-12": [
+    false,
+    false,
+    false
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    true,
+    true,
+    true
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    true,
+    false,
+    true
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    false,
+    false,
+    false
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": true,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": true,
+   "math-06": true,
+   "math-07": false,
+   "math-08": false,
+   "math-09": true,
+   "math-10": false,
+   "math-11": false,
+   "math-12": false
+  }
+ },
+ "results/spark-x2.5-4b/p3/optiq-4bit-results.json": {
+  "sha256": "61684d284c4c186a9db0fd5f98e8556ac4f7a12be15199283d60f683b1df0e7c",
+  "recorded_pre29c51b1_current": {
+   "math-01": [
+    false,
+    true,
+    false
+   ],
+   "math-02": [
+    false,
+    false,
+    false
+   ],
+   "math-03": [
+    false,
+    false,
+    false
+   ],
+   "math-04": [
+    false,
+    false,
+    false
+   ],
+   "math-05": [
+    true,
+    true,
+    true
+   ],
+   "math-06": [
+    false,
+    false,
+    false
+   ],
+   "math-07": [
+    false,
+    false,
+    false
+   ],
+   "math-08": [
+    false,
+    false,
+    false
+   ],
+   "math-09": [
+    true,
+    true,
+    true
+   ],
+   "math-10": [
+    false,
+    false,
+    false
+   ],
+   "math-11": [
+    false,
+    false,
+    false
+   ],
+   "math-12": [
+    false,
+    true,
+    false
+   ],
+   "tool-01": [
+    true,
+    true,
+    true
+   ],
+   "tool-02": [
+    true,
+    true,
+    true
+   ],
+   "tool-03": [
+    true,
+    true,
+    true
+   ],
+   "tool-04": [
+    true,
+    true,
+    true
+   ],
+   "tool-05": [
+    true,
+    true,
+    true
+   ],
+   "tool-06": [
+    true,
+    true,
+    true
+   ],
+   "tool-07": [
+    true,
+    true,
+    true
+   ],
+   "tool-08": [
+    true,
+    true,
+    true
+   ],
+   "tool-09": [
+    true,
+    true,
+    true
+   ],
+   "tool-10": [
+    false,
+    false,
+    false
+   ],
+   "instr-01": [
+    true,
+    true,
+    true
+   ],
+   "instr-02": [
+    true,
+    true,
+    true
+   ],
+   "instr-03": [
+    true,
+    true,
+    true
+   ],
+   "instr-04": [
+    false,
+    false,
+    false
+   ],
+   "instr-05": [
+    true,
+    true,
+    true
+   ],
+   "instr-06": [
+    true,
+    true,
+    true
+   ],
+   "instr-07": [
+    true,
+    true,
+    true
+   ],
+   "instr-08": [
+    true,
+    true,
+    true
+   ]
+  },
+  "last_number": {
+   "math-01": false,
+   "math-02": false,
+   "math-03": false,
+   "math-04": false,
+   "math-05": true,
+   "math-06": false,
+   "math-07": false,
+   "math-08": false,
+   "math-09": true,
+   "math-10": false,
+   "math-11": false,
+   "math-12": true
+  }
+ }
+}
