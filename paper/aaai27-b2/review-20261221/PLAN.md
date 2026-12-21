@@ -17,3 +17,13 @@ caffeinate -dims "$P" bench.py --model "$M" --checkpoint "$C" --transport inproc
 caffeinate -dims "$P" run_bench.py --model "$M" --tiers 4bit --phase p2 --prompts long --trials 5 --max-tokens 256 --condition loaded --out "$D" --evidence "$D"
 caffeinate -dims "$P" run_p3.py --model "$M" --checkpoints "$C" --out "$D" --evidence "$D"
 ```
+
+## Nemotron command detail before download completion
+
+Use the pinned revisions in the two manifests with snapshot_download (JSON, text, model, Jinja and safetensors files only). The original P3 source at 8faf07a confirms template flags and both budgets. Compare P0 defaults on the same plain weights after provenance validation and repeat the original allocation diagnostic on the OptiQ weights in the separate engine environment. Reserve 10 minutes for the diagnostic, with the harness timeout and failure rules. If the engine serves successfully, keep its long-prompt results separate.
+
+```sh
+caffeinate -dims "$P" p0_load.py models/rapid-mlx-4bit --max-tokens 24
+caffeinate -dims "$P" p0_load.py models/rapid-mlx-4bit --max-tokens 24 --template-kwargs '{"enable_thinking":false}'
+caffeinate -dims "$P" run_bench.py --model nemotron-3.5-bolt --tiers optiq-4bit --phase p2-optiq --prompts long --trials 5 --max-tokens 256 --condition loaded --out "$D" --evidence "$D"
+```

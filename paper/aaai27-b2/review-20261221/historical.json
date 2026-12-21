@@ -1,0 +1,1401 @@
+{
+  "lfm2.5-8b-a1b/mlx-4bit-inproc/summary.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "host": "arm64 macOS 27.2.1 python 3.12.13",
+    "condition": "loaded",
+    "template_kwargs": {
+      "preserve_thinking": false
+    },
+    "publisher": "vendor",
+    "bits_per_weight": 4.58,
+    "max_tokens": 256,
+    "prompt": "decode-short",
+    "rows": [
+      {
+        "started_at": "2026-12-21T01:18:06+00:00",
+        "discarded": true,
+        "nonce": true,
+        "prompt_tokens": 53,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1241,
+        "decode_tps": 81.3,
+        "wall_s": 3.266,
+        "peak_gb": 4.918,
+        "peak_gb_source": "mx_peak",
+        "sha256": "f2cc00d96da8f4e50981f98df138e2e9acc3e1a1dd4a2bb2385cc0f97ba059f3"
+      },
+      {
+        "started_at": "2026-12-21T01:18:10+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 53,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1292,
+        "decode_tps": 81.3,
+        "wall_s": 3.272,
+        "peak_gb": 4.918,
+        "peak_gb_source": "mx_peak",
+        "sha256": "99ff499bfbbc20c2c9ca38b12c6827cbb7ee663632c3375497713726e80b0474"
+      },
+      {
+        "started_at": "2026-12-21T01:18:13+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 53,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1417,
+        "decode_tps": 82.0,
+        "wall_s": 3.256,
+        "peak_gb": 4.918,
+        "peak_gb_source": "mx_peak",
+        "sha256": "d4d4e8f0d96249f9c22954b4ced5fd092f3ff79f5198b7d83cc693b3ebba5516"
+      },
+      {
+        "started_at": "2026-12-21T01:18:16+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 53,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1281,
+        "decode_tps": 81.9,
+        "wall_s": 3.249,
+        "peak_gb": 4.918,
+        "peak_gb_source": "mx_peak",
+        "sha256": "b0cf3447fb1944952a4581df98ebd79d8d8adbce13da64fa88fb85a9880b0ef7"
+      },
+      {
+        "started_at": "2026-12-21T01:18:20+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 53,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1254,
+        "decode_tps": 81.8,
+        "wall_s": 3.248,
+        "peak_gb": 4.918,
+        "peak_gb_source": "mx_peak",
+        "sha256": "e0dc5f2494dc397c5e061b88d8a5796bdbfbab720b26b1e9700349fa1a52512d"
+      },
+      {
+        "started_at": "2026-12-21T01:18:23+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 53,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1245,
+        "decode_tps": 80.9,
+        "wall_s": 3.284,
+        "peak_gb": 4.918,
+        "peak_gb_source": "mx_peak",
+        "sha256": "0ae57cadcec334f9478038a93f4df769985226e0ab4f57ceb40feddcde02b3d4"
+      }
+    ]
+  },
+  "minicpm5-2b/mlx-4bit-inproc/summary.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "host": "arm64 macOS 27.2.1 python 3.12.13",
+    "condition": "loaded",
+    "template_kwargs": {
+      "enable_thinking": false
+    },
+    "publisher": "vendor",
+    "bits_per_weight": 4.55,
+    "max_tokens": 256,
+    "prompt": "decode-short",
+    "rows": [
+      {
+        "started_at": "2026-12-21T01:13:43+00:00",
+        "discarded": true,
+        "nonce": true,
+        "prompt_tokens": 55,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1242,
+        "decode_tps": 67.6,
+        "wall_s": 3.905,
+        "peak_gb": 1.652,
+        "peak_gb_source": "mx_peak",
+        "sha256": "03618df3bda99ca2ae781551a34435f6ef5fdc41b7dc62c95216e7917aa4f0a7"
+      },
+      {
+        "started_at": "2026-12-21T01:13:47+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 55,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1156,
+        "decode_tps": 67.3,
+        "wall_s": 3.917,
+        "peak_gb": 1.652,
+        "peak_gb_source": "mx_peak",
+        "sha256": "131f3ea1f2ed98f880211f882cdcbcbcb68c936d58485949cb4ca6724b2e2812"
+      },
+      {
+        "started_at": "2026-12-21T01:13:51+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 55,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1186,
+        "decode_tps": 65.4,
+        "wall_s": 4.024,
+        "peak_gb": 1.652,
+        "peak_gb_source": "mx_peak",
+        "sha256": "db23e3492ee7ce03f1883eee7319c6f441b5c3a82cc3d92cb6391aa85efbe9de"
+      },
+      {
+        "started_at": "2026-12-21T01:13:55+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 55,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1154,
+        "decode_tps": 67.4,
+        "wall_s": 3.908,
+        "peak_gb": 1.652,
+        "peak_gb_source": "mx_peak",
+        "sha256": "a632e83b5a5009c7689ea90eed0fa81b6440639d188f2c498712f1f6f2e4c219"
+      },
+      {
+        "started_at": "2026-12-21T01:13:59+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 55,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1162,
+        "decode_tps": 67.0,
+        "wall_s": 3.932,
+        "peak_gb": 1.652,
+        "peak_gb_source": "mx_peak",
+        "sha256": "ac3f6b1b9df147cd335e6dd2f401e90c165e918d458b0bf53dc99abf99f4d24f"
+      },
+      {
+        "started_at": "2026-12-21T01:14:03+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 55,
+        "generation_tokens": 256,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 0.1204,
+        "decode_tps": 66.9,
+        "wall_s": 3.94,
+        "peak_gb": 1.652,
+        "peak_gb_source": "mx_peak",
+        "sha256": "cae00de674e25a1259db9f5b75c2b1336ee744e82e71d428bbdac626762a2c6f"
+      }
+    ]
+  },
+  "nemotron-3.5-bolt/mlx-4bit-http/summary.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "host": "arm64 macOS 27.2.1 python 3.12.13",
+    "condition": "loaded",
+    "template_kwargs": {
+      "enable_thinking": false,
+      "conversational_mode": true
+    },
+    "publisher": "third-party:rapid-mlx",
+    "bits_per_weight": 4.5,
+    "max_tokens": 256,
+    "prompt": "long",
+    "rows": [
+      {
+        "started_at": "2026-12-21T02:00:49+00:00",
+        "discarded": true,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 17.2968,
+        "decode_tps": 37.4,
+        "wall_s": 17.465,
+        "peak_gb": 5.129,
+        "peak_gb_source": "server_rss",
+        "sha256": "ec031efe8d2ec59ea41f476ee3234c3a2561dc5c0a30eabc573ed8430806d648"
+      },
+      {
+        "started_at": "2026-12-21T02:01:07+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 16.0302,
+        "decode_tps": 32.9,
+        "wall_s": 16.216,
+        "peak_gb": 4.583,
+        "peak_gb_source": "server_rss",
+        "sha256": "64f539ed2df87f4a95f9e13a1bb5ff8ef3019680e6a7f4c38552a29851ad3ac4"
+      },
+      {
+        "started_at": "2026-12-21T02:01:23+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 16.0049,
+        "decode_tps": 32.8,
+        "wall_s": 16.19,
+        "peak_gb": 4.586,
+        "peak_gb_source": "server_rss",
+        "sha256": "03387702420786bbd651ea3ca1b379c781d70f0588b31b75cb5c04ab995aee56"
+      },
+      {
+        "started_at": "2026-12-21T02:01:40+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 15.9255,
+        "decode_tps": 29.0,
+        "wall_s": 16.136,
+        "peak_gb": 4.587,
+        "peak_gb_source": "server_rss",
+        "sha256": "f5a34ab7ea1ecee6fb8b4686923cc0ec7caa5c2147538804b9a7ff108eb77143"
+      },
+      {
+        "started_at": "2026-12-21T02:01:56+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 16.1394,
+        "decode_tps": 37.1,
+        "wall_s": 16.306,
+        "peak_gb": 4.589,
+        "peak_gb_source": "server_rss",
+        "sha256": "1ffa4c52b11ddffc1b5615a092fee0752438fb3247e1cee2be9361d3e5804e28"
+      },
+      {
+        "started_at": "2026-12-21T02:02:12+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 15.9564,
+        "decode_tps": 38.1,
+        "wall_s": 16.12,
+        "peak_gb": 4.591,
+        "peak_gb_source": "server_rss",
+        "sha256": "c5c19d7ba6862b50efd9be56e7516e0e7372d008a317b1ff01f8bfd5045aa163"
+      }
+    ]
+  },
+  "nemotron-3.5-bolt/mlx-4bit-http-cached/summary.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "host": "arm64 macOS 27.2.1 python 3.12.13",
+    "condition": "loaded",
+    "template_kwargs": {
+      "enable_thinking": false,
+      "conversational_mode": true
+    },
+    "publisher": "third-party:rapid-mlx",
+    "bits_per_weight": 4.5,
+    "max_tokens": 256,
+    "prompt": "long",
+    "rows": [
+      {
+        "started_at": "2026-12-21T02:02:28+00:00",
+        "discarded": true,
+        "nonce": false,
+        "prompt_tokens": 8333,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 16.2231,
+        "decode_tps": 38.1,
+        "wall_s": 16.388,
+        "peak_gb": 4.592,
+        "peak_gb_source": "server_rss",
+        "sha256": "182724e9927c824467436a67cc26c0aba5220934d215d7fd542ac1da44512e00"
+      },
+      {
+        "started_at": "2026-12-21T02:02:45+00:00",
+        "discarded": false,
+        "nonce": false,
+        "prompt_tokens": 8333,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 8332,
+        "ttft_s": 0.0934,
+        "decode_tps": 38.1,
+        "wall_s": 0.264,
+        "peak_gb": 4.592,
+        "peak_gb_source": "server_rss",
+        "sha256": "34040e63d52196bc18a6a33fd10b333b47f8e34ab36bd847a80deeb0968f84e6"
+      },
+      {
+        "started_at": "2026-12-21T02:02:45+00:00",
+        "discarded": false,
+        "nonce": false,
+        "prompt_tokens": 8333,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 8332,
+        "ttft_s": 0.0875,
+        "decode_tps": 36.7,
+        "wall_s": 0.256,
+        "peak_gb": 4.592,
+        "peak_gb_source": "server_rss",
+        "sha256": "ea7d203632d10df1d68c030e7d5b9c7294e1a902b2e4dfda6418e9a8a066f8d3"
+      },
+      {
+        "started_at": "2026-12-21T02:02:45+00:00",
+        "discarded": false,
+        "nonce": false,
+        "prompt_tokens": 8333,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 8332,
+        "ttft_s": 0.0889,
+        "decode_tps": 32.2,
+        "wall_s": 0.284,
+        "peak_gb": 4.592,
+        "peak_gb_source": "server_rss",
+        "sha256": "0e5eeebe11724191d44c2aa000991163d569f9cf7d75bb810f38cf970d8361d0"
+      },
+      {
+        "started_at": "2026-12-21T02:02:46+00:00",
+        "discarded": false,
+        "nonce": false,
+        "prompt_tokens": 8333,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 8332,
+        "ttft_s": 0.1016,
+        "decode_tps": 33.3,
+        "wall_s": 0.291,
+        "peak_gb": 4.592,
+        "peak_gb_source": "server_rss",
+        "sha256": "98cae6d50fcd566024e69a0f8ce734062a9f65af9177e61c0eef249573685fc1"
+      },
+      {
+        "started_at": "2026-12-21T02:02:46+00:00",
+        "discarded": false,
+        "nonce": false,
+        "prompt_tokens": 8333,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 8332,
+        "ttft_s": 0.0982,
+        "decode_tps": 37.5,
+        "wall_s": 0.264,
+        "peak_gb": 4.592,
+        "peak_gb_source": "server_rss",
+        "sha256": "d67f3f991fe5d81d95e9a9b54712ca67e1f178c048023e6f33c3a1dc05ac490d"
+      }
+    ]
+  },
+  "nemotron-3.5-bolt/mlx-4bit-inproc/summary.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "host": "arm64 macOS 27.2.1 python 3.12.13",
+    "condition": "loaded",
+    "template_kwargs": {
+      "enable_thinking": false,
+      "conversational_mode": true
+    },
+    "publisher": "third-party:rapid-mlx",
+    "bits_per_weight": 4.5,
+    "max_tokens": 256,
+    "prompt": "long",
+    "rows": [
+      {
+        "started_at": "2026-12-21T01:59:16+00:00",
+        "discarded": true,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 14.8293,
+        "decode_tps": 27.9,
+        "wall_s": 15.025,
+        "peak_gb": 5.089,
+        "peak_gb_source": "mx_peak",
+        "sha256": "2934e7cca30db2958608c0c9e7c60a6063055cfd4f692889e3096df43a606599"
+      },
+      {
+        "started_at": "2026-12-21T01:59:31+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 14.6827,
+        "decode_tps": 28.3,
+        "wall_s": 14.876,
+        "peak_gb": 5.089,
+        "peak_gb_source": "mx_peak",
+        "sha256": "76a1197e5a121dc04237192184adeaa37679e177489e9820a0739e29f3181f96"
+      },
+      {
+        "started_at": "2026-12-21T01:59:46+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 14.706,
+        "decode_tps": 28.6,
+        "wall_s": 14.898,
+        "peak_gb": 5.089,
+        "peak_gb_source": "mx_peak",
+        "sha256": "7e8a18fda91c2b47600ea459547e14d781e429c6cc5b9e8a920872d752090721"
+      },
+      {
+        "started_at": "2026-12-21T02:00:01+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 15.272,
+        "decode_tps": 30.0,
+        "wall_s": 15.452,
+        "peak_gb": 5.089,
+        "peak_gb_source": "mx_peak",
+        "sha256": "80426dbbe942d018b26a51b17a1c0bb714a215e205ecd87c2b4449b7a087723a"
+      },
+      {
+        "started_at": "2026-12-21T02:00:16+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 15.6605,
+        "decode_tps": 27.6,
+        "wall_s": 15.858,
+        "peak_gb": 5.089,
+        "peak_gb_source": "mx_peak",
+        "sha256": "dbc14afadf5a927bec5ad2142e202cd97f249afc04b5fcfc1e1bf7ee2f552281"
+      },
+      {
+        "started_at": "2026-12-21T02:00:32+00:00",
+        "discarded": false,
+        "nonce": true,
+        "prompt_tokens": 8341,
+        "generation_tokens": 6,
+        "cached_prompt_tokens": 0,
+        "ttft_s": 15.72,
+        "decode_tps": 32.2,
+        "wall_s": 15.889,
+        "peak_gb": 5.089,
+        "peak_gb_source": "mx_peak",
+        "sha256": "7319e76f1c8214521920e373ac3800d1b2cbda2502a3bb186915923a4f5fbb61"
+      }
+    ]
+  },
+  "nemotron-3.5-bolt/p3/mlx-4bit-results.json": {
+    "sha256": "c7941d748777839c401c89c1f2a70fbf7cc341b4cad6b48a42154a6a513c151e",
+    "verdicts": [
+      {
+        "id": "math-01",
+        "tokens": {
+          "prompt": 86,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "112"
+      },
+      {
+        "id": "math-02",
+        "tokens": {
+          "prompt": 72,
+          "generation": 5
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "4097"
+      },
+      {
+        "id": "math-03",
+        "tokens": {
+          "prompt": 92,
+          "generation": 14
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "32000 * 256 * 4"
+      },
+      {
+        "id": "math-04",
+        "tokens": {
+          "prompt": 87,
+          "generation": 7
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "0.0125"
+      },
+      {
+        "id": "math-05",
+        "tokens": {
+          "prompt": 78,
+          "generation": 4
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "0.6"
+      },
+      {
+        "id": "math-06",
+        "tokens": {
+          "prompt": 78,
+          "generation": 5
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "0.75"
+      },
+      {
+        "id": "math-07",
+        "tokens": {
+          "prompt": 81,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "500"
+      },
+      {
+        "id": "math-08",
+        "tokens": {
+          "prompt": 86,
+          "generation": 3
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "32"
+      },
+      {
+        "id": "math-09",
+        "tokens": {
+          "prompt": 78,
+          "generation": 8
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "6400000"
+      },
+      {
+        "id": "math-10",
+        "tokens": {
+          "prompt": 103,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "3.5"
+      },
+      {
+        "id": "math-11",
+        "tokens": {
+          "prompt": 86,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "256"
+      },
+      {
+        "id": "math-12",
+        "tokens": {
+          "prompt": 80,
+          "generation": 3
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "64"
+      },
+      {
+        "id": "tool-01",
+        "tokens": {
+          "prompt": 133,
+          "generation": 52
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"train_model\", \"arguments\": {\"dataset_path\": \"/data/imagenet\", \"model_name\": \"resnet50\", \"epochs\": 20, \"learning_rate\": 0.001}}"
+      },
+      {
+        "id": "tool-02",
+        "tokens": {
+          "prompt": 127,
+          "generation": 44
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"create_feature_store_entity\", \"arguments\": {\"entity_name\": \"customer_features\", \"join_keys\": [\"customer_id\"], \"description\": \"Daily customer metrics\"}}"
+      },
+      {
+        "id": "tool-03",
+        "tokens": {
+          "prompt": 131,
+          "generation": 50
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"submit_spark_job\", \"arguments\": {\"script_path\": \"s3://bucket/etl/process.py\", \"num_executors\": 16, \"executor_memory\": \"8g\"}}"
+      },
+      {
+        "id": "tool-04",
+        "tokens": {
+          "prompt": 138,
+          "generation": 52
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"export_model_to_onnx\", \"arguments\": {\"model_path\": \"/models/bert.pt\", \"output_path\": \"/models/bert.onnx\", \"opset_version\": 17}}"
+      },
+      {
+        "id": "tool-05",
+        "tokens": {
+          "prompt": 120,
+          "generation": 39
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"create_kafka_topic\", \"arguments\": {\"topic_name\": \"model-predictions\", \"partitions\": 12, \"replication_factor\": 3}}"
+      },
+      {
+        "id": "tool-06",
+        "tokens": {
+          "prompt": 137,
+          "generation": 55
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"profile_data_drift\", \"arguments\": {\"reference_dataset\": \"s3://data/train.parquet\", \"current_dataset\": \"s3://data/inference_live.parquet\", \"threshold\": 0.05}}"
+      },
+      {
+        "id": "tool-07",
+        "tokens": {
+          "prompt": 136,
+          "generation": 52
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"deploy_inference_service\", \"arguments\": {\"model_uri\": \"gs://bucket/nemotron-4b\", \"instance_type\": \"g5.2xlarge\", \"min_replicas\": 2}}"
+      },
+      {
+        "id": "tool-08",
+        "tokens": {
+          "prompt": 145,
+          "generation": 61
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"run_backfill_pipeline\", \"arguments\": {\"dag_id\": \"features_daily_agg\", \"start_date\": \"2026-01-01\", \"end_date\": \"2026-01-15\"}}"
+      },
+      {
+        "id": "tool-09",
+        "tokens": {
+          "prompt": 123,
+          "generation": 43
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"quantize_checkpoint\", \"arguments\": {\"checkpoint_dir\": \"/checkpoints/llama-8b\", \"bits\": 4, \"group_size\": 128}}"
+      },
+      {
+        "id": "tool-10",
+        "tokens": {
+          "prompt": 130,
+          "generation": 48
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"register_dataset_version\", \"arguments\": {\"name\": \"clickstream\", \"path\": \"hdfs://cluster/data/clicks\", \"format\": \"parquet\", \"version\": \"v2.1\"}}"
+      },
+      {
+        "id": "instr-01",
+        "tokens": {
+          "prompt": 55,
+          "generation": 28
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Gradient clipping prevents exploding gradients during training by scaling down excessively large gradients. This stabilizes training and helps maintain numerical stability for deep neural networks."
+      },
+      {
+        "id": "instr-02",
+        "tokens": {
+          "prompt": 59,
+          "generation": 6
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "A columnar data pack."
+      },
+      {
+        "id": "instr-03",
+        "tokens": {
+          "prompt": 75,
+          "generation": 6
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Query,Key,Value"
+      },
+      {
+        "id": "instr-04",
+        "tokens": {
+          "prompt": 61,
+          "generation": 40
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "A feature store centralizes, manages, and serves ML features consistently for both training and real-time inference. This ensures data quality, prevents training-serving skew, and accelerates ML development lifecycle."
+      },
+      {
+        "id": "instr-05",
+        "tokens": {
+          "prompt": 73,
+          "generation": 29
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "- Mean Squared Error\n- Cross-Entropy\n- Hinge Loss\n- Huber Loss\n- Kullback-Leibler Divergence"
+      },
+      {
+        "id": "instr-06",
+        "tokens": {
+          "prompt": 65,
+          "generation": 18
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Batch processes data in chunks at set intervals. Streaming processes data continuously as it arrives."
+      },
+      {
+        "id": "instr-07",
+        "tokens": {
+          "prompt": 61,
+          "generation": 25
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "RANDOMALLY SETTING ACTIVATIONS TO ZERO DURING TRAINING PREVENTS CO_ADAPTATION AND IMPROVES GENERALIZATION"
+      },
+      {
+        "id": "instr-08",
+        "tokens": {
+          "prompt": 62,
+          "generation": 30
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Backpropagation adjusts the weights in a neural network by passing the error backward through the network to determine how much each weight contributed to the final error."
+      }
+    ],
+    "diagnostic": [
+      [
+        "math-01",
+        112.0,
+        true
+      ],
+      [
+        "math-02",
+        4097.0,
+        false
+      ],
+      [
+        "math-03",
+        4.0,
+        false
+      ],
+      [
+        "math-04",
+        0.0125,
+        false
+      ],
+      [
+        "math-05",
+        0.6,
+        false
+      ],
+      [
+        "math-06",
+        0.75,
+        true
+      ],
+      [
+        "math-07",
+        500.0,
+        true
+      ],
+      [
+        "math-08",
+        32.0,
+        false
+      ],
+      [
+        "math-09",
+        6400000.0,
+        false
+      ],
+      [
+        "math-10",
+        3.5,
+        true
+      ],
+      [
+        "math-11",
+        256.0,
+        true
+      ],
+      [
+        "math-12",
+        64.0,
+        true
+      ]
+    ]
+  },
+  "nemotron-3.5-bolt/p3/optiq-4bit-results.json": {
+    "sha256": "6f0cdc539d68766152416029e8c259eb44d55fe149d952821eadc891e5418020",
+    "verdicts": [
+      {
+        "id": "math-01",
+        "tokens": {
+          "prompt": 86,
+          "generation": 4
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "114"
+      },
+      {
+        "id": "math-02",
+        "tokens": {
+          "prompt": 72,
+          "generation": 8
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "4194304"
+      },
+      {
+        "id": "math-03",
+        "tokens": {
+          "prompt": 92,
+          "generation": 9
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "32768000"
+      },
+      {
+        "id": "math-04",
+        "tokens": {
+          "prompt": 87,
+          "generation": 7
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "0.0125"
+      },
+      {
+        "id": "math-05",
+        "tokens": {
+          "prompt": 78,
+          "generation": 7
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "0.6667"
+      },
+      {
+        "id": "math-06",
+        "tokens": {
+          "prompt": 78,
+          "generation": 5
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "0.75"
+      },
+      {
+        "id": "math-07",
+        "tokens": {
+          "prompt": 81,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "500"
+      },
+      {
+        "id": "math-08",
+        "tokens": {
+          "prompt": 86,
+          "generation": 3
+        },
+        "passed": false,
+        "category": "arithmetic_ml",
+        "response": "32"
+      },
+      {
+        "id": "math-09",
+        "tokens": {
+          "prompt": 78,
+          "generation": 9
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "64000000"
+      },
+      {
+        "id": "math-10",
+        "tokens": {
+          "prompt": 103,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "3.5"
+      },
+      {
+        "id": "math-11",
+        "tokens": {
+          "prompt": 86,
+          "generation": 4
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "256"
+      },
+      {
+        "id": "math-12",
+        "tokens": {
+          "prompt": 80,
+          "generation": 3
+        },
+        "passed": true,
+        "category": "arithmetic_ml",
+        "response": "64"
+      },
+      {
+        "id": "tool-01",
+        "tokens": {
+          "prompt": 133,
+          "generation": 52
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"train_model\", \"arguments\": {\"dataset_path\": \"/data/imagenet\", \"model_name\": \"resnet50\", \"epochs\": 20, \"learning_rate\": 0.001}}"
+      },
+      {
+        "id": "tool-02",
+        "tokens": {
+          "prompt": 127,
+          "generation": 44
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"create_feature_store_entity\", \"arguments\": {\"entity_name\": \"customer_features\", \"join_keys\": [\"customer_id\"], \"description\": \"Daily customer metrics\"}}"
+      },
+      {
+        "id": "tool-03",
+        "tokens": {
+          "prompt": 131,
+          "generation": 50
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"submit_spark_job\", \"arguments\": {\"script_path\": \"s3://bucket/etl/process.py\", \"num_executors\": 16, \"executor_memory\": \"8g\"}}"
+      },
+      {
+        "id": "tool-04",
+        "tokens": {
+          "prompt": 138,
+          "generation": 52
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"export_model_to_onnx\", \"arguments\": {\"model_path\": \"/models/bert.pt\", \"output_path\": \"/models/bert.onnx\", \"opset_version\": 17}}"
+      },
+      {
+        "id": "tool-05",
+        "tokens": {
+          "prompt": 120,
+          "generation": 39
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"create_kafka_topic\", \"arguments\": {\"topic_name\": \"model-predictions\", \"partitions\": 12, \"replication_factor\": 3}}"
+      },
+      {
+        "id": "tool-06",
+        "tokens": {
+          "prompt": 137,
+          "generation": 55
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"profile_data_drift\", \"arguments\": {\"reference_dataset\": \"s3://data/train.parquet\", \"current_dataset\": \"s3://data/inference_live.parquet\", \"threshold\": 0.05}}"
+      },
+      {
+        "id": "tool-07",
+        "tokens": {
+          "prompt": 136,
+          "generation": 52
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"deploy_inference_service\", \"arguments\": {\"model_uri\": \"gs://bucket/nemotron-4b\", \"instance_type\": \"g5.2xlarge\", \"min_replicas\": 2}}"
+      },
+      {
+        "id": "tool-08",
+        "tokens": {
+          "prompt": 145,
+          "generation": 61
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"run_backfill_pipeline\", \"arguments\": {\"dag_id\": \"features_daily_agg\", \"start_date\": \"2026-01-01\", \"end_date\": \"2026-01-15\"}}"
+      },
+      {
+        "id": "tool-09",
+        "tokens": {
+          "prompt": 123,
+          "generation": 43
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"quantize_checkpoint\", \"arguments\": {\"checkpoint_dir\": \"/checkpoints/llama-8b\", \"bits\": 4, \"group_size\": 128}}"
+      },
+      {
+        "id": "tool-10",
+        "tokens": {
+          "prompt": 130,
+          "generation": 48
+        },
+        "passed": true,
+        "category": "function_call",
+        "response": "{\"name\": \"register_dataset_version\", \"arguments\": {\"name\": \"clickstream\", \"path\": \"hdfs://cluster/data/clicks\", \"format\": \"parquet\", \"version\": \"v2.1\"}}"
+      },
+      {
+        "id": "instr-01",
+        "tokens": {
+          "prompt": 55,
+          "generation": 30
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Gradient clipping prevents exploding gradients during training by bounding the magnitude of gradients. This stabilizes the optimization process, allowing for more effective and reliable model convergence."
+      },
+      {
+        "id": "instr-02",
+        "tokens": {
+          "prompt": 59,
+          "generation": 6
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Column data is compact."
+      },
+      {
+        "id": "instr-03",
+        "tokens": {
+          "prompt": 75,
+          "generation": 6
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Query,Key,Value"
+      },
+      {
+        "id": "instr-04",
+        "tokens": {
+          "prompt": 61,
+          "generation": 43
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "A feature store centralizes, standardizes, and serves ML features consistently for both training and real-time inference. This ensures data consistency, reduces training-serving skew, and speeds up ML development cycles significantly."
+      },
+      {
+        "id": "instr-05",
+        "tokens": {
+          "prompt": 73,
+          "generation": 23
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "- Mean Squared Error\n- Cross-Entropy\n- Hinge Loss\n- Log Loss\n- Huber Loss"
+      },
+      {
+        "id": "instr-06",
+        "tokens": {
+          "prompt": 65,
+          "generation": 15
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Batch processes data in chunks; streaming processes data continuously as it arrives."
+      },
+      {
+        "id": "instr-07",
+        "tokens": {
+          "prompt": 61,
+          "generation": 26
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "RANDOMALLY SETTING A FRACTION OF NEURON ACTIVATIONS TO ZERO DURING TRAINING TO PREVENT OVERFITTING."
+      },
+      {
+        "id": "instr-08",
+        "tokens": {
+          "prompt": 62,
+          "generation": 24
+        },
+        "passed": true,
+        "category": "instruction_following",
+        "response": "Backpropagation adjusts the network's internal weights by calculating how much each weight contributed to the final error during training."
+      }
+    ],
+    "diagnostic": [
+      [
+        "math-01",
+        114.0,
+        false
+      ],
+      [
+        "math-02",
+        4194304.0,
+        false
+      ],
+      [
+        "math-03",
+        32768000.0,
+        true
+      ],
+      [
+        "math-04",
+        0.0125,
+        false
+      ],
+      [
+        "math-05",
+        0.6667,
+        false
+      ],
+      [
+        "math-06",
+        0.75,
+        true
+      ],
+      [
+        "math-07",
+        500.0,
+        true
+      ],
+      [
+        "math-08",
+        32.0,
+        false
+      ],
+      [
+        "math-09",
+        64000000.0,
+        true
+      ],
+      [
+        "math-10",
+        3.5,
+        true
+      ],
+      [
+        "math-11",
+        256.0,
+        true
+      ],
+      [
+        "math-12",
+        64.0,
+        true
+      ]
+    ]
+  },
+  "lfm2.5-8b-a1b/p0/mlx-4bit-provenance.json": {
+    "revision": "2e92b640a63d47ad4dcf81a19a366b902356b3bc",
+    "files": [
+      {
+        "file": "model.safetensors",
+        "expected_bytes": 4834029941,
+        "expected_sha256": "3cc15631acc1894b3584ac11fb4122beee50b604e1a0be575da686cee87aa3a4",
+        "ok": true,
+        "local_bytes": 4834029941,
+        "local_sha256": "3cc15631acc1894b3584ac11fb4122beee50b604e1a0be575da686cee87aa3a4"
+      }
+    ]
+  },
+  "lfm2.5-8b-a1b/p0/mlx-4bit.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "prompt_tokens": 25,
+    "completion_tokens": 153,
+    "deterministic": true,
+    "max_tokens": 512
+  },
+  "minicpm5-2b/p0/mlx-4bit-provenance.json": {
+    "revision": "c8c072dbfbc5ce9c8faf3fbff9665b86fdc29c62",
+    "files": [
+      {
+        "file": "model.safetensors",
+        "expected_bytes": 1416035216,
+        "expected_sha256": "c207798696a4a454e7ac211b25227625466c693335941cee8904fb922f295cc1",
+        "ok": true,
+        "local_bytes": 1416035216,
+        "local_sha256": "c207798696a4a454e7ac211b25227625466c693335941cee8904fb922f295cc1"
+      }
+    ]
+  },
+  "minicpm5-2b/p0/mlx-4bit.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "prompt_tokens": 30,
+    "completion_tokens": 3,
+    "deterministic": true,
+    "max_tokens": 32
+  },
+  "nemotron-3.5-bolt/default.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "prompt_tokens": 34,
+    "completion_tokens": 24,
+    "deterministic": true,
+    "max_tokens": 24
+  },
+  "nemotron-3.5-bolt/explicit.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "prompt_tokens": 27,
+    "completion_tokens": 3,
+    "deterministic": true,
+    "max_tokens": 24
+  },
+  "nemotron-3.5-bolt/p0/mlx-4bit-provenance.json": {
+    "revision": "601cd937da1e168dfe0dcf184b95204344c683a9",
+    "files": [
+      {
+        "file": "model.safetensors",
+        "expected_bytes": 4198925877,
+        "expected_sha256": "4f2e02b7ac3caa4fe3c34da096030dea4c5ac130230267e42d18bd5f16ab1af4",
+        "ok": true,
+        "local_bytes": 4198925877,
+        "local_sha256": "4f2e02b7ac3caa4fe3c34da096030dea4c5ac130230267e42d18bd5f16ab1af4"
+      }
+    ]
+  },
+  "nemotron-3.5-bolt/p0/mlx-4bit.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "prompt_tokens": 54,
+    "completion_tokens": 4,
+    "deterministic": true,
+    "max_tokens": 32
+  },
+  "nemotron-3.5-bolt/p0/optiq-4bit-provenance.json": {
+    "revision": "0c204a16b6b186d1434e70f5fc2ca2e30984a006",
+    "files": [
+      {
+        "file": "model-00001-of-00002.safetensors",
+        "expected_bytes": 3505995882,
+        "expected_sha256": "9b1c3769e582ab07bcb1319e1fd6a1f6ce1d5b2afed1b7b120efbd6381a67c95",
+        "ok": true,
+        "local_bytes": 3505995882,
+        "local_sha256": "9b1c3769e582ab07bcb1319e1fd6a1f6ce1d5b2afed1b7b120efbd6381a67c95"
+      },
+      {
+        "file": "model-00002-of-00002.safetensors",
+        "expected_bytes": 3023979920,
+        "expected_sha256": "c816c356a2bbddef2b6e6e389f77055cf4cc11b586f9d91ac4e5804537d90f99",
+        "ok": true,
+        "local_bytes": 3023979920,
+        "local_sha256": "c816c356a2bbddef2b6e6e389f77055cf4cc11b586f9d91ac4e5804537d90f99"
+      },
+      {
+        "file": "optiq_vision.safetensors",
+        "expected_bytes": 956351300,
+        "expected_sha256": "edaf481025dbd76fa64b0f6bb94e5b020f5621d84b8c04ea9ecbefcd52db957f",
+        "ok": true,
+        "local_bytes": 956351300,
+        "local_sha256": "edaf481025dbd76fa64b0f6bb94e5b020f5621d84b8c04ea9ecbefcd52db957f"
+      }
+    ]
+  },
+  "nemotron-3.5-bolt/p0/optiq-4bit.json": {
+    "versions": {
+      "mlx": "0.32.4",
+      "mlx-lm": "0.32.2",
+      "mlx-optiq": null,
+      "transformers": "5.26.0"
+    },
+    "prompt_tokens": 54,
+    "completion_tokens": 3,
+    "deterministic": true,
+    "max_tokens": 32
+  },
+  "optiq_engine": {
+    "log_sha256": "93968dd09d424a151a8fbc8f95e942eedc1caab341c4e0d240e002c61739a76a",
+    "requested": 11274289152,
+    "limit": 9534832640,
+    "version": "0.7.3",
+    "transformers": "5.12.1"
+  }
+}
