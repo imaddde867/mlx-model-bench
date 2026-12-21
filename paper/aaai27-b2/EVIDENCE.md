@@ -15,7 +15,7 @@ changes in the paper, change it here in the same commit.
 | OptiQ engine failure | 10.5 GiB request vs 8.88 GiB per-allocation limit | `P0.md` §"Verdicts" |
 | Complete-trial rule | warm-up + 5 kept trials | `bench.py` (`MIN_PUBLISHABLE_TRIALS`), commit `bd42da9` |
 | Blind slot check | warning at >= 1.0-point spread | `score_quality.py:131`, commit `956868d` |
-| Offline tests | 273 | `python3 -m unittest discover -s tests` (2026-12-06: 273 OK) |
+| Offline tests at submission | 273 | `python3 -m unittest discover -s tests` (2026-12-06: 273 OK) |
 | Replicated design | 5 blocks x 4 models, fresh process, median of 5 session medians; two studies, reported separately | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md` (December, quoted); `results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md` (October) |
 | LFM long response | 12.604 s (October 12.632), 8,542 prompt / 290 generated tokens | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md`, main table |
 | Nemotron long response | 14.356 s (October 14.462), 8,369 prompt / 4 generated tokens | same file |
@@ -72,3 +72,41 @@ changes in the paper, change it here in the same commit.
 | AOB LFM2.5 scenario 2 | answer `\boxed{1}` vs gold `1` in s1 to s3; no finish call; 30 turns | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_2.json`, `reports/_aggregate.json` |
 | AOB LFM2.5 scenario 3 | `CHILLER6` used after `iot__asset_ids` listed `Chiller 6`; `iot__materialize_iot` "is not a valid tool"; no `tsfm` call; 30 turns; answered observations 1, anomalies_found false in s1 to s3; gold 2876, true | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_3.json`, `s*/reports/_aggregate.json` (`details`) |
 | AOB device rung | LFM2.5 met, MiniCPM5 not met; agent reliability not met for both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), verdicts |
+
+## Reviewer experiments 2026-12-21
+
+### #44. Server carryover
+
+[Matched records](review-20261221/matched.json) at 4169a87 pair the same session and run ID. Counts are passed / completed / scheduled. Errors and timeouts count against the scheduled denominator. A missing evaluator result is null. Both agents used MiniCPM5-2B vendor mlx-4bit (4.55 bpw), temperature zero. Per-run input and output totals come from the evaluator and cover the whole invocation.
+
+| Agent and scenario | Round 2 | Round 3 | Errors, R2 → R3 | Timeouts, R2 → R3 |
+|---|---|---|---|---|
+| Tool 1 | 1/1/3 | 3/3/3 | 2 → 0 | 0 → 0 |
+| Tool 2 | 2/2/3 | 3/3/3 | 1 → 0 | 0 → 0 |
+| Tool 3 | 0/0/3 | 0/0/3 | 0 → 0 | 3 → 3 |
+| Direct 1 | 0/1/3 | 0/3/3 | 2 → 0 | 0 → 0 |
+| Direct 2 | 0/2/3 | 0/3/3 | 1 → 0 | 0 → 0 |
+| Direct 3 | 0/1/3 | 0/3/3 | 2 → 0 | 0 → 0 |
+
+The IoT gate passed. The [runbook](../../aob/RERUN-r3.md) used the December 16 amendment at 19fa800d, AssetOpsBench 7f1c092 and unchanged static_json. Each of 18 distinct launch logs records a new listener on port 8090. The order matches round 2. Each invocation shared its server across tool calls. The driver also cleans up the process group on timeout, so attribution to server restart alone is uncertain. All eight errors became completions. All three 900-second timeouts persisted without trajectories or scores. Fifteen trajectories match fifteen scores. No rapid 404 exclusions apply. All runs had condition warnings. No new ratings or LFM trials. The device criterion remains unmet.
+
+Local raw directory `results/aob-pilot-r3/` contains schedule.json, iot_gate.json, minicpm5-2b/s{1,2,3}/{runs,trajectories,reports}, server_dead_evidence.json and summary.json. Logs and rating materials stay local. The only post-session analysis change (cc22c01) defers reading a key until a valid effort rating exists.
+
+### #45. Historical comparisons
+
+[Plan and inventory](review-20261221/PLAN.md), [grader replay](review-20261221/regrade.json) and [fresh trials](review-20261221/historical.json). The latter records manifest revisions and hashes, token counts, timestamps and per-trial metrics. Local raw root is `results/review-20261221T0010Z/`. The directory ID dates the plan. Use row timestamps for collection. Apple M4 16 GB, macOS 27.2.1, Python 3.12.13, MLX 0.32.4, mlx-lm 0.32.2, Transformers 5.26.0 (OptiQ engine 5.12.1). All four registry P0 checks passed twice-generated output equality. Each speed cell excludes one warm-up and keeps five trials. Values are median [min, max]. Original OS, Python and Transformers were 27.0.1, 3.12.10 and 5.20.2 for the historical speed rows. Current hashes cannot authenticate earlier files or reconstruct background load.
+
+| Cell and prompt/generated tokens | Historical | Loaded repeat with snapshots |
+|---|---|---|
+| Nemotron rapid-mlx third-party 4.50 bpw, cold HTTP 8341/6, seconds | 14.3888 [14.0881, 14.6016] | 16.0049 [15.9255, 16.1394] |
+| Same, warm HTTP 8333/6, seconds | 0.0937 [0.0912, 0.1035] | 0.0934 [0.0875, 0.1016] |
+| LFM2.5 vendor 4.58 bpw, 1.3B active (vendor), 53/256, tok/s | 70.9 [69.8, 73.1], later loaded 86.1 [82.6, 86.6] | 81.8 [80.9, 82.0] |
+| MiniCPM5 vendor 4.55 bpw, 55/256, tok/s | 69.0 [54.7, 71.7], later loaded 71.6 [71.4, 72.1] | 67.0 [65.4, 67.4] |
+
+Cold trials had nonces and zero cached tokens. Warm trials reused 8332 after the warm-up. Six generated tokens support a first-token comparison only. The raw decode metric preserves COMPARE's definition. The spread between sessions persists. The omitted thinking flag again produced 34 prompt tokens and exhausted 24 generated tokens without passing sanity. Explicit false yielded 27/3 and answered 391. OptiQ 0.7.3 serving again failed during warm-up (11274289152 bytes requested, limit 9534832640), with zero kept trials.
+
+For each saved answer the triple is recorded, checker before 29c51b1, current strict checker. All 360 current verdicts agree with the recorded verdicts. For LFM vendor 4-bit arithmetic the older checker accepts 12/12, strict accepts 4/12 and the separate last-number diagnostic accepts 12/12. Nemotron rapid-mlx stays at 6/12. Replaying a permissive checker on later files is counterfactual. Fresh Nemotron accuracy under mlx-lm matched all original item verdicts for rapid-mlx (24/30, arithmetic 6/12) and mlx-community OptiQ weights (7.00 bpw, 25/30, arithmetic 7/12). Both scored 10/10 on JSON. Fresh quality responses remain unrated.
+
+### #46–48. Scope
+
+Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The revision suite passed 282 tests.

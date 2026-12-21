@@ -40,10 +40,10 @@ response to its reviews.}
 \maketitle
 
 \begin{abstract}
-Two local language models each passed three of nine scheduled tool-agent runs
+In round 2, two local language models each passed three of nine scheduled tool-agent runs
 on AssetOpsBench. LFM2.5 completed all nine, but repeatedly reported that a
 chiller showed no anomalies without running the requested detector. MiniCPM5
-completed three. The same score therefore leaves an engineer with two different
+completed three. With a fresh server per run, MiniCPM5 completed and passed six, but all three detector runs still timed out. The same round-2 score therefore leaves an engineer with two different
 questions: whether to trust a completed check and whether a check will finish.
 We use this pilot and a 12-checkpoint benchmark on a 16\,GB Apple M4 to examine
 which claims each measurement supports. The vendor 4-bit LFM2.5 checkpoint had the lowest response-end
@@ -97,7 +97,7 @@ Runs on the device & Load, sanity answer, deterministic output & 12/12 passed in
 Speed and memory & Replicated sessions, conditions, stated endpoint & Four plain 4-bit checkpoints. All 20 sessions in each study had condition warnings. \\
 Task accuracy & Held-out representative tasks and grader audit & 12 checkpoints on 30 hand-written prompts. Representativeness untested. \\
 Assistant quality & Multiple raters, bias checks, equal budgets & Four checkpoints, eight prompts, one rater. Slot-spread warning triggered. \\
-Agent reliability & Task coverage, completion and grounded answers & Two checkpoints, three scenarios. Each tool agent passed 3/9 scheduled runs. \\
+Agent reliability & Task coverage, completion and grounded answers & Two checkpoints, three scenarios. Each tool agent passed 3/9 in round 2. \\
 Deployment for task $T$ & Checks selected for $T$ and an operational decision rule & Neither pilot agent evaluated in an operator workflow. \\
 \bottomrule
 \end{tabular}
@@ -118,7 +118,7 @@ refuse to run unless the checkpoint has a provenance record with a Hub revision
 and a matching SHA-256 hash for every weight file (a matching file size is not
 accepted), and a passing load test linked to that provenance record.
 Downloading the weights again invalidates earlier load tests. Results recorded
-before these checks existed are labelled as historical and were not revalidated.
+before these checks existed remain historical. We report new measurements separately.
 Several of the problems below were first found by inspecting results; in each
 case the correction is now built into the harness as a refusal to run, a failed
 trial or a printed warning.
@@ -134,6 +134,9 @@ server's prefix cache returned the first token in 0.094\,s (range
 0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
 14.4\,s for the 8{,}341-token prompt without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
 bits per weight; historical rows, HTTP transport). Uncached HTTP trials now include a nonce. Warm-prefix trials carry a separate label.
+A repeat with the same token counts gave 16.005\,s [15.926--16.139] cold
+and 0.093\,s [0.088--0.102] warm. All five kept warm trials reused
+8{,}332 tokens. The template counts and the allocation failure below also recurred.
 \item \textbf{Engine memory limit.} The OptiQ serving engine requested a single
 10.5\,GiB Metal buffer, above the 8.88\,GiB per-allocation limit, and failed
 every request. This configuration is reported as unmeasurable rather than
@@ -160,7 +163,7 @@ record GPU clocks, temperature and memory in place of swap and unified-memory
 pressure. The ladder names claims and evidence rather than hardware; we have
 not tested it on another platform.
 
-The offline suite contains 273 tests and runs without model weights.
+The offline suite contains 282 tests and runs without model weights.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
 differs from the published version.
@@ -199,7 +202,7 @@ committed trial files.}
 \label{fig:endpoint}
 \end{figure}
 
-\paragraph{Grader.} The original arithmetic checker requires the entire
+\paragraph{Grader.} The strict arithmetic checker requires the entire
 response to be a single number. Under this checker, LFM2.5 4-bit (vendor, 4.58 bits per weight) scored 4/12 and
 Nemotron 4-bit (third-party, 4.50 bits per weight, historical row) 6/12. A post-hoc audit of the final numeric answer in the same outputs,
 which did not change the original verdicts, gives 12/12 and 6/12. LFM2.5 had
@@ -221,6 +224,8 @@ parameters) measured 86.1\,tok/s [82.6--86.6], compared with 70.9
 [69.8--73.1] in the original run: a 21\% difference with non-overlapping ranges
 for the same checkpoint and prompt. Other applications were open during the faster run. The earlier run lacks
 system snapshots, so the cause of the difference is unknown.
+A further session with snapshots and other applications open gave
+81.8\,tok/s [80.9--82.0].
 
 The replicated
 studies therefore use the session, not the request, as the unit of analysis.
@@ -310,11 +315,18 @@ kept prefilling the killed request, the next request was batched with it, and
 memory ran out again. Eight of MiniCPM5's 11 incomplete runs (of 18, both agents) followed a timeout
 in this way; a post-hoc rule (an error within 10\,s returning HTTP 404, after a
 timeout) marks 5 as not measured. A stopping rule recorded after round 2 ended
-the pilot there for the submission. To separate tasks MiniCPM5 cannot finish from failures carried
-over from an earlier timeout, a dated protocol amendment repeats all 18 of its
-round-2 runs, chosen without regard to their outcome, with a fresh server
-process for each run, reported separately from
-Table~\ref{tab:aob}: \pending{round-3 passed / completed / scheduled per scenario, from results/aob-pilot-r3}.
+the pilot there for the submission.
+
+\paragraph{Round 3.} Under a dated amendment we repeated all 18 MiniCPM5
+runs in the same order. Each agent invocation had a fresh server shared by
+its requests. We also terminated the entire agent process group on timeout.
+Using the order passed / completed / scheduled in Table~\ref{tab:aob},
+the tool agent scored 3/3/3, 3/3/3 and 0/0/3 on scenarios 1 through 3.
+Without tools it scored 0/3/3 on each. All eight round-2 errors became
+completions. All three scenario-3 tool runs again timed out at 900 seconds
+without a saved trajectory. Every run had a condition warning. The pattern
+supports carryover as an explanation for the errors, but the two changes
+prevent attribution to server restart alone. We keep the rounds separate.
 
 \paragraph{What a successful tool call establishes.} In all six round-2 passes
 and all five round-1 passes, each required server returned at least one
@@ -373,16 +385,16 @@ replication covers a retrieval workload only. The agent pilot covers two
 checkpoints on three scenarios with nine scheduled tool-agent runs each, too
 few to estimate pass rates or to test the ladder on other workflows. Several
 harness checks were added after earlier results had been inspected; the
-historical rows they would have flagged are labelled but were not re-run under
-the current checks. Historical matrix results were recorded before machine
-conditions were logged. The results therefore describe these
+new runs reproduced the cache effect and Nemotron arithmetic scores, but
+cannot recover historical machine load. The round-3 runs have no human
+correction ratings. The results therefore describe these
 checkpoints on this machine and do not support a general ranking. The ladder is
 derived from a single study and should be tested against others, including
 on CUDA hardware.
 
 \section{Conclusion}
 
-Both tool agents earned the same pass count. For one, the engineer would
+Both tool agents earned the same round-2 pass count. For one, the engineer would
 need to verify a plausible but unsupported sensor report. For the other, the
 first question is whether the service can finish the job after a timeout.
 Reporting completion alongside the score and retaining the tool trace make
