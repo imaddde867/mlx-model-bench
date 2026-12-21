@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -260,6 +261,9 @@ class TestAnalysis(unittest.TestCase):
                                            ("stirrup_no_code", "2", False, WO_OK, "done")])
             rows = analyze.collect(out)
             analyze.rating_sheet(rows, out)
+            with patch.object(analyze, "load") as read_key:
+                self.assertEqual(analyze.ratings(out), {})
+                read_key.assert_not_called()
             text = (out / "ratings_blind.csv").read_text()
             self.assertNotIn("m1", text)
             with open(out / "ratings_blind.csv") as fh:

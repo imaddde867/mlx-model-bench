@@ -238,11 +238,13 @@ def ratings(out):
     sheet, key = out / "ratings_blind.csv", out / "ratings_key.json"
     if not (sheet.exists() and key.exists()):
         return {}
-    mapping = load(key)
+    mapping = None
     got = {}
     with open(sheet) as fh:
         for row in csv.DictReader(fh):
             if (row.get("effort") or "").strip() in ("0", "1", "2", "3"):
+                if mapping is None:
+                    mapping = load(key)
                 got[mapping[row["item"]]] = int(row["effort"])
     return got
 
