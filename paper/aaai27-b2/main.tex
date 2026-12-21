@@ -113,11 +113,11 @@ timings support a shortlist for one machine and one retrieval workload.
 
 \section{Measurement Checks in Code}
 
-The benchmark harness enforces its comparability rules. Measurement scripts
-refuse to run unless the checkpoint has a provenance record with a Hub revision
-and a matching SHA-256 hash for every weight file (a matching file size is not
-accepted), and a passing load test linked to that provenance record.
-Downloading the weights again invalidates earlier load tests. Results recorded
+At acquisition the harness compares each weight file's SHA-256 hash
+with the Hub record. Speed and task runs require a recorded Hub revision,
+matching recorded hashes, matching local file sizes and a passing load test
+for the same weight filenames and hashes. A change to that fingerprint
+invalidates the load test. Results recorded
 before these checks existed remain historical. We report new measurements separately.
 Several of the problems below were first found by inspecting results; in each
 case the correction is now built into the harness as a refusal to run, a failed
@@ -142,8 +142,8 @@ and 0.093\,s [0.088--0.102] warm. All five kept warm trials reused
 every request. This configuration is reported as unmeasurable rather than
 omitted.
 \item \textbf{Incomplete runs.} A trial fails if a metric is missing or the
-response stream ends without a terminator. A summary is reported only if it has
-one discarded warm-up trial and five retained trials.
+response stream ends without a terminator. We discard one warm-up and report
+the median of five retained speed trials.
 \item \textbf{Rater position bias.} Blind slots are balanced across models, and
 the scoring script reports the mean score per slot and warns when the spread is
 one point or more.
@@ -163,7 +163,7 @@ record GPU clocks, temperature and memory in place of swap and unified-memory
 pressure. The ladder names claims and evidence rather than hardware; we have
 not tested it on another platform.
 
-The offline suite contains 285 tests and runs without model weights.
+The offline suite contains 287 tests and runs without model weights.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
 differs from the published version.
@@ -249,7 +249,8 @@ nevertheless recorded background CPU activity and 2.3--4.1\,GB of swap in use
 in all 20 sessions, and a harness misreading reported thermal telemetry as
 unavailable. The second study ran with the corrected harness after an
 operating-system update: no swap was in use and the CPU speed limit read 100\%
-in all 460 snapshots, but background processes, mainly file indexing, exceeded
+in all 400 snapshots (18 trials plus two session boundaries per session).
+Background processes, mainly file indexing, exceeded
 the 15\% CPU warning threshold in all 20 sessions. Response times in the two
 studies differ by less than 2.3\% per cell. We did not pool the studies or
 exclude or relabel any session. Condition labels describe the intended setup. The snapshots document the
@@ -259,7 +260,7 @@ interference warnings that applied during measurement.
 
 AssetOpsBench (AOB)~\citep{patel2025assetopsbench} evaluates tool-using agents
 on industrial asset operations and maintenance scenarios, scores structured
-answers with a deterministic strict exact-match scorer and asks users to record
+answers by exact match after normalization and asks users to record
 the dataset revision, configuration and code commit~\citep{aobrepo}. Its CODS
 2025 retrospective~\citep{patel2026cods} reports public and private scores
 correlating at $r=0.69$ for planning but $r=-0.13$ for execution, and changing
@@ -306,8 +307,8 @@ A completed run produced a response available for scoring.}
 environment faults. Both contributed to the scheduled-run failure count.
 Trajectories and server logs distinguished tool errors from runs that produced no answer. The tool servers received no database
 credentials, so every IoT call returned ``the data source does not exist or is
-unreachable'' and no agent could pass scenario 3. An uncapped server prompt
-cache grew to 9.74\,GB for MiniCPM5 until Metal ran out of memory, after which
+unreachable'' and no agent could pass scenario 3. With the default limit of ten cached sequences,
+MiniCPM5's prompt cache reached 9.74\,GB. Metal ran out of memory, after which
 13 of its 18 runs errored. Round 2 fixed only these two and added a gate that
 calls the IoT server before the round. The run logs exposed a third fault: in each session
 a MiniCPM5 scenario-3 run timed out with about 53k tokens of context, the server
@@ -335,7 +336,12 @@ between the returned data and the answer unverified. In one round-2 pass,
 LFM2.5 requested work orders for site \texttt{MAIN}, received a total of 2,
 and submitted 2 via the finishing tool. In all three scenario-2 sessions it
 returned the correct count as \texttt{\textbackslash boxed\{1\}} after reaching
-the turn limit. The strict scorer rejected that format.
+the turn limit. The scorer rejected that format.
+
+The scorer can also hide errors. It reduces both \texttt{Chiller 6} and
+\texttt{Pump 6} to the number 6, so a match can miss a wrong asset.
+All six passes in each of rounds 2 and 3 were scalar counts that matched
+the reference answers exactly before normalization.
 
 \paragraph{Invented values reported as fact.} In all three scenario-3 sessions,
 LFM2.5 used \texttt{CHILLER6} after the registry listed \texttt{Chiller 6},
@@ -394,11 +400,10 @@ on CUDA hardware.
 
 \section{Conclusion}
 
-Both tool agents earned the same round-2 pass count. For one, the engineer would
-need to verify a plausible but unsupported sensor report. For the other, the
-first question is whether the service can finish the job after a timeout.
-Reporting completion alongside the score and retaining the tool trace make
-those decisions visible.
+The same round-2 score calls for different checks. For LFM2.5, verify the
+sensor report against the detector output. For MiniCPM5, check whether
+the service recovers after a timeout. Completion counts and tool traces
+explain why the scores alone cannot guide deployment.
 
 \section{Acknowledgments}
 
