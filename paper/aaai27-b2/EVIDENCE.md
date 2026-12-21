@@ -29,7 +29,7 @@ changes in the paper, change it here in the same commit.
 | Slot means | 9.75 to 11.12, spread 1.37 | same |
 | Token caps | 1,536 vs 384 | same |
 | Conditions, October | 20/20 sessions flagged; swap 2.313 to 4.077 GB; thermal "unavailable" in 20 sessions was a harness misread (fixed in 9b7eeec) | `results/replicated/m4-4bit-20261029/REVIEW.md`, `STATISTICS.md` §8; fix: `git show 9b7eeec` |
-| Conditions, December | 20/20 sessions flagged busy (other process >= 15% CPU, `sysinfo.WARN_OTHER_CPU_PCT`), mainly indexing; swap 0.0 GB and `cpu_speed_limit_pct` 100 in all 460 snapshots | every `cpu_speed_limit_pct` record under `results/replicated/m4-4bit-clean-20261202/sessions/` (October: 460 records, swap 2.313-4.077, limit null); caveats in each `session.json` |
+| Conditions, December | 20/20 sessions flagged busy (other process >= 15% CPU, `sysinfo.WARN_OTHER_CPU_PCT`), mainly indexing; swap 0.0 GB and `cpu_speed_limit_pct` 100 in all 400 snapshots | 18 trial snapshots including warm-ups and two boundary snapshots per session (October also has 400, swap 2.313-4.077, limit null); caveats in each `session.json` |
 | Study agreement | max per-cell difference 2.19% of October / 2.24% of December, quoted as "less than 2.3%" (MiniCPM long, 14.900 -> 14.573 s) | both `REPLICATED_STUDY.md` main tables; recomputed with `make_figure.collect` on both session folders |
 | Second study setup | same prompts, settings, checkpoints; differs in seed, schedule, source commit (9b7eeec) and OS (macOS 27.0.1 -> 27.2.1) | both `plan.json` files |
 | Ladder rungs | release gates (a) to (f) | `STATISTICS.md` §6 |
@@ -46,7 +46,7 @@ changes in the paper, change it here in the same commit.
 | Figure 1 values | December session medians, e.g. LFM 1.926 / 3.245 / 12.604 s | `python3 paper/aaai27-b2/make_figure.py` (prints them); matches `REPLICATED_STUDY.md` |
 | LFM medium generated tokens | 189 | `REPLICATED_STUDY.md`, main table |
 | Ladder status column | Authors’ synthesis across 12 identity and in-process load checks, four replicated checkpoints, four blind-rated checkpoints and two pilot agents | Per-checkpoint output from `python3 evidence_card.py --all` and study-specific records below |
-| AOB scoring and reporting practice | strict exact-match `static_json` scorer; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |
+| AOB scoring and reporting practice | `static_json` exact match after normalization; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |
 | CODS execution correlation | r = -0.13 public vs hidden execution | AOB README (verbatim) and arXiv 2605.08518 abstract |
 | CODS planning correlation | r = 0.69 ("public and private" scores) | arXiv 2605.08518 abstract, confirmed by two independent searches 2026-12-02 |
 | CODS composite-score sensitivity | "changing the scaling of one composite-score term would exchange the top two teams" | AOB README (verbatim) |
@@ -111,4 +111,21 @@ For each saved answer the triple is recorded, checker before 29c51b1, current st
 
 ### #46–48. Scope
 
-Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume regression tests bring the revision suite to 285.
+Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287.
+
+## Validation of the public copies
+
+Run from the repository root with Python 3.12. Both commands validate 20 sessions offline.
+
+```sh
+python3 replicated.py validate results/replicated/m4-4bit-20261029
+python3 replicated.py validate results/replicated/m4-4bit-clean-20261202
+```
+
+Commit e1741eb replaced the home directory with `<local>`. Against parent 206f7f1 we verified both original plan IDs and all 880 original artifact hashes. Only the path prefix changed in each plan and 400 artifacts per study. The original manifests remain intact. For each original plan ID, [replicated_redactions.json](../../replicated_redactions.json) pins the canonical digest of the redacted plan including its ID. Each session pin is `digest([session_manifest, evidence_hashes(session_directory)])` using [replicated.py](../../replicated.py). This binds the original manifest to the full redacted file set. Only offline validation and reporting accept these copies.
+
+For conditions count each trial's `system` plus `observed.before` and `observed.after` in each session manifest. The same boundary observations appear again in `session_payload.json`, with the initial one also in `started.json`. These copies account for 60 duplicate entries in each study.
+
+The standard timing and task gate checks the saved hashes and current sizes. Its P0 fingerprint covers weight filenames and expected hashes. Fetching identical weights leaves it unchanged. See [gates.py](../../gates.py) and [run_bench.py](../../run_bench.py).
+
+At AssetOpsBench 7f1c092, `static_json` can reduce identifiers containing one number to that number ([scorer](https://github.com/IBM/AssetOpsBench/blob/7f1c092/src/evaluation/scorers/static_json.py), [example report](../../results/aob-pilot-r2/lfm2.5-8b-a1b/s1/reports/_aggregate.json)). Comparing passing answers directly with the scenario reference files yielded six literal matches in each of rounds 2 and 3. Every pass answered 2 for scenario 1 or 1 for scenario 2. No scenario 3 answer passed. The pinned mlx-lm 0.32.2 server defaults to ten cached sequences. Round 2 explicitly limited it to one.

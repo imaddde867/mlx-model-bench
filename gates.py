@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 def fingerprint(record):
-    """Identity of the verified weights; P0 stamps it so a later re-fetch makes old P0 rows stale."""
+    """Identity of the verified weights; P0 stamps it so a changed filename or hash invalidates P0."""
     pairs = sorted((f["file"], f.get("expected_sha256") or "") for f in record["files"])
     return hashlib.sha256(json.dumps(pairs).encode()).hexdigest()
 
