@@ -400,18 +400,46 @@ def iot_gate():
     except (IndexError, ValueError):
         doc = {"ok": False, "raw": (res.stdout or "")[-3000:]}
     doc.update({"at": now(), "exit": res.returncode})
-    write_json(OUT / "iot_gate.json", doc)
+    path = OUT / "iot_gate.json"
+    if path.exists():
+        path = OUT / f"iot_gate-{time.time_ns()}.json"
+    write_json(path, doc)
     if res.returncode != 0 or not doc.get("ok"):
-        raise SystemExit(f"iot gate failed; see {OUT / 'iot_gate.json'}")
+        raise SystemExit(f"iot gate failed; see {path}")
     say("iot gate passed")
 
 
+def check_resume(plan, per_run):
+    """Validate the entire round before touching the database or starting a server."""
+    path = OUT / "schedule.json"
+    if path.exists() and json.loads(path.read_text()) != plan:
+        raise SystemExit(f"schedule changed since {path}")
+    for block in plan:
+        for mid in block["models"]:
+            folder = OUT / mid / block["session"]
+            for sid, agent in run_order(block):
+                run_id = f"{agent}_{sid}"
+                record = folder / "runs" / f"{run_id}.json"
+                if recorded(folder, run_id):
+                    server = json.loads(record.read_text())["server"]
+                    if server.get("server_per_run", False) != per_run:
+                        raise SystemExit(f"server mode differs from {record}")
+                    continue
+                log = LOGS / f"{mid}-{folder.name}-{run_id}.txt"
+                server_log = LOGS / f"{mid}-{folder.name}-{run_id}-server.txt"
+                trajectory = folder / "trajectories" / record.name
+                if any(p.exists() for p in (record, log, server_log, trajectory)):
+                    raise SystemExit(f"inspect interrupted run before continuing: {folder}/{run_id}")
+
+
 def stage_sessions(args):
+    plan = schedule()
+    per_run = getattr(args, "server_per_run", False)
+    check_resume(plan, per_run)
     wait_http("http://localhost:5984/", 60, "CouchDB")
     iot_gate()
-    plan = schedule()
-    write_json(OUT / "schedule.json", plan)
-    per_run = getattr(args, "server_per_run", False)
+    if not (OUT / "schedule.json").exists():
+        write_json(OUT / "schedule.json", plan)
     for block in plan:
         if args.session and block["session"] != args.session:
             continue
@@ -473,7 +501,7 @@ def main(argv=None):
     if args.server_per_run and (args.stage != "sessions" or not args.out):
         ap.error("--server-per-run is for the sessions stage and needs --out (a new round folder)")
     if args.out and args.stage == "sessions" and args.server_per_run and \
-            Path(args.out).name in ("aob-pilot", "aob-pilot-r2"):
+            (ROOT / args.out).resolve().name in ("aob-pilot", "aob-pilot-r2"):
         ap.error(f"{args.out} is an earlier round; use a new folder such as results/aob-pilot-r3")
     if args.out:
         global OUT, LOGS
