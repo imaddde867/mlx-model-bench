@@ -113,9 +113,37 @@ class TestServerPerRun(unittest.TestCase):
     def test_recorded_runs_skip_without_starting_a_server(self):
         folder = self.tmp / "minicpm5-2b" / "s1" / "runs"
         folder.mkdir(parents=True)
-        (folder / "stirrup_no_code_1.json").write_text(json.dumps({"status": "timeout"}))
+        (folder / "stirrup_no_code_1.json").write_text(json.dumps(
+            {"status": "timeout", "server": {"server_per_run": True}}))
         driver.stage_sessions(self.args(session="s1"))
         self.assertEqual(sum(1 for e in self.events if e[0] == "start"), 5)
+
+    def test_resume_rejects_mixed_modes_before_gate(self):
+        folder = self.tmp / "minicpm5-2b" / "s3" / "runs"
+        folder.mkdir(parents=True)
+        for per_run in (True, False):
+            (folder / "direct_llm_1.json").write_text(json.dumps(
+                {"status": "done", "server": {"server_per_run": not per_run}}))
+            with patch.object(driver, "iot_gate") as gate, self.assertRaisesRegex(SystemExit, "mode"):
+                driver.stage_sessions(self.args(server_per_run=per_run))
+            gate.assert_not_called()
+
+    def test_resume_refuses_orphan_trajectory_or_log(self):
+        for path in (self.tmp / "minicpm5-2b/s3/trajectories/direct_llm_1.json",
+                     driver.LOGS / "minicpm5-2b-s3-direct_llm_1.txt"):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("partial")
+            with self.assertRaisesRegex(SystemExit, "interrupted"):
+                driver.stage_sessions(self.args())
+            self.assertFalse(self.events)
+            path.unlink()
+
+    def test_resume_preserves_changed_schedule(self):
+        path = self.tmp / "schedule.json"
+        path.write_text("[]")
+        with self.assertRaisesRegex(SystemExit, "schedule"):
+            driver.stage_sessions(self.args())
+        self.assertEqual(path.read_text(), "[]")
 
     def test_shared_server_mode_unchanged(self):
         driver.stage_sessions(self.args(model=None, server_per_run=False, session="s1"))

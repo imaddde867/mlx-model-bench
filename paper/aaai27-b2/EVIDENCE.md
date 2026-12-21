@@ -105,8 +105,10 @@ Local raw directory `results/aob-pilot-r3/` contains schedule.json, iot_gate.jso
 
 Cold trials had nonces and zero cached tokens. Warm trials reused 8332 after the warm-up. Six generated tokens support a first-token comparison only. The raw decode metric preserves COMPARE's definition. The spread between sessions persists. The omitted thinking flag again produced 34 prompt tokens and exhausted 24 generated tokens without passing sanity. Explicit false yielded 27/3 and answered 391. OptiQ 0.7.3 serving again failed during warm-up (11274289152 bytes requested, limit 9534832640), with zero kept trials.
 
+The replay SHA-256 values refer to 19fa800d. For the two files whose local model path was redacted on main in #51, `sha256_after_path_cleanup` identifies the redacted copy. All other fields matched.
+
 For each saved answer the triple is recorded, checker before 29c51b1, current strict checker. All 360 current verdicts agree with the recorded verdicts. For LFM vendor 4-bit arithmetic the older checker accepts 12/12, strict accepts 4/12 and the separate last-number diagnostic accepts 12/12. Nemotron rapid-mlx stays at 6/12. Replaying a permissive checker on later files is counterfactual. Fresh Nemotron accuracy under mlx-lm matched all original item verdicts for rapid-mlx (24/30, arithmetic 6/12) and mlx-community OptiQ weights (7.00 bpw, 25/30, arithmetic 7/12). Both scored 10/10 on JSON. Fresh quality responses remain unrated.
 
 ### #46–48. Scope
 
-Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The revision suite passed 282 tests.
+Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume regression tests bring the revision suite to 285.

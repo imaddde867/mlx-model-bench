@@ -2,7 +2,8 @@
 
 What this is: repeat all 18 MiniCPM5-2B `mlx-4bit` runs of the round-2 schedule,
 with a fresh `mlx_lm.server` for every run, into `results/aob-pilot-r3/`.
-Pre-registered in `PROTOCOL.md` (2026-12-16 entry). Nothing else changes from round 2.
+Pre-registered in `PROTOCOL.md` (2026-12-16 entry). Timeout cleanup also changed to terminate the entire agent process group.
+Round 3 is complete. Preserve the existing outputs. Use a fresh directory for any new study.
 
 Run every command from the repo root unless a step says otherwise.
 
@@ -30,13 +31,10 @@ Round 3 re-runs all 18, not only the 11, so the selection does not depend on rou
 1. **Right clone.** Use `~/projects/mlx-model-bench`. The `~/Documents/GitHub` clone is stale.
    The driver uses the venv and weights inside the clone it runs from
    (`.venv-mlxlm/`, `models/`, both git-ignored), so it must be this one.
-2. **GitHub account.** `gh auth switch --user imaddde867` (the other account gets 403 on push).
-3. **Branch.**
-   ```bash
-   cd ~/projects/mlx-model-bench
-   git fetch origin && git checkout claude/project-thread-z8wihp && git pull
-   git status            # must be clean
-   ```
+2. **Source.** The measurements used revision `19fa800d`. Later changes protect
+   interrupted runs and defer reading rating keys until ratings exist.
+3. **Output.** The commands below document the original experiment. Never run
+   them against an existing completed round.
 4. **Engine venv and pins** (`AGENTS.md`: `mlx-lm` 0.32.2, `mlx` 0.32.4):
    ```bash
    .venv-mlxlm/bin/python -c "import mlx.core as m, mlx_lm; print(m.__version__, mlx_lm.__version__)"
@@ -81,7 +79,7 @@ Round 3 re-runs all 18, not only the 11, so the selection does not depend on rou
 ```bash
 python3 -m unittest discover -s tests
 ```
-Offline test suite. Must end with `OK` (280 tests at the time of writing). Do not start the run if it fails.
+Offline test suite. Must end with `OK` (282 tests before measurement). Do not start the run if it fails.
 
 ```bash
 aob/run.sh sessions --model minicpm5-2b --server-per-run --out results/aob-pilot-r3
@@ -134,15 +132,12 @@ Do not open `ratings_key.json`.
 The stage is resumable: a run with a record whose status is `done`, `timeout` or `error`
 is skipped (`driver.py`, `recorded()`), and no server is started for it.
 
-1. Check nothing is left on the server port: `lsof -nP -iTCP:8090 -sTCP:LISTEN`.
-   If a `mlx_lm.server` is listed, stop it (`kill <PID>`) before resuming.
-   Also run `pgrep -fl 'stirrup-agent|direct-llm-agent'` and stop anything it lists.
-2. Check CouchDB still answers (`curl -s http://localhost:5984/`).
-3. Rerun the exact same `aob/run.sh sessions ...` command. It re-runs the IoT gate,
-   skips recorded runs and repeats only the run that was cut off (that run has no record yet).
-   `--session s2` limits it to one session if needed.
-4. Write down when and how it stopped (time, last line of `driver.txt`) and include it
-   in the hand-back message. Do not edit or delete run records by hand.
+Inspect the port, agent processes, records, trajectories and logs before resuming.
+Only stop processes confirmed to belong to the interrupted run. Preserve any
+partial evidence. If a trial began without a final record, document it and
+stop for a protocol decision. Do not retry it. A clean interruption between
+trials can resume with the same schedule, server mode, model and output path.
+The driver saves subsequent IoT checks separately.
 
 ## 5. Sanity checks before committing
 
@@ -166,30 +161,10 @@ EOF
 Expect 18 records, `server_per_run` true on all, checkpoint `{'mlx-4bit'}`, model `{'minicpm5-2b'}`.
 Then read `results/aob-pilot-r3/summary.md`: one `minicpm5-2b` verdict line, 6 rows in the table.
 
-## 6. Commit, push, hand back
+## 6. Evidence handoff
 
-Logs are excluded by `.gitignore` (`/results/aob-pilot*/logs/`). Everything else in the folder is evidence.
-
-```bash
-git add results/aob-pilot-r3
-git status --short | grep logs/                # must print nothing
-git commit -m "aob: round 3, MiniCPM5 rerun with a fresh server per run (#44)"
-git push origin claude/project-thread-z8wihp
-```
-
-Then post in the project thread: "round 3 pushed", the commit hash, any interruption from
-step 4, and paste the full output of
-`cat results/aob-pilot-r3/summary.md`. Claude fills the paper's `\pending{}` placeholder from it.
-
-## Open questions (not settled by the repo)
-
-- **Rating round 3.** `analyze.py` creates a blank blinded sheet for the 9 round-3 tool-agent
-  runs. The 2026-12-16 protocol entry does not say whether round 3 gets correction-effort ratings.
-  Commit the blank sheet and key, do not rate until decided.
-- **Run cut off mid-way.** The protocol says a timed-out run is not retried, but says nothing
-  about a run killed by a crash or power loss. The driver will re-run it on resume. Whether that
-  needs a dated protocol note is to be decided after the hand-back. It is also not checked
-  whether AOB leaves a partial trajectory file for such a run; if `trajectories/` holds a file
-  for a run with no record, mention it in the hand-back.
-- **Server memory per run.** Run records keep `before`/`after` system snapshots, but not the
-  server's own peak memory; any memory claim about round 3 needs the local server logs.
+Keep the raw round, logs, rating sheet and key private. Never stage the round
+directory. The [matched records](../paper/aaai27-b2/review-20261221/matched.json)
+contain the reviewed export. See [the evidence appendix](../paper/aaai27-b2/EVIDENCE.md#reviewer-experiments-2026-12-21)
+for the comparison. Effort remains unrated. System snapshots do not establish
+peak server memory.
