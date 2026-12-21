@@ -1,9 +1,12 @@
-% AAAI-27 Bridge B2 short paper (up to four pages including references), non-archival.
-% Preamble follows AnonymousSubmission2027.tex from the AAAI-27 Author Kit; compile
-% with aaai2027.sty and aaai2027.bst from that kit. Do not change fonts or margins.
+% arXiv preprint of the AAAI-27 Bridge B2 paper (accepted, non-archival), revised
+% after review. The submitted version is tag aaai27-b2-submission; do not edit it.
+% Preamble follows the AAAI-27 Author Kit with the kit's preprint option; compile
+% with aaai2027.sty and aaai2027.bst. Do not change fonts or margins.
 % Every number in this file is traced to a committed file in EVIDENCE.md.
+% \pending{} marks text that waits for Mac reruns (issues #44, #45). make_arxiv.sh
+% refuses to bundle while any \pending{} remains.
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
-\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[preprint]{aaai2027}  % arXiv version; submission used [submission]
 \usepackage[hyphens]{url}  % DO NOT CHANGE THIS
 \usepackage{graphicx} % DO NOT CHANGE THIS
 \urlstyle{rm} % DO NOT CHANGE THIS
@@ -13,18 +16,23 @@
 \frenchspacing  % DO NOT CHANGE THIS
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{xcolor}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\copyrighttext{Accepted at the AAAI-27 Bridge Program B2, From Agent Benchmarks to
+Deployment Evidence (non-archival). This preprint revises the workshop version in
+response to its reviews.}
 \pdfinfo{
 /TemplateVersion (2027.1)
 }
 \setcounter{secnumdepth}{0}
 
 \title{What Can One Benchmark Support?\\Evidence Gates for Deploying Local Language Models on 16\,GB of Unified Memory}
-% Double-blind review (OpenReview hides authors). Camera-ready author block:
-%   \author{Imad Eddine El Mouss} \affiliations{Independent researcher\\ Turku, Finland}
 \author{
-    Anonymous Submission
+    Imad Eddine El Mouss
 }
 \affiliations{
+    Independent researcher\\
+    Turku, Finland
 }
 
 \begin{document}
@@ -32,10 +40,10 @@
 \maketitle
 
 \begin{abstract}
-Two local language models each passed three of nine scheduled tool-agent runs
+In round 2, two local language models each passed three of nine scheduled tool-agent runs
 on AssetOpsBench. LFM2.5 completed all nine, but repeatedly reported that a
 chiller showed no anomalies without running the requested detector. MiniCPM5
-completed three. The same score therefore leaves an engineer with two different
+completed three. With a fresh server per run, MiniCPM5 completed and passed six, but all three detector runs still timed out. The same round-2 score therefore leaves an engineer with two different
 questions: whether to trust a completed check and whether a check will finish.
 We use this pilot and a 12-checkpoint benchmark on a 16\,GB Apple M4 to examine
 which claims each measurement supports. The vendor 4-bit LFM2.5 checkpoint had the lowest response-end
@@ -89,7 +97,7 @@ Runs on the device & Load, sanity answer, deterministic output & 12/12 passed in
 Speed and memory & Replicated sessions, conditions, stated endpoint & Four plain 4-bit checkpoints. All 20 sessions in each study had condition warnings. \\
 Task accuracy & Held-out representative tasks and grader audit & 12 checkpoints on 30 hand-written prompts. Representativeness untested. \\
 Assistant quality & Multiple raters, bias checks, equal budgets & Four checkpoints, eight prompts, one rater. Slot-spread warning triggered. \\
-Agent reliability & Task coverage, completion and grounded answers & Two checkpoints, three scenarios. Each tool agent passed 3/9 scheduled runs. \\
+Agent reliability & Task coverage, completion and grounded answers & Two checkpoints, three scenarios. Each tool agent passed 3/9 in round 2. \\
 Deployment for task $T$ & Checks selected for $T$ and an operational decision rule & Neither pilot agent evaluated in an operator workflow. \\
 \bottomrule
 \end{tabular}
@@ -110,7 +118,7 @@ refuse to run unless the checkpoint has a provenance record with a Hub revision
 and a matching SHA-256 hash for every weight file (a matching file size is not
 accepted), and a passing load test linked to that provenance record.
 Downloading the weights again invalidates earlier load tests. Results recorded
-before these checks existed are labelled as historical and were not revalidated.
+before these checks existed remain historical. We report new measurements separately.
 Several of the problems below were first found by inspecting results; in each
 case the correction is now built into the harness as a refusal to run, a failed
 trial or a printed warning.
@@ -126,6 +134,9 @@ server's prefix cache returned the first token in 0.094\,s (range
 0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
 14.4\,s for the 8{,}341-token prompt without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
 bits per weight; historical rows, HTTP transport). Uncached HTTP trials now include a nonce. Warm-prefix trials carry a separate label.
+A repeat with the same token counts gave 16.005\,s [15.926--16.139] cold
+and 0.093\,s [0.088--0.102] warm. All five kept warm trials reused
+8{,}332 tokens. The template counts and the allocation failure below also recurred.
 \item \textbf{Engine memory limit.} The OptiQ serving engine requested a single
 10.5\,GiB Metal buffer, above the 8.88\,GiB per-allocation limit, and failed
 every request. This configuration is reported as unmeasurable rather than
@@ -138,7 +149,21 @@ the scoring script reports the mean score per slot and warns when the spread is
 one point or more.
 \end{itemize}
 
-The offline suite contains 273 tests and runs without model weights.
+\paragraph{Portability.} We ran the harness only on Apple silicon. The
+provenance checks and four of the five checks above do not depend on the
+platform: explicit template flags checked against the prompt-token count, the
+incomplete-trial rules and balanced rater slots carry over as written, and the
+cache nonce applies to any server that reuses cached prefixes across requests,
+which includes CUDA serving engines such as vLLM and SGLang. The engine memory
+check is specific to Metal's per-allocation limit. On a discrete GPU the
+corresponding checks are whether the engine reserves memory for its cache at
+startup, whether an out-of-memory error ends the trial as a failure, and
+whether other processes share the GPU. The machine-condition snapshots would
+record GPU clocks, temperature and memory in place of swap and unified-memory
+pressure. The ladder names claims and evidence rather than hardware; we have
+not tested it on another platform.
+
+The offline suite contains 285 tests and runs without model weights.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
 differs from the published version.
@@ -177,7 +202,7 @@ committed trial files.}
 \label{fig:endpoint}
 \end{figure}
 
-\paragraph{Grader.} The original arithmetic checker requires the entire
+\paragraph{Grader.} The strict arithmetic checker requires the entire
 response to be a single number. Under this checker, LFM2.5 4-bit (vendor, 4.58 bits per weight) scored 4/12 and
 Nemotron 4-bit (third-party, 4.50 bits per weight, historical row) 6/12. A post-hoc audit of the final numeric answer in the same outputs,
 which did not change the original verdicts, gives 12/12 and 6/12. LFM2.5 had
@@ -199,6 +224,8 @@ parameters) measured 86.1\,tok/s [82.6--86.6], compared with 70.9
 [69.8--73.1] in the original run: a 21\% difference with non-overlapping ranges
 for the same checkpoint and prompt. Other applications were open during the faster run. The earlier run lacks
 system snapshots, so the cause of the difference is unknown.
+A further session with snapshots and other applications open gave
+81.8\,tok/s [80.9--82.0].
 
 The replicated
 studies therefore use the session, not the request, as the unit of analysis.
@@ -247,7 +274,8 @@ checkpoints, LFM2.5 (4.58 bits per weight) and MiniCPM5 (4.55), served by
 \texttt{mlx\_lm.server} at temperature 0, drove AOB's Stirrup agent with tool
 servers and no code execution; the same model without tools was the baseline.
 Each model ran three sessions with a fresh server process, counterbalanced
-order and a 900\,s limit per run, 36 runs per round, scored by the unmodified
+order and a 900\,s limit per run: nine runs per model and agent (three
+scenarios in three sessions), 36 per round, scored by the unmodified
 AOB scorer. The protocol required the device check to hold across all three sessions:
 every tool-agent run had to finish and call a tool. It treated the three
 scenarios as insufficient for an agent-reliability claim. Later amendments are dated.
@@ -284,10 +312,21 @@ cache grew to 9.74\,GB for MiniCPM5 until Metal ran out of memory, after which
 calls the IoT server before the round. The run logs exposed a third fault: in each session
 a MiniCPM5 scenario-3 run timed out with about 53k tokens of context, the server
 kept prefilling the killed request, the next request was batched with it, and
-memory ran out again. Eight of MiniCPM5's 11 incomplete runs followed a timeout
+memory ran out again. Eight of MiniCPM5's 11 incomplete runs (of 18, both agents) followed a timeout
 in this way; a post-hoc rule (an error within 10\,s returning HTTP 404, after a
-timeout) marks 5 as not measured. A stopping rule recorded after round 2 ends
-the pilot there.
+timeout) marks 5 as not measured. A stopping rule recorded after round 2 ended
+the pilot there for the submission.
+
+\paragraph{Round 3.} Under a dated amendment we repeated all 18 MiniCPM5
+runs in the same order. Each agent invocation had a fresh server shared by
+its requests. We also terminated the entire agent process group on timeout.
+Using the order passed / completed / scheduled in Table~\ref{tab:aob},
+the tool agent scored 3/3/3, 3/3/3 and 0/0/3 on scenarios 1 through 3.
+Without tools it scored 0/3/3 on each. All eight round-2 errors became
+completions. All three scenario-3 tool runs again timed out at 900 seconds
+without a saved trajectory. Every run had a condition warning. The pattern
+supports carryover as an explanation for the errors, but the two changes
+prevent attribution to server restart alone. We keep the rounds separate.
 
 \paragraph{What a successful tool call establishes.} In all six round-2 passes
 and all five round-1 passes, each required server returned at least one
@@ -316,6 +355,12 @@ that an engineer hold an anomaly report for review whenever the trace fails to
 establish the asset and sensor identity, the observation count for the requested
 interval, or the detector result. A supervised pilot should measure how often
 engineers catch unsupported clearances and how long verification takes.
+The rule detects missing evidence. It does not detect a model that calls the
+right detector and misreads its output, so tool use is necessary but not
+sufficient. A further check would compare each value the report states (asset,
+observation count, anomaly flag) with the value in the corresponding tool
+result, and route free-text interpretation to a human reviewer. We have not
+implemented or tested this check.
 Only LFM2.5 completed the device check for the agent across all three sessions.
 Neither model established reliability on a representative set of work orders.
 
@@ -333,20 +378,32 @@ recording which deployment claims a body of evidence supports.
 
 \section{Limitations}
 
-The study used one machine, one operator and four models. The prompt sets were
-written by hand, the blind round had a single rater, and the replication covers
-a retrieval workload only. Historical matrix results were recorded before
-machine conditions were logged. The results therefore describe these
+All measurements come from one 16\,GB Apple M4, one operator and four models.
+The operator was also the only rater, in the blind quality round and in the
+AssetOpsBench correction ratings. The prompt sets were written by hand, and the
+replication covers a retrieval workload only. The agent pilot covers two
+checkpoints on three scenarios with nine scheduled tool-agent runs each, too
+few to estimate pass rates or to test the ladder on other workflows. Several
+harness checks were added after earlier results had been inspected; the
+new runs reproduced the cache effect and Nemotron arithmetic scores, but
+cannot recover historical machine load. The round-3 runs have no human
+correction ratings. The results therefore describe these
 checkpoints on this machine and do not support a general ranking. The ladder is
-derived from a single study and should be tested against others.
+derived from a single study and should be tested against others, including
+on CUDA hardware.
 
 \section{Conclusion}
 
-Both tool agents earned the same pass count. For one, the engineer would
+Both tool agents earned the same round-2 pass count. For one, the engineer would
 need to verify a plausible but unsupported sensor report. For the other, the
 first question is whether the service can finish the job after a timeout.
 Reporting completion alongside the score and retaining the tool trace make
 those decisions visible.
+
+\section{Acknowledgments}
+
+We thank the two anonymous reviewers of the AAAI-27 Bridge B2 program, whose
+comments shaped this revision.
 
 \bibliography{references}
 

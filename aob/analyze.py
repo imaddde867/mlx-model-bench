@@ -125,7 +125,9 @@ def extract_evidence(out):
         lo = datetime.fromisoformat(rec["started"])
         hi = datetime.fromisoformat(rec["ended"])
         hits = []
-        server = logs / f"{model}-{sess}-server.txt"
+        server = logs / f"{model}-{sess}-{rec['run_id']}-server.txt"  # --server-per-run (round 3)
+        if not server.exists():
+            server = logs / f"{model}-{sess}-server.txt"  # one server per session (rounds 1, 2)
         for l in (server.read_text(errors="replace").splitlines() if server.exists() else []):
             m = ACCESS_404.search(l)
             if m:
@@ -236,11 +238,13 @@ def ratings(out):
     sheet, key = out / "ratings_blind.csv", out / "ratings_key.json"
     if not (sheet.exists() and key.exists()):
         return {}
-    mapping = load(key)
+    mapping = None
     got = {}
     with open(sheet) as fh:
         for row in csv.DictReader(fh):
             if (row.get("effort") or "").strip() in ("0", "1", "2", "3"):
+                if mapping is None:
+                    mapping = load(key)
                 got[mapping[row["item"]]] = int(row["effort"])
     return got
 
