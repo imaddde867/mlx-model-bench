@@ -216,11 +216,16 @@ def make_plan(evidence, seed, m=None, source_commit=None):
     return doc
 
 
-def check_plan(plan):
+def check_plan(plan, *, allow_redacted=False):
     if plan.get("schema") != VERSION:
         raise ValueError("unsupported experiment schema")
+    redaction = None
     if plan.get("plan_id") != digest({k: v for k, v in plan.items() if k != "plan_id"}):
-        raise ValueError("plan SHA256 mismatch")
+        if allow_redacted:
+            pins = load_json(ROOT / "replicated_redactions.json")
+            redaction = pins.get(str(plan.get("plan_id")))
+        if not redaction or digest(plan) != redaction["plan"]:
+            raise ValueError("plan SHA256 mismatch")
     models = [m["model_id"] for m in plan["models"]]
     if len(models) != 4 or len(set(models)) != 4:
         raise ValueError("expected four distinct model identities")
@@ -245,6 +250,7 @@ def check_plan(plan):
           "max_tokens": cap, "warmups_per_regime": 1,
           "kept_trials_per_regime": N_TRIALS}:
         raise ValueError("changed measurement settings")
+    return redaction
 
 
 def verify_host(plan):
@@ -481,7 +487,7 @@ def utc_time(value):
     return stamp
 
 
-def validate_session(folder, plan, block, pos, model_id):
+def validate_session(folder, plan, block, pos, model_id, *, redacted_digest=None):
     """Strict offline verification of identity, hashes, trials, completeness and metrics."""
     folder = Path(folder)
     errors = []
@@ -510,7 +516,12 @@ def validate_session(folder, plan, block, pos, model_id):
         if utc_time(s["started_utc"]) >= utc_time(s["ended_utc"]):
             errors.append("session end does not follow start")
         expected = s["artifacts_sha256"]
-        if expected != evidence_hashes(folder):
+        actual = evidence_hashes(folder)
+        if redacted_digest is not None:
+            # Bind the original manifest and the complete redacted file set together.
+            if digest([s, actual]) != redacted_digest:
+                errors.append("redacted evidence file list or SHA256 mismatch")
+        elif expected != actual:
             errors.append("evidence file list or SHA256 mismatch")
         if not s.get("observed") or s["observed"].get("before") != started.get("pre_system"):
             errors.append("system snapshots mismatch")
@@ -571,7 +582,8 @@ def validate_session(folder, plan, block, pos, model_id):
                     errors.append(f"{regime} trial{i}: system/time provenance missing")
                 recorded_path = Path(row.get("prompt_file", ""))
                 expected_parts = Path(prompt["path"]).parts
-                if (not recorded_path.is_absolute()
+                redacted_path = redacted_digest is not None and recorded_path.parts[:1] == ("<local>",)
+                if (not (recorded_path.is_absolute() or redacted_path)
                         or recorded_path.parts[-len(expected_parts):] != expected_parts):
                     errors.append(f"{regime} trial{i}: prompt file identity mismatch")
                 if row.get("versions") != plan["machine"]["packages"]:
@@ -637,7 +649,9 @@ def validate_session(folder, plan, block, pos, model_id):
 def validate(folder):
     folder = Path(folder)
     plan = load_json(folder / "plan.json")
-    check_plan(plan)
+    # Only offline validation accepts the two path-redacted releases from #51.
+    # Original archives and live runs retain their original SHA-256 checks.
+    redaction = check_plan(plan, allow_redacted=True)
     good = {}
     errors = []
     sessions = folder / "sessions"
@@ -651,7 +665,8 @@ def validate(folder):
             if not path.is_dir():
                 errors.append(f"{path.name}: missing independent session")
                 continue
-            issues = validate_session(path, plan, block["block"], pos, model_id)
+            issues = validate_session(path, plan, block["block"], pos, model_id,
+                                      redacted_digest=redaction["sessions"][path.name] if redaction else None)
             if issues:
                 errors.extend(f"{path.name}: {i}" for i in issues)
             else:

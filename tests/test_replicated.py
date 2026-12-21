@@ -1,5 +1,6 @@
 """Offline regression coverage for the session-level experiment (no MLX, network or Mac)."""
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -209,6 +210,30 @@ class ReplicatedTests(unittest.TestCase):
         broken["plan_id"] = r.digest({k: v for k, v in broken.items() if k != "plan_id"})
         with self.assertRaisesRegex(ValueError, "wrong replicated prompt path"):
             r.check_plan(broken)
+
+    def test_published_redactions_validate_offline_only(self):
+        for study in ("m4-4bit-20261029", "m4-4bit-clean-20261202"):
+            with self.subTest(study=study):
+                plan, good, errors = r.validate(ROOT / "results/replicated" / study)
+                self.assertEqual(errors, [])
+                self.assertEqual(len(good), 20)
+                with self.assertRaisesRegex(ValueError, "SHA256"):
+                    r.check_plan(plan)
+                with self.assertRaisesRegex(ValueError, "SHA256"):
+                    r.check_plan(dict(plan, evidence_dir="elsewhere"), allow_redacted=True)
+
+    def test_redacted_session_rejects_rehashed_edit(self):
+        study = ROOT / "results/replicated/m4-4bit-20261029"
+        shutil.copy(study / "plan.json", self.root)
+        session = next((study / "sessions").iterdir())
+        copy = shutil.copytree(session, self.root / "sessions" / session.name)
+        log = copy / "bench.log"
+        log.write_text("changed")
+        manifest = r.load_json(copy / "session.json")
+        manifest["artifacts_sha256"] = r.evidence_hashes(copy)
+        (copy / "session.json").write_text(json.dumps(manifest))
+        _, _, errors = r.validate(self.root)
+        self.assertTrue(any("redacted evidence" in error for error in errors), errors)
 
     def test_mac_gate_excludes_other_16gb_macs_and_linux(self):
         m = {"os": "Darwin", "arch": "arm64", "chip": "Apple M4",
