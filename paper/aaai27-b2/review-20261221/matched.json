@@ -1,0 +1,680 @@
+[
+  {
+    "started": "2026-12-21T00:09:00+00:00",
+    "ended": "2026-12-21T00:10:16+00:00",
+    "session": "s1",
+    "run_id": "stirrup_no_code_1",
+    "status": "done",
+    "wall_s": 75.9,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 3.55,
+      "low_power_mode": 0,
+      "mem_free_pct": 60,
+      "power": "ac",
+      "swap_used_gb": 0.0
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.47,
+      "low_power_mode": 0,
+      "mem_free_pct": 40,
+      "power": "ac",
+      "swap_used_gb": 0.182
+    },
+    "server_start_local": "2026-12-21 02:08:57,915",
+    "passed": true,
+    "hashes": {
+      "minicpm5-2b/s1/runs/stirrup_no_code_1.json": "3696ab97befa7dc2338f6b6684f0a7a5119fb3654f1c355dde9a42cb61a7a777",
+      "logs/minicpm5-2b-s1-stirrup_no_code_1-server.txt": "2e026048568574f121d3752b185f7f84f8c659beed08b5a5e719c46fb2e2ceed",
+      "minicpm5-2b/s1/reports/_aggregate.json": "c416b2306a20f1ebf77a0479688a728cc415dcfa5fd0f2c1f60c6be34593f87a",
+      "minicpm5-2b/s1/trajectories/stirrup_no_code_1.json": "fbdf05aa4cbcb570e0561b029afce5c464c4705425abb8cb9e775ef823f34b34"
+    },
+    "r2_status": "done",
+    "r2_passed": true,
+    "tokens_in": 131986,
+    "tokens_out": 110,
+    "servers_ok": [
+      "iot",
+      "wo"
+    ]
+  },
+  {
+    "started": "2026-12-21T00:10:23+00:00",
+    "ended": "2026-12-21T00:10:25+00:00",
+    "session": "s1",
+    "run_id": "direct_llm_1",
+    "status": "done",
+    "wall_s": 1.8,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.48,
+      "low_power_mode": 0,
+      "mem_free_pct": 64,
+      "power": "ac",
+      "swap_used_gb": 0.182
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.48,
+      "low_power_mode": 0,
+      "mem_free_pct": 53,
+      "power": "ac",
+      "swap_used_gb": 0.182
+    },
+    "server_start_local": "2026-12-21 02:10:21,028",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s1/runs/direct_llm_1.json": "a168ae924c41aa264c84bb541b0c2d5848be2d7d55e641a6aeecbe6a2465162a",
+      "logs/minicpm5-2b-s1-direct_llm_1-server.txt": "9fa5543cfee8250bb7554187386f5a6ba84e9c179639dfadf3a766f4253747d8",
+      "minicpm5-2b/s1/reports/_aggregate.json": "c416b2306a20f1ebf77a0479688a728cc415dcfa5fd0f2c1f60c6be34593f87a",
+      "minicpm5-2b/s1/trajectories/direct_llm_1.json": "0cf1e3630622e19476ab23843e3c2cb4995306f78557b564444b9d4d1dd87cf4"
+    },
+    "r2_status": "done",
+    "r2_passed": false,
+    "tokens_in": 232,
+    "tokens_out": 2,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:10:31+00:00",
+    "ended": "2026-12-21T00:14:05+00:00",
+    "session": "s1",
+    "run_id": "stirrup_no_code_2",
+    "status": "done",
+    "wall_s": 213.5,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.33,
+      "low_power_mode": 0,
+      "mem_free_pct": 57,
+      "power": "ac",
+      "swap_used_gb": 0.182
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.78,
+      "low_power_mode": 0,
+      "mem_free_pct": 36,
+      "power": "ac",
+      "swap_used_gb": 0.535
+    },
+    "server_start_local": "2026-12-21 02:10:29,611",
+    "passed": true,
+    "hashes": {
+      "minicpm5-2b/s1/runs/stirrup_no_code_2.json": "8855a8d15fa31d09cbc088944f9a4bb94a68922aa9a7cd506a7c0b20768e397c",
+      "logs/minicpm5-2b-s1-stirrup_no_code_2-server.txt": "acdd800e709a2c7d22035dd65f3224bb7b7474edfa6a419d1145d65fc934c316",
+      "minicpm5-2b/s1/reports/_aggregate.json": "c416b2306a20f1ebf77a0479688a728cc415dcfa5fd0f2c1f60c6be34593f87a",
+      "minicpm5-2b/s1/trajectories/stirrup_no_code_2.json": "16b0d6e7ae5c3e2eb72a960594d04f209049956a5a81413beac25aa406850594"
+    },
+    "r2_status": "done",
+    "r2_passed": true,
+    "tokens_in": 824206,
+    "tokens_out": 1654,
+    "servers_ok": [
+      "wo"
+    ]
+  },
+  {
+    "started": "2026-12-21T00:14:12+00:00",
+    "ended": "2026-12-21T00:14:14+00:00",
+    "session": "s1",
+    "run_id": "direct_llm_2",
+    "status": "done",
+    "wall_s": 1.8,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.83,
+      "low_power_mode": 0,
+      "mem_free_pct": 63,
+      "power": "ac",
+      "swap_used_gb": 0.535
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.83,
+      "low_power_mode": 0,
+      "mem_free_pct": 55,
+      "power": "ac",
+      "swap_used_gb": 0.535
+    },
+    "server_start_local": "2026-12-21 02:14:10,149",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s1/runs/direct_llm_2.json": "b05625883e022560d5f6e15bd840610e30ca34cfff91c095a21c0bb58b6db3be",
+      "logs/minicpm5-2b-s1-direct_llm_2-server.txt": "77203e7f11d54f2b790038a229b7621ceac727b5b3d871a13c528d16207fe966",
+      "minicpm5-2b/s1/reports/_aggregate.json": "c416b2306a20f1ebf77a0479688a728cc415dcfa5fd0f2c1f60c6be34593f87a",
+      "minicpm5-2b/s1/trajectories/direct_llm_2.json": "74f79d9acac841a907fda47a54cbbf0a7000aaac4dc0b315c64b3b51fe10c673"
+    },
+    "r2_status": "done",
+    "r2_passed": false,
+    "tokens_in": 234,
+    "tokens_out": 2,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:14:22+00:00",
+    "ended": "2026-12-21T00:29:22+00:00",
+    "session": "s1",
+    "run_id": "stirrup_no_code_3",
+    "status": "timeout",
+    "wall_s": 900.1,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.02,
+      "low_power_mode": 0,
+      "mem_free_pct": 64,
+      "power": "ac",
+      "swap_used_gb": 0.535
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.8,
+      "low_power_mode": 0,
+      "mem_free_pct": 37,
+      "power": "ac",
+      "swap_used_gb": 2.54
+    },
+    "server_start_local": "2026-12-21 02:14:18,771",
+    "passed": null,
+    "hashes": {
+      "minicpm5-2b/s1/runs/stirrup_no_code_3.json": "fadc02b20ced5107e2dca0d7e6fa19aff4ce8b54ab7291385cc2e66a457d4f93",
+      "logs/minicpm5-2b-s1-stirrup_no_code_3-server.txt": "5b6139bd9f4869370a476492c7ddb7c8ed94b38e17e0480034dd380bef05e9d2",
+      "minicpm5-2b/s1/reports/_aggregate.json": "c416b2306a20f1ebf77a0479688a728cc415dcfa5fd0f2c1f60c6be34593f87a"
+    },
+    "r2_status": "timeout",
+    "r2_passed": false,
+    "tokens_in": null,
+    "tokens_out": null,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:29:41+00:00",
+    "ended": "2026-12-21T00:29:45+00:00",
+    "session": "s1",
+    "run_id": "direct_llm_3",
+    "status": "done",
+    "wall_s": 3.8,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.51,
+      "low_power_mode": 0,
+      "mem_free_pct": 79,
+      "power": "ac",
+      "swap_used_gb": 2.352
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.79,
+      "low_power_mode": 0,
+      "mem_free_pct": 71,
+      "power": "ac",
+      "swap_used_gb": 2.337
+    },
+    "server_start_local": "2026-12-21 02:29:37,806",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s1/runs/direct_llm_3.json": "228096ac53b30dc853eb60af9fa0812581bd2b8afe8c259f2cf598f1ba8d3314",
+      "logs/minicpm5-2b-s1-direct_llm_3-server.txt": "4bc75b8abf7be0f6a4cd95e685956880a60758120614d4b2f4061bd5ba92014f",
+      "minicpm5-2b/s1/reports/_aggregate.json": "c416b2306a20f1ebf77a0479688a728cc415dcfa5fd0f2c1f60c6be34593f87a",
+      "minicpm5-2b/s1/trajectories/direct_llm_3.json": "e1ba971c96d0875f4d59390b5d4188ddf8d0225c7c8de17f325aa899843cd1b9"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 516,
+    "tokens_out": 94,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:29:52+00:00",
+    "ended": "2026-12-21T00:29:53+00:00",
+    "session": "s2",
+    "run_id": "direct_llm_2",
+    "status": "done",
+    "wall_s": 1.6,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.88,
+      "low_power_mode": 0,
+      "mem_free_pct": 80,
+      "power": "ac",
+      "swap_used_gb": 2.337
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.88,
+      "low_power_mode": 0,
+      "mem_free_pct": 72,
+      "power": "ac",
+      "swap_used_gb": 2.337
+    },
+    "server_start_local": "2026-12-21 02:29:49,867",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s2/runs/direct_llm_2.json": "7df27e06f3a2d22084b4dae3f57d9d690ab1d8b993befe18c90d92372bb67e2c",
+      "logs/minicpm5-2b-s2-direct_llm_2-server.txt": "74b68341efafd6d4dd32446d07101646d1bf4b9d9503c0988dda8bf5f253b1d8",
+      "minicpm5-2b/s2/reports/_aggregate.json": "ac477f38ea672d856ee2dadd9c4af4b6c532b764fd19daf138b527abc2f94ad2",
+      "minicpm5-2b/s2/trajectories/direct_llm_2.json": "a5f866ddd6a628f7277b104e6d7521c494d1e2bf5d5b4289963744fefa348dc4"
+    },
+    "r2_status": "done",
+    "r2_passed": false,
+    "tokens_in": 234,
+    "tokens_out": 2,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:30:00+00:00",
+    "ended": "2026-12-21T00:33:28+00:00",
+    "session": "s2",
+    "run_id": "stirrup_no_code_2",
+    "status": "done",
+    "wall_s": 208.2,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 2.05,
+      "low_power_mode": 0,
+      "mem_free_pct": 75,
+      "power": "ac",
+      "swap_used_gb": 2.337
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.35,
+      "low_power_mode": 0,
+      "mem_free_pct": 52,
+      "power": "ac",
+      "swap_used_gb": 2.116
+    },
+    "server_start_local": "2026-12-21 02:29:58,090",
+    "passed": true,
+    "hashes": {
+      "minicpm5-2b/s2/runs/stirrup_no_code_2.json": "8377aede3979efed2004f7cfb8584601741d6389936a24d01fa0f6072cf14a81",
+      "logs/minicpm5-2b-s2-stirrup_no_code_2-server.txt": "f94627e45b07d76670d570b3fc83c0f0ccdc2a0fa9b02f509182455286d9b822",
+      "minicpm5-2b/s2/reports/_aggregate.json": "ac477f38ea672d856ee2dadd9c4af4b6c532b764fd19daf138b527abc2f94ad2",
+      "minicpm5-2b/s2/trajectories/stirrup_no_code_2.json": "6d9594020767f0e683a3cec81e8e64c6ad83c2dbc8a377532ae13cf19def589b"
+    },
+    "r2_status": "done",
+    "r2_passed": true,
+    "tokens_in": 824206,
+    "tokens_out": 1654,
+    "servers_ok": [
+      "wo"
+    ]
+  },
+  {
+    "started": "2026-12-21T00:33:36+00:00",
+    "ended": "2026-12-21T00:33:40+00:00",
+    "session": "s2",
+    "run_id": "direct_llm_3",
+    "status": "done",
+    "wall_s": 3.6,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.3,
+      "low_power_mode": 0,
+      "mem_free_pct": 79,
+      "power": "ac",
+      "swap_used_gb": 2.116
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.35,
+      "low_power_mode": 0,
+      "mem_free_pct": 70,
+      "power": "ac",
+      "swap_used_gb": 2.1
+    },
+    "server_start_local": "2026-12-21 02:33:33,208",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s2/runs/direct_llm_3.json": "871a197bd3273aca61ab663b6b98a8672969c78b38c0a1d481b36c0727defe48",
+      "logs/minicpm5-2b-s2-direct_llm_3-server.txt": "1bccd3d976e0d9b5b17bfcf3b411554d4de7d5ccf00502b41dab996f9285198c",
+      "minicpm5-2b/s2/reports/_aggregate.json": "ac477f38ea672d856ee2dadd9c4af4b6c532b764fd19daf138b527abc2f94ad2",
+      "minicpm5-2b/s2/trajectories/direct_llm_3.json": "a332ae7e92b1a16242a10de9660025c0e3c553114cacdebe8260f857b79f0b8f"
+    },
+    "r2_status": "done",
+    "r2_passed": false,
+    "tokens_in": 516,
+    "tokens_out": 94,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:33:47+00:00",
+    "ended": "2026-12-21T00:48:48+00:00",
+    "session": "s2",
+    "run_id": "stirrup_no_code_3",
+    "status": "timeout",
+    "wall_s": 900.1,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 1.41,
+      "low_power_mode": 0,
+      "mem_free_pct": 79,
+      "power": "ac",
+      "swap_used_gb": 2.1
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 3.73,
+      "low_power_mode": 0,
+      "mem_free_pct": 38,
+      "power": "ac",
+      "swap_used_gb": 2.71
+    },
+    "server_start_local": "2026-12-21 02:33:44,706",
+    "passed": null,
+    "hashes": {
+      "minicpm5-2b/s2/runs/stirrup_no_code_3.json": "3fd3c6aba645081fc8f2b516ecc4595d20fb5e35910bcfd5d60440a6d76b4245",
+      "logs/minicpm5-2b-s2-stirrup_no_code_3-server.txt": "d59c2d34477cdf740e85b4d68c01a85b4e408748407a92e2fb895bd55142ee73",
+      "minicpm5-2b/s2/reports/_aggregate.json": "ac477f38ea672d856ee2dadd9c4af4b6c532b764fd19daf138b527abc2f94ad2"
+    },
+    "r2_status": "timeout",
+    "r2_passed": false,
+    "tokens_in": null,
+    "tokens_out": null,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:48:58+00:00",
+    "ended": "2026-12-21T00:49:00+00:00",
+    "session": "s2",
+    "run_id": "direct_llm_1",
+    "status": "done",
+    "wall_s": 1.9,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 3.54,
+      "low_power_mode": 0,
+      "mem_free_pct": 81,
+      "power": "ac",
+      "swap_used_gb": 2.546
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 3.54,
+      "low_power_mode": 0,
+      "mem_free_pct": 74,
+      "power": "ac",
+      "swap_used_gb": 2.546
+    },
+    "server_start_local": "2026-12-21 02:48:55,819",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s2/runs/direct_llm_1.json": "ffc79570c8ccf272bca26182c21da27a733e616e5402d143bca01845d3845de5",
+      "logs/minicpm5-2b-s2-direct_llm_1-server.txt": "d20a32ce4091cf6d93e0e402ee42b412a365a77bf2cd442014c74d92fcaab862",
+      "minicpm5-2b/s2/reports/_aggregate.json": "ac477f38ea672d856ee2dadd9c4af4b6c532b764fd19daf138b527abc2f94ad2",
+      "minicpm5-2b/s2/trajectories/direct_llm_1.json": "ee688ba9c97cc22e9662fd8566be542fa32d2c55f068618c8b0be4db36e17450"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 232,
+    "tokens_out": 2,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T00:49:06+00:00",
+    "ended": "2026-12-21T00:50:20+00:00",
+    "session": "s2",
+    "run_id": "stirrup_no_code_1",
+    "status": "done",
+    "wall_s": 73.9,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 4.62,
+      "low_power_mode": 0,
+      "mem_free_pct": 82,
+      "power": "ac",
+      "swap_used_gb": 2.546
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 3.87,
+      "low_power_mode": 0,
+      "mem_free_pct": 66,
+      "power": "ac",
+      "swap_used_gb": 2.515
+    },
+    "server_start_local": "2026-12-21 02:49:04,806",
+    "passed": true,
+    "hashes": {
+      "minicpm5-2b/s2/runs/stirrup_no_code_1.json": "f1dabab2af1d29a04958e4679f53753382d2545d3f91661752326cbefde3f5a2",
+      "logs/minicpm5-2b-s2-stirrup_no_code_1-server.txt": "71a0919d5654cadbac34e6eddbe26c43fad18d68abc91f96871832158edceb1f",
+      "minicpm5-2b/s2/reports/_aggregate.json": "ac477f38ea672d856ee2dadd9c4af4b6c532b764fd19daf138b527abc2f94ad2",
+      "minicpm5-2b/s2/trajectories/stirrup_no_code_1.json": "3fb95e54e713c81bc8edac9bef59404e88998170e31315063ec28c4c483aad85"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 131986,
+    "tokens_out": 110,
+    "servers_ok": [
+      "iot",
+      "wo"
+    ]
+  },
+  {
+    "started": "2026-12-21T00:50:28+00:00",
+    "ended": "2026-12-21T01:05:28+00:00",
+    "session": "s3",
+    "run_id": "stirrup_no_code_3",
+    "status": "timeout",
+    "wall_s": 900.1,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 4.28,
+      "low_power_mode": 0,
+      "mem_free_pct": 83,
+      "power": "ac",
+      "swap_used_gb": 2.499
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 9.15,
+      "low_power_mode": 0,
+      "mem_free_pct": 31,
+      "power": "ac",
+      "swap_used_gb": 2.786
+    },
+    "server_start_local": "2026-12-21 02:50:25,435",
+    "passed": null,
+    "hashes": {
+      "minicpm5-2b/s3/runs/stirrup_no_code_3.json": "ef5baa14db27bfc04550f091ed08e1077c9545dfbfcca8203e75c06c7439c604",
+      "logs/minicpm5-2b-s3-stirrup_no_code_3-server.txt": "40d14553394b7f1a4c74eec45a2f2a853edadf4acfcc01050474a49e2aedde85",
+      "minicpm5-2b/s3/reports/_aggregate.json": "d0d787240547590d6d4183b5ee6ab7e4f8641157853ce46bc6c65c1aefe3e40a"
+    },
+    "r2_status": "timeout",
+    "r2_passed": false,
+    "tokens_in": null,
+    "tokens_out": null,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T01:05:38+00:00",
+    "ended": "2026-12-21T01:05:41+00:00",
+    "session": "s3",
+    "run_id": "direct_llm_3",
+    "status": "done",
+    "wall_s": 3.7,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 8.66,
+      "low_power_mode": 0,
+      "mem_free_pct": 82,
+      "power": "ac",
+      "swap_used_gb": 2.63
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 8.37,
+      "low_power_mode": 0,
+      "mem_free_pct": 72,
+      "power": "ac",
+      "swap_used_gb": 2.63
+    },
+    "server_start_local": "2026-12-21 03:05:34,407",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s3/runs/direct_llm_3.json": "097dbc52014b3d4f9f034e41bf61cad283c7b973e5771d54998b82531c2104f4",
+      "logs/minicpm5-2b-s3-direct_llm_3-server.txt": "3c81edb45e4afef8cc47698652086815148f259c1b424a405ebcc00341714818",
+      "minicpm5-2b/s3/reports/_aggregate.json": "d0d787240547590d6d4183b5ee6ab7e4f8641157853ce46bc6c65c1aefe3e40a",
+      "minicpm5-2b/s3/trajectories/direct_llm_3.json": "90174007b5a7ed2cb54ea82b9cd87a67c0fbba54d662f59a83d201d92c386c4d"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 516,
+    "tokens_out": 94,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T01:05:48+00:00",
+    "ended": "2026-12-21T01:07:01+00:00",
+    "session": "s3",
+    "run_id": "stirrup_no_code_1",
+    "status": "done",
+    "wall_s": 73.2,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 8.26,
+      "low_power_mode": 0,
+      "mem_free_pct": 81,
+      "power": "ac",
+      "swap_used_gb": 2.622
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 5.29,
+      "low_power_mode": 0,
+      "mem_free_pct": 61,
+      "power": "ac",
+      "swap_used_gb": 2.56
+    },
+    "server_start_local": "2026-12-21 03:05:46,503",
+    "passed": true,
+    "hashes": {
+      "minicpm5-2b/s3/runs/stirrup_no_code_1.json": "cb21465007272b7c76122778f9e0b6e0fcf45ea1381bdb8a1dc128ca0ef5c67e",
+      "logs/minicpm5-2b-s3-stirrup_no_code_1-server.txt": "3cf244153902ce80d032e37efa714fb247c46c1d762117990d135485618597e4",
+      "minicpm5-2b/s3/reports/_aggregate.json": "d0d787240547590d6d4183b5ee6ab7e4f8641157853ce46bc6c65c1aefe3e40a",
+      "minicpm5-2b/s3/trajectories/stirrup_no_code_1.json": "9700297bc36f153194a3eac1bcb0754c5bc612cae35d3f05242790210292d245"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 131986,
+    "tokens_out": 110,
+    "servers_ok": [
+      "iot",
+      "wo"
+    ]
+  },
+  {
+    "started": "2026-12-21T01:07:08+00:00",
+    "ended": "2026-12-21T01:07:10+00:00",
+    "session": "s3",
+    "run_id": "direct_llm_1",
+    "status": "done",
+    "wall_s": 1.7,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 5.35,
+      "low_power_mode": 0,
+      "mem_free_pct": 79,
+      "power": "ac",
+      "swap_used_gb": 2.544
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 5.16,
+      "low_power_mode": 0,
+      "mem_free_pct": 72,
+      "power": "ac",
+      "swap_used_gb": 2.544
+    },
+    "server_start_local": "2026-12-21 03:07:06,770",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s3/runs/direct_llm_1.json": "2f6145468928b33dac2743f91b92797b46ff5a866c425b354e2f804b3f599290",
+      "logs/minicpm5-2b-s3-direct_llm_1-server.txt": "cdb482917466b0a272e0468478818e5ef7935d79b124e752d84211c5dcb92412",
+      "minicpm5-2b/s3/reports/_aggregate.json": "d0d787240547590d6d4183b5ee6ab7e4f8641157853ce46bc6c65c1aefe3e40a",
+      "minicpm5-2b/s3/trajectories/direct_llm_1.json": "a6b93e5c8cea418be1aec4d8220b703ca4706e231977e9ebdaed80a079c31080"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 232,
+    "tokens_out": 2,
+    "servers_ok": []
+  },
+  {
+    "started": "2026-12-21T01:07:17+00:00",
+    "ended": "2026-12-21T01:10:44+00:00",
+    "session": "s3",
+    "run_id": "stirrup_no_code_2",
+    "status": "done",
+    "wall_s": 207.7,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 4.99,
+      "low_power_mode": 0,
+      "mem_free_pct": 73,
+      "power": "ac",
+      "swap_used_gb": 2.536
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 4.43,
+      "low_power_mode": 0,
+      "mem_free_pct": 57,
+      "power": "ac",
+      "swap_used_gb": 2.466
+    },
+    "server_start_local": "2026-12-21 03:07:14,958",
+    "passed": true,
+    "hashes": {
+      "minicpm5-2b/s3/runs/stirrup_no_code_2.json": "6fe21225e2611104e83528c29ddb2d02d39cae7fcee673afb9108f98af747d3c",
+      "logs/minicpm5-2b-s3-stirrup_no_code_2-server.txt": "dc0405d96b80abec3f14310ca0d7bfdfa17b43abf63da541f843a28f3026ed4d",
+      "minicpm5-2b/s3/reports/_aggregate.json": "d0d787240547590d6d4183b5ee6ab7e4f8641157853ce46bc6c65c1aefe3e40a",
+      "minicpm5-2b/s3/trajectories/stirrup_no_code_2.json": "075eaad8bda26ce756d97c98dab4d58d5a2878d45d7a91a09ae87dd3737e66df"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 824206,
+    "tokens_out": 1654,
+    "servers_ok": [
+      "wo"
+    ]
+  },
+  {
+    "started": "2026-12-21T01:10:51+00:00",
+    "ended": "2026-12-21T01:10:53+00:00",
+    "session": "s3",
+    "run_id": "direct_llm_2",
+    "status": "done",
+    "wall_s": 1.8,
+    "before": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 4.55,
+      "low_power_mode": 0,
+      "mem_free_pct": 80,
+      "power": "ac",
+      "swap_used_gb": 2.466
+    },
+    "after": {
+      "cpu_speed_limit_pct": 100,
+      "load_1m": 4.55,
+      "low_power_mode": 0,
+      "mem_free_pct": 76,
+      "power": "ac",
+      "swap_used_gb": 2.466
+    },
+    "server_start_local": "2026-12-21 03:10:49,497",
+    "passed": false,
+    "hashes": {
+      "minicpm5-2b/s3/runs/direct_llm_2.json": "dbcc7ecf833e6fb094001837b55e9ed967fb834df5bc97879b2b3b5a2e4731ee",
+      "logs/minicpm5-2b-s3-direct_llm_2-server.txt": "fe7ad298e94a766ace48737dbde0a1beb6813e92629fedf5ae1e13c2cf2ba189",
+      "minicpm5-2b/s3/reports/_aggregate.json": "d0d787240547590d6d4183b5ee6ab7e4f8641157853ce46bc6c65c1aefe3e40a",
+      "minicpm5-2b/s3/trajectories/direct_llm_2.json": "66663a5786722de08220c87f676520f75096c321a9066562102b7039b8ad6059"
+    },
+    "r2_status": "error",
+    "r2_passed": false,
+    "tokens_in": 234,
+    "tokens_out": 2,
+    "servers_ok": []
+  }
+]
