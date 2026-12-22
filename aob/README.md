@@ -16,3 +16,5 @@ After `score`, fill the `effort` column of `results/aob-pilot/ratings_blind.csv`
 
 Raw logs (`results/aob-pilot/logs/`) stay local; run records, trajectories,
 reports and the summary are committed as evidence.
+
+For post-hoc scoring, execution and reference checks see the [WOSR replay audit](WOSR-AUDIT.md).
