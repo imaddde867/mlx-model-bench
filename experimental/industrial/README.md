@@ -24,8 +24,8 @@ py=.venv-mlxlm/bin/python
 "$py" -m experimental.industrial qualify
 ```
 
-Stop on any failure. The check runs 84 scripted paths including direct parser
-controls and 56 missing-evidence probes. The qualification checks the M4,
+Stop on any failure. The check runs 99 scripted paths including direct parser
+controls and 66 missing-evidence probes. The qualification checks the M4,
 16 GiB, Python 3.12 environment, MLX 0.32.4, mlx-lm 0.32.2, template flags,
 registry and P0 records, rehashes the weights and records configuration hashes.
 Keep the same environment and commit. Free port 8090, plug in, turn Low Power
@@ -42,7 +42,7 @@ batch=m4-v1
 caffeinate -i "$py" -m experimental.industrial smoke "$batch" --condition clean
 ```
 
-Review the 24 development results and server logs. Check for empty content,
+Review the 30 development results and server logs. Check for empty content,
 format incompatibilities, repeated truncation, anomalies in token accounting,
 memory pressure and startup or cleanup faults. A wrong answer alone is no
 reason to change the protocol. Resolve harness faults before proceeding.
@@ -67,7 +67,7 @@ caffeinate -i "$py" -m experimental.industrial study "$batch" --condition clean
 "$py" -m experimental.industrial report "$batch" > "results/industrial/$batch/comparison.json"
 ```
 
-Study slots 0000–0431 each get a fresh server, discarded 16-token warm-up,
+Study slots 0000–0503 each get a fresh server, discarded 16-token warm-up,
 one active attempt and teardown. The client sends a fresh leading nonce
 per request. Each trial keeps the public assistant text and tool outputs,
 token usage, server RSS samples summarized by their maximum, timing, system

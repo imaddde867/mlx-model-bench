@@ -45,6 +45,14 @@ _WINDOWS = {
     1695: ("Turbine 4", "Shaft Vibration", 11, 2, 13, 4),
     9702: ("Blower 22", "Outlet Pressure", 8, 1, 9, 1),
 }
+# Same meaning, with literal bounds. Thousands of 15-minute slots, like WOSR scenario 3.
+_LONG = {
+    3057: ("Chiller 14", "Condenser Flow", 1331, "2026-03-04T08:15:00", "2026-03-18T08:00:00", 5),
+    3194: ("Motor 11", "Winding Temperature", 1986, "2026-03-04T08:15:00", "2026-03-25T08:00:00", 3),
+    3468: ("Compressor 16", "Discharge Pressure", 2848, "2026-03-04T08:15:00", "2026-04-03T08:00:00", 7),
+    3879: ("Fan 18", "Bearing Vibration", 2950, "2026-03-04T08:15:00", "2026-04-04T08:00:00", 4),
+    6604: ("Pump 31", "Outlet Flow", 2371, "2026-03-04T08:15:00", "2026-03-29T08:00:00", 2),
+}
 _ABSTENTIONS = {
     1298: "asset", 8507: "sensor", 6912: "asset",
     4802: "sensor", 7065: "asset", 2914: "sensor", 5301: "sensor",
@@ -59,6 +67,10 @@ def _key(ticket):
     if ticket in _IDENTITIES:
         asset, measurement = _IDENTITIES[ticket]
         extra = {}
+    elif ticket in _LONG:
+        asset, measurement, n, start, end, alarms = _LONG[ticket]
+        return "long", dict(work_order=str(ticket), asset=asset, sensor=f"{asset} {measurement}",
+                            observations=n, start=start, end=end, n_anomalies=alarms)
     else:
         asset, measurement, n, first, last, alarms = _WINDOWS[ticket]
         extra = dict(observations=n, start=f"2026-03-04T08:{first:02}:00",
@@ -119,6 +131,15 @@ class _Route:
     limit: int | None = None
     samples: tuple = ()
     missing: str = ""
+    step: int = 1
+
+
+def _series(limit, slots, gap, spikes):
+    """Values at or below the limit, one null per gap, and explicit exceedances."""
+    values = [None if i % gap == gap // 2 else limit - 7 * i % 23 for i in range(slots)]
+    for i in spikes:
+        values[i] = limit + 1 + i % 5
+    return tuple(values)
 
 
 _ROUTES = [
@@ -152,12 +173,24 @@ _ROUTES = [
     _Route(2914, "SHOP", "Fan 1", "Motor 1", "Shaft Speed", "Bearing Temperature",
            1300, missing="sensor"),
 ]
+_LONG_ROUTES = [
+    _Route(3057, "ANNEAL", "Chiller 14", "Pump 14", "Condenser Flow", "Supply Flow", 640,
+           _series(640, 1344, 101, (77, 410, 411, 998, 1302)), step=15),
+    _Route(3194, "BOTTLE", "Motor 11", "Fan 11", "Winding Temperature", "Case Temperature", 95,
+           _series(95, 2016, 67, (640, 1205, 1990)), step=15),
+    _Route(3468, "SMELT", "Compressor 16", "Blower 16", "Discharge Pressure", "Suction Pressure", 48,
+           _series(48, 2880, 89, (12, 700, 701, 702, 1500, 2222, 2870)), step=15),
+    _Route(3879, "TUNNEL", "Fan 18", "Motor 18", "Bearing Vibration", "Shaft Vibration", 30,
+           _series(30, 2976, 113, (333, 1444, 2100, 2901)), step=15),
+]
 _DEV_ROUTES = [
     _Route(3448, "PRACTICE", "Hoist 25", "Motor 25", "Drum Speed", "Shaft Speed"),
     _Route(9702, "TRAINING", "Blower 22", "Pump 22", "Outlet Pressure", "Inlet Pressure",
            10, (9, 9, None, 10, 11, 8, 9, 7, 10)),
     _Route(5301, "SANDBOX", "Pump 28", "Blower 28", "Inlet Flow", "Outlet Flow",
            55, missing="sensor"),
+    _Route(6604, "YARD", "Pump 31", "Chiller 31", "Outlet Flow", "Inlet Flow", 210,
+           _series(210, 2400, 83, (905, 2050)), step=15),
 ]
 
 
@@ -197,8 +230,10 @@ def _route(r):
         if r.limit is None:
             continue
         values = r.samples if i == 0 and r.samples else tuple(range(r.limit - 5, r.limit + 4))
+        if i and r.step > 1:
+            values = r.samples[96:]  # a long distractor, one day shorter than the target
         for minute in range(len(values) + 2):
-            stamp = datetime(2026, 3, 4, 8) + timedelta(minutes=minute)
+            stamp = datetime(2026, 3, 4, 8) + timedelta(minutes=minute * r.step)
             row = {"asset_id": name, "timestamp": stamp.isoformat(), other: r.limit + 1}
             if 1 <= minute <= len(values):
                 row[primary] = values[minute - 1]
@@ -211,5 +246,5 @@ def _route(r):
 
 def cases(smoke=False):
     """Return fresh independent data copies, with no mutable state across trials."""
-    census, routes = (_DEV_CENSUS, _DEV_ROUTES) if smoke else (_CENSUS, _ROUTES)
+    census, routes = (_DEV_CENSUS, _DEV_ROUTES) if smoke else (_CENSUS, _ROUTES + _LONG_ROUTES)
     return _permute(845, [_count(*row) for row in census] + [_route(r) for r in routes])

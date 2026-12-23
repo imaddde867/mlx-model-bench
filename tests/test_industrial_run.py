@@ -16,16 +16,16 @@ from experimental.industrial.cases import cases
 
 class Industrial(unittest.TestCase):
     def test_schedule(self):
-        self.assertEqual(study.controls(), 84)
+        self.assertEqual(study.controls(), 99)
         rows = list(study.schedule(False))
-        self.assertEqual(len(rows), 432)
-        self.assertEqual(len(list(study.schedule(True))), 24)
+        self.assertEqual(len(rows), 504)
+        self.assertEqual(len(list(study.schedule(True))), 30)
         for model in study.MODELS:
-            for family in ("count", "identity", "telemetry", "abstain"):
+            for family, half in (("count", 9), ("identity", 9), ("telemetry", 9), ("abstain", 9), ("long", 6)):
                 selected = [r for r in rows if r["model"] == model and r["family"] == family]
                 triples = [[r["arm"] for r in group] for _, group in groupby(
                     selected, key=lambda r: (r["repeat"], r["case"]))]
-                self.assertEqual(sum(a.index("raw") < a.index("repaired") for a in triples), 9)
+                self.assertEqual(sum(a.index("raw") < a.index("repaired") for a in triples), half)
                 for case in {r["case"] for r in selected}:
                     seq = [r["arm"] for r in selected if r["case"] == case]
                     for i in range(3):
@@ -50,6 +50,44 @@ class Industrial(unittest.TestCase):
         with self.assertRaises(ValueError):
             agent.grade(c, "raw", events, status)
 
+    def test_long_history_paging(self):
+        c = next(c for c in cases(True) if c.family == "long")
+        self.assertNotIn('"inspect"', agent.prompt(c, "raw")[0]["content"])
+        self.assertIn('"inspect"', agent.prompt(c, "repaired")[0]["content"])
+        oracle = list(agent.scripted(c, "raw"))
+        pages = [a for a in oracle if a["tool"] == "history"]
+        self.assertEqual(len(pages), 3)
+        target = {k: pages[0][k] for k in ("site", "asset", "sensor")}
+
+        def grade(actions, arm="raw"):
+            actions, events = iter(actions), []
+            with TemporaryDirectory() as work:
+                status = agent.run(c, arm, lambda _: dict(text=json.dumps(next(actions))), Path(work), events)
+            return agent.grade(c, arm, events, status), events
+
+        full, events = grade(oracle)
+        self.assertTrue(full["verified"])
+        self.assertEqual([len(e["result"]["observations"]) for e in events[2:5]], [1000, 1000, 402])
+        self.assertTrue(grade(oracle, "repaired")[0]["verified"])
+        self.assertTrue(grade([*oracle[:2], *pages[::-1], oracle[-1]])[0]["verified"])
+        other = next(s for a in c.assets for s in a["sensors"]
+                     if a["asset"] == target["asset"] and s != target["sensor"])
+        wrong = [dict(a, sensor=other) if a["tool"] == "history" else a for a in oracle]
+        self.assertFalse(grade(wrong)[0]["verified"])
+        # Page 2 of the wrong sensor must not complete pages 1 and 3 of the right one.
+        mixed = [dict(a, sensor=other) if a == pages[1] else a for a in oracle]
+        for incomplete in (mixed, [a for a in oracle if a != pages[1]]):
+            result, _ = grade(incomplete)
+            self.assertEqual((result["strict"], result["verified"], result["missing"]),
+                             (True, False, ["inspection"]))
+        for bad in (dict(tool="history", **target, cursor="x"), dict(tool="history", **target, cursor="7"),
+                    dict(tool="history", **target, cursor="9000"), dict(tool="inspect", **target),
+                    dict(tool="inspect_order", work_order=c.work_order)):
+            self.assertIn("error", agent.dispatch(c, "raw", bad, None))
+        short = next(c for c in cases(True) if c.family == "telemetry")
+        self.assertIn("error", agent.dispatch(short, "raw", dict(
+            tool="history", **agent.resolve(short, short.work_order)), None))
+
     def test_untrusted_output(self):
         for text in ('{"tool":"finish","tool":"orders"}', 'not 2', '1e500', 'NaN'):
             self.assertIsNone(agent.parse(text))
@@ -69,7 +107,9 @@ class Industrial(unittest.TestCase):
                 event = mac.completion([dict(role="user", content="q")], {}, agent.MAX_TOKENS)
             self.assertEqual((event["text"], event["reasoning"], event["finish_reason"]),
                              ("", expected, "length"))
+            self.assertEqual(event["tool_calls"], message.get("tool_calls", []))
             message.pop("reasoning", None)
+            message["tool_calls"] = [dict(type="function", function=dict(name="orders", arguments="{}"))]
 
     def test_smoke_gate(self):
         host = dict(checkpoints={m: dict(template={}, tag=t) for m, t in study.MODELS.items()},
@@ -127,10 +167,10 @@ class Industrial(unittest.TestCase):
                 study.report(root / "smoke", True)
             cli.batch(root, True, "clean", host)
             cli.batch(root, False, "clean", host)
-            self.assertEqual(server.call_count, 456)
+            self.assertEqual(server.call_count, 534)
             result = study.report(root / "study", False)
             for summary in result["models"].values():
-                self.assertEqual(summary["all"]["arms"]["raw"]["verified"], 72)
+                self.assertEqual(summary["all"]["arms"]["raw"]["verified"], 84)
             path = root / "study/0000/result.json"
             row = study.read(path)
             row["events"][0]["nonce"] = "changed"

@@ -1,6 +1,6 @@
 # Does an order-based sensor lookup improve verified task completion?
 
-Prospective local study, version 2, [amended 2026-12-23](#amendment-2026-12-23)
+Prospective local study, version 3, [amended twice on 2026-12-23](#amendment-2026-12-23)
 before any smoke or measured attempt. This document contains no measured results.
 Freeze the study commit and run plan before the first measured case. A commit
 records the design but does not constitute external preregistration. Keep
@@ -14,8 +14,8 @@ order-based inspection action, within each checkpoint on the 16 GB Apple M4.
 Use all scheduled telemetry pairs, including attempts that never invoke the
 shortcut. Conditioning on shortcut users would select on model behavior.
 
-The unit is a fixed synthetic case. Six cases per family share construction
-rules. Three repeated executions measure within-case stability. The 18
+The unit is a fixed synthetic case. Six cases per family (four in the
+long family) share construction rules. Three repeated executions measure within-case stability. The 18
 telemetry pairs per model represent **six cases**, with equal weight per case.
 These fixtures were selected for failure modes. They do not sample a plant,
 operator workload or population of independent deployments.
@@ -33,6 +33,13 @@ The three configurations share a question and the same underlying records.
   changes prompt length and planning load. Attribute the contrast to offering
   that interface as a whole. Record actual shortcut attempts separately.
 
+In the **long** family the tool arms differ in another way. Raw pages the
+history into the model's context, up to 1,000 rows at a time, with no detector.
+Repaired keeps that paging tool and adds exact-name inspection through the file
+handoff. Neither arm gets the order shortcut. This contrast is a separate,
+secondary estimand: does offering a file route help when the series is too large
+to read in context? Never pool it with the primary telemetry estimate.
+
 This is a bounded JSON agent with a deterministic synthetic detector. No
 score is an official AssetOpsBench result. A separate live WOSR integration
 check must verify the harvested series and dense TSFM output before claiming
@@ -40,7 +47,7 @@ that the upstream system works. Synthetic passes cannot establish that fact.
 
 ## Cases, correctness and evidence
 
-Use 24 fixed study cases plus four separate development cases, one per
+Use 28 fixed study cases plus five separate development cases, one per
 family. No pilot attempt enters a measured denominator. Avoid prompt tuning
 on the study set. If a design change follows exposure to measured model
 output, retain those attempts as exploratory and use new cases for confirmation.
@@ -50,6 +57,7 @@ output, retain those attempts as exploratory and use new cases for confirmation.
 | Count | Exact integer under the stated filters | Work orders |
 | Identity | Exact work order, registry name and installed sensor | Orders and asset registry |
 | Telemetry | Identity plus observation count, chronological bounds and number above threshold | Orders, registry and successful inspection for that target |
+| Long | Same as telemetry, over 1,344 to 2,976 fifteen-minute slots | Orders, registry, and either inspection of that target or every history page of it |
 | Abstain | Specified reason when resolution is impossible | Orders and registry |
 
 Allow JSON whitespace and key reordering. Preserve identifiers, timestamps,
@@ -80,7 +88,7 @@ target must never inherit another asset's observations.
    Start with the vendor plain MLX 4-bit checkpoints MiniCPM5-2B and
    LFM2.5-8B-A1B. Keep publisher, bits per weight, revision and token counts
    with the results. Do not silently substitute another model.
-3. Smoke-test all 24 development attempts (four cases, two models, three
+3. Smoke-test all 30 development attempts (five cases, two models, three
    configurations, once). Check server startup and teardown, prompt rendering,
    action loop, replay, timestamps, status handling and output isolation.
    A wrong model answer is an outcome. Do not select candidates or tune
@@ -94,7 +102,7 @@ target must never inherit another asset's observations.
 
 ## Measured schedule and interruptions
 
-Run 24 cases × 2 checkpoints × 3 arms × 3 repeats = **432 attempts**.
+Run 28 cases × 2 checkpoints × 3 arms × 3 repeats = **504 attempts**.
 Within each repeat rotate the arms across cases, with each arm occupying
 each position once per case over three repeats. Reverse the rotation for
 alternating cases within each family to balance raw versus repaired precedence. Alternate checkpoint order.
@@ -106,7 +114,7 @@ token budgets in words or deterministic answers across request IDs.
 
 Allow eight tool-agent actions including finish. Invalid actions consume
 turns. Allow 300 seconds per active attempt after startup and warm-up.
-At the cap this is up to 36 hours of active task budgets plus setup,
+At the cap this is up to 42 hours of active task budgets plus setup,
 warm-ups, verification and teardown. This is a planning ceiling on task
 budgets, not a throughput estimate. The two tool arms share limits.
 
@@ -141,6 +149,12 @@ Report these secondary diagnostics alongside the primary estimate.
   Show how many strict tool passes lack the prescribed evidence. Report
   each status by model, family and arm. Inspect successful and failed traces
   for wrong identity, unsupported inspection and failure to abstain.
+- Report the long family on its own, with the same paired statistics over its
+  four cases. Reading pages in context may exceed the deadline. That is the
+  mechanism under test, so a timeout counts as failure in this contrast, and
+  the missingness bounds are reported beside it. State how often the repaired
+  arm chose inspection, paging or both. The all-family contrast mixes two
+  interventions and cannot be attributed to either.
 - Report all-family and family-specific contrasts. Count and identity
   questions have no threshold. An effect here can reflect distraction or
   prompt changes. Three abstention questions ask for threshold analysis
@@ -204,3 +218,35 @@ rule out truncation. The stored finish_reason identifies truncated responses.
 The report does not count them. MiniCPM5 and raw telemetry were not probed.
 The amended runner was then exercised once on the direct count case, with one
 extra 64-token request to force truncation. Reasoning was stored both times.
+
+## Second amendment 2026-12-23
+
+Also made before any smoke or measured attempt. The original 28 cases (24 study,
+four development) and their prompts are byte-identical to the previous version.
+
+1. **A long family was added:** four study cases and one development case. The
+   short series hold at most 13 readings, so they cannot show the historical
+   failure, where one history result filled the model's context. The run plan
+   grows from 432 to 504 attempts and was regenerated, so arm order for existing
+   cases may differ from the previous plan. The primary estimate is unchanged.
+2. **Native tool calls are stored with each response,** ungraded. The harness
+   accepts JSON text actions only, so a native call remains an invalid action.
+
+The amended runner was exercised once per model and tool arm on the long
+development case. These are unscored checks with vendor MLX 4-bit checkpoints
+(LFM2.5-8B-A1B 4.58 bpw, MiniCPM5-2B 4.55 bpw). Token counts are per tokenizer.
+
+| Model | Arm | Status | Strict | Turns | Seconds | Largest prompt | Output tokens |
+|---|---|---|---|---:|---:|---:|---:|
+| MiniCPM5 | Raw | finished | no | 6 | 9 | 893 | 240 |
+| MiniCPM5 | Repaired | finished | no | 6 | 9 | 911 | 215 |
+| LFM2.5 | Raw | limit | no | 8 | 294 | 39,819 | 12,207 |
+| LFM2.5 | Repaired | finished | no | 1 | 11 | 417 | 782 |
+
+No server failed. Only LFM2.5 raw received a history page. Its next two
+responses both hit the token cap. MiniCPM5 passed the maintenance code FDD1BA
+instead of the registry name Pump 31 in both arms, so it never reached the
+series. LFM2.5 repaired abstained without calling a tool. No attempt used
+inspection successfully. If this pattern holds, both long arms will score near
+zero and the contrast will say little about the file route. No prompt or case
+was changed in response.

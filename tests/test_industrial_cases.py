@@ -12,26 +12,26 @@ from experimental.industrial.cases import cases
 class IndustrialCases(unittest.TestCase):
     def test_partition(self):
         main, dev = cases(), cases(smoke=True)
-        for group, n in ((main, 6), (dev, 1)):
+        for group, n, long in ((main, 6, 4), (dev, 1, 1)):
             self.assertEqual(Counter(c.family for c in group),
-                             dict(count=n, identity=n, telemetry=n, abstain=n))
+                             dict(count=n, identity=n, telemetry=n, abstain=n, long=long))
         both = main + dev
         for field in ("id", "site", "question"):
             self.assertEqual(len({getattr(c, field) for c in both}), len(both))
         numbers = [o["work_order"] for c in both for o in c.orders]
         self.assertEqual(len(numbers), len(set(numbers)))
         self.assertEqual({c.gold for c in main if c.family == "count"}, set(range(6)))
-        for family in ("identity", "telemetry", "abstain"):
+        for family, half in (("identity", 3), ("telemetry", 3), ("abstain", 3), ("long", 2)):
             family_cases = [c for c in main if c.family == family]
             self.assertEqual(sum(c.orders[0]["work_order"] == c.work_order
-                                 for c in family_cases), 3)
+                                 for c in family_cases), half)
             self.assertEqual(sum(min(o["work_order"] for o in c.orders) == c.work_order
-                                 for c in family_cases), 3)
+                                 for c in family_cases), half)
             if family != "abstain":
                 self.assertEqual(sum(c.assets[0]["asset"] == c.gold["asset"]
-                                     for c in family_cases), 3)
+                                     for c in family_cases), half)
                 self.assertEqual(sum(any(a["sensors"][0] == c.gold["sensor"]
-                                         for a in c.assets) for c in family_cases), 3)
+                                         for a in c.assets) for c in family_cases), half)
         main[0].orders.clear()
         self.assertTrue(cases()[0].orders)
 
@@ -53,6 +53,14 @@ class IndustrialCases(unittest.TestCase):
                                 if predicates[c.site](o["worktype"], o["status"]))
                 self.assertEqual(sites[c.site], c.gold)
                 self.assertEqual(sum(sites.values()), c.gold + 1)
+
+    def test_long_series_need_several_pages(self):
+        for c in cases() + cases(True):
+            if c.family == "long":
+                sizes = Counter(r["asset_id"] for r in c.history)
+                self.assertEqual(len(sizes), 2)
+                self.assertTrue(1000 < sizes[c.gold["asset"]] <= 3000)
+                self.assertNotEqual(*sizes.values())
 
     def test_key_from_public_data(self):
         for c in cases() + cases(True):

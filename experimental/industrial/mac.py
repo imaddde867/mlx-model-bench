@@ -78,6 +78,7 @@ def completion(messages, template, tokens):
     if any(v is not None and not isinstance(v, str) for v in (content, reasoning)):
         raise ValueError("unexpected message")
     return dict(text=content or "", reasoning=reasoning or "", nonce=nonce, request_sha256=digest(body),
+                tool_calls=choice["message"].get("tool_calls") or [],
                 finish_reason=choice.get("finish_reason"), usage=usage, seconds=time.monotonic() - start)
 
 

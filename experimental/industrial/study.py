@@ -63,7 +63,8 @@ def read(path):
 
 def score(case, arm, status, events):
     actions = [agent.parse(e["text"]) for e in events]
-    shortcuts = sum(isinstance(a, dict) and a.get("tool") == "inspect_order" for a in actions)
+    added = "inspect" if case.family == "long" else "inspect_order"
+    shortcuts = sum(isinstance(a, dict) and a.get("tool") == added for a in actions)
     if status in analysis.UNKNOWN:
         result = dict(strict=False, verified=None if arm == "direct" else False, turns=len(events))
     else:
