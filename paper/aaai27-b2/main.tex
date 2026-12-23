@@ -135,7 +135,7 @@ server's prefix cache returned the first token in 0.094\,s (range
 14.4\,s for the 8{,}341-token prompt without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
 bits per weight; historical rows, HTTP transport). Uncached HTTP trials now include a nonce. Warm-prefix trials carry a separate label.
 A repeat with the same token counts gave 16.005\,s [15.926--16.139] cold
-and 0.093\,s [0.088--0.102] warm. All five kept warm trials reused
+and 0.093\,s [0.088--0.102] warm, with 1.8\,GB of swap in use. All five kept warm trials reused
 8{,}332 tokens. The template counts and the allocation failure below also recurred.
 \item \textbf{Engine memory limit.} The OptiQ serving engine requested a single
 10.5\,GiB Metal buffer, above the 8.88\,GiB per-allocation limit, and failed
@@ -224,8 +224,8 @@ parameters) measured 86.1\,tok/s [82.6--86.6], compared with 70.9
 [69.8--73.1] in the original run: a 21\% difference with non-overlapping ranges
 for the same checkpoint and prompt. Other applications were open during the faster run. The earlier run lacks
 system snapshots, so the cause of the difference is unknown.
-A further session with snapshots and other applications open gave
-81.8\,tok/s [80.9--82.0].
+A further session with snapshots gave 81.8\,tok/s [80.9--82.0], with 2.0\,GB of
+swap in use and a system media-analysis process above 200\% CPU in every trial.
 
 The replicated
 studies therefore use the session, not the request, as the unit of analysis.
@@ -325,7 +325,10 @@ Using the order passed / completed / scheduled in Table~\ref{tab:aob},
 the tool agent scored 3/3/3, 3/3/3 and 0/0/3 on scenarios 1 through 3.
 Without tools it scored 0/3/3 on each. All eight round-2 errors became
 completions. All three scenario-3 tool runs again timed out at 900 seconds
-without a saved trajectory. Every run had a condition warning. The pattern
+without a saved trajectory. Each spent about seven minutes processing a
+53{,}304-token prompt, then reached the limit while processing one of 53{,}037
+tokens. No earlier run had used the server, so these three timeouts were not
+carried over. Every run had a condition warning. The pattern
 supports carryover as an explanation for the errors, but the two changes
 prevent attribution to server restart alone. We keep the rounds separate.
 
@@ -391,8 +394,8 @@ replication covers a retrieval workload only. The agent pilot covers two
 checkpoints on three scenarios with nine scheduled tool-agent runs each, too
 few to estimate pass rates or to test the ladder on other workflows. Several
 harness checks were added after earlier results had been inspected; the
-new runs reproduced the cache effect and Nemotron arithmetic scores, but
-cannot recover historical machine load. The round-3 runs have no human
+new runs reproduced the cache effect and returned identical text for all 76
+Nemotron answers, but cannot recover historical machine load. The round-3 runs have no human
 correction ratings. The results therefore describe these
 checkpoints on this machine and do not support a general ranking. The ladder is
 derived from a single study and should be tested against others, including
