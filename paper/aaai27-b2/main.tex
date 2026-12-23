@@ -326,9 +326,9 @@ the tool agent scored 3/3/3, 3/3/3 and 0/0/3 on scenarios 1 through 3.
 Without tools it scored 0/3/3 on each. All eight round-2 errors became
 completions. All three scenario-3 tool runs again timed out at 900 seconds
 without a saved trajectory. Each spent about seven minutes processing a
-53{,}304-token prompt, then reached the limit while processing one of 53{,}037
-tokens. No earlier run had used the server, so these three timeouts were not
-carried over. Every run had a condition warning. The pattern
+53{,}304-token prompt and, after several shorter requests, reached the limit
+while processing one of 53{,}037 tokens. No earlier run had used the server, so
+requests left over from one cannot explain these three timeouts. Every run had a condition warning. The pattern
 supports carryover as an explanation for the errors, but the two changes
 prevent attribution to server restart alone. We keep the rounds separate.
 

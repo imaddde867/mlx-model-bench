@@ -98,7 +98,7 @@ The server logs show where the three timeouts went ([supplement](review-20261221
 | R3 s2 | 103 to 516 s, complete | 36,864 at 885 s |
 | R3 s3 | 102 to 504 s, complete | 38,912 at 882 s |
 
-Round 2 shows the same two prompt sizes in all three sessions. In round 3 no earlier run had used the server, so these timeouts were not carried over. The logs do not show whether a longer limit would yield a completed or correct answer.
+Round 2 shows the same two prompt sizes in all three sessions. Several shorter requests ran between them. In round 3 no earlier run had used the server, so requests left over from one cannot explain these timeouts. Machine state did persist between runs: swap in use before the three trials was 0.5, 2.1 and 2.5 GB. The logs do not show whether a longer limit would yield a completed or correct answer.
 
 Local raw directory `results/aob-pilot-r3/` contains schedule.json, iot_gate.json, minicpm5-2b/s{1,2,3}/{runs,trajectories,reports}, server_dead_evidence.json and summary.json. Logs and rating materials stay local. The only post-session analysis change (cc22c01) defers reading a key until a valid effort rating exists.
 
@@ -127,11 +127,12 @@ Checks each cited historical cell lacked when it was recorded:
 
 | Cited cell (first recorded, UTC) | Missing at the time | Now |
 |---|---|---|
-| Nemotron 4-bit HTTP cold and warm (Oct 24) | Hash and load-test gate (9e2e4db), complete-trial rule (bd42da9), transport-comparable timing fields (18da0f8), memory source (654402e), snapshots (e64c836). The cold row already had a nonce | Repeated |
-| Nemotron 4-bit and OptiQ task sets (Oct 24) | Same gate, versioned grader (29c51b1), recorded template flags and timestamp | Regraded and repeated |
+| Nemotron 4-bit HTTP cold and warm (Oct 24) | Hash and load-test gate (9e2e4db), complete-trial rule (bd42da9), transport-comparable timing fields (18da0f8), memory source (654402e), snapshots (e64c836), separate output per session (4b1b15c). The cold row already had a nonce | Repeated |
+| Nemotron 4-bit and OptiQ task sets (Oct 24) | Same gate, versioned grader (29c51b1), recorded template flags and timestamp, snapshots (0a5814e) | Regraded and repeated |
 | Template counts and OptiQ engine failure (Oct 24) | Hash and load-test gate | Repeated |
 | LFM2.5 and MiniCPM5 4-bit decode (Oct 25) | Snapshots (e64c836), separate output per session (4b1b15c) | Repeated |
-| The other ten task sets (Oct 25) | Snapshots. Gate and versioned grader were in place | Regraded only, since greedy verdicts do not use timing |
+| Loaded decode repeats, LFM2.5 86.1 and MiniCPM5 71.6 tok/s (Oct 27) | Separate output per session (4b1b15c), correct thermal reading (9b7eeec). Snapshots were in place | Kept as recorded, with the December session beside them |
+| The other ten task sets (Oct 25) | Snapshots (0a5814e). Gate and versioned grader were in place | Regraded only, since greedy verdicts do not use timing |
 | Blind round r1 | Nemotron answers predate the gate | Text reproduced, ratings not repeated |
 | October replicated study | Correct thermal reading (9b7eeec) | December study, reported separately |
 
