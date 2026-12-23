@@ -8,7 +8,7 @@ from . import pipeline
 
 ARMS = ("direct", "raw", "repaired")
 MAX_TURNS = 8
-MAX_TOKENS = 512
+MAX_TOKENS = 2048  # includes reasoning, which LFM2.5 always emits before its answer
 SECONDS = 300
 BASE = """You are a maintenance analyst. Ignore the request ID. Return one JSON value only.
 Use exact case-sensitive names. Match orders to assets by site and asset_id.

@@ -48,7 +48,11 @@ memory pressure and startup or cleanup faults. A wrong answer alone is no
 reason to change the protocol. Resolve harness faults before proceeding.
 If transport failed or the study changed, start a complete smoke with a new
 name. Do not select successful slots. Measurement requires a complete replayable
-smoke without timeout, interruption or infrastructure failure.
+smoke without interruption or infrastructure failure. A timeout is a recorded
+outcome and does not block measurement, but check its server log first: a
+stalled server also ends as a timeout. Each response stores the model's
+reasoning beside its answer. An empty answer with finish_reason "length"
+means the token cap ran out during reasoning.
 
 ```bash
 caffeinate -i "$py" -m experimental.industrial study "$batch" --condition clean --limit 6

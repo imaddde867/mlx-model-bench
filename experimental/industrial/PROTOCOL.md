@@ -1,6 +1,7 @@
 # Does an order-based sensor lookup improve verified task completion?
 
-Prospective local study, version 1. This document contains no model results.
+Prospective local study, version 2, [amended 2026-12-23](#amendment-2026-12-23)
+before any smoke or measured attempt. This document contains no measured results.
 Freeze the study commit and run plan before the first measured case. A commit
 records the design but does not constitute external preregistration. Keep
 the [historical pilot](../../aob/PROTOCOL.md), [post-hoc audit](../../aob/WOSR-AUDIT.md)
@@ -98,8 +99,8 @@ Within each repeat rotate the arms across cases, with each arm occupying
 each position once per case over three repeats. Reverse the rotation for
 alternating cases within each family to balance raw versus repaired precedence. Alternate checkpoint order.
 Use one fresh server per attempt and a discarded warm-up. Keep temperature
-zero, the registry template settings and a common 512 generated-token cap
-per response. Use a fresh request ID for HTTP calls. Record actual token
+zero, the registry template settings and a common 2048 generated-token cap
+per response, reasoning included. Use a fresh request ID for HTTP calls. Record actual token
 counts per tokenizer. Identical decoding settings do not imply identical
 token budgets in words or deterministic answers across request IDs.
 
@@ -163,3 +164,43 @@ independent-trial significance test or pooled cross-model winner is planned.
 A positive difference motivates replication on new cases. Deployment claims
 require representative held-out tasks, a validated live tool route and
 independent operational thresholds.
+
+## Amendment 2026-12-23
+
+Made before any smoke or measured attempt. Cases, arms, schedule order, grading
+and the primary estimate are unchanged. Three rules changed.
+
+1. **Token cap per response: 512 to 2048, for both models.** LFM2.5 always
+   reasons before answering and has no switch to turn that off. In the historical
+   round-2 pilot its output exceeded or reached 512 tokens on 126 of 270 tool
+   turns and 9 of 9 direct answers. MiniCPM5 never exceeded 108.
+2. **Reasoning text is stored with each response.** It is a diagnostic only. It
+   is never graded or returned to the model in later turns.
+3. **A smoke timeout no longer blocks measurement.** It is a valid outcome under
+   this protocol. Infrastructure failures and interruptions still block.
+
+An unscored probe informed the first change. It ran LFM2.5-8B-A1B (vendor MLX
+4-bit, 4.58 bpw) on the development cases through one shared server, without
+request IDs or the 300-second deadline. No study case was used. Output tokens
+are listed per turn. Prompt-token counts were not recorded.
+
+| Arm | Case family | Cap | Status | Strict | Output tokens |
+|---|---|---:|---|---|---|
+| Direct | Identity | 512 | invalid | no | 512 |
+| Direct | Telemetry | 512 | invalid | no | 512 |
+| Direct | Abstain | 512 | invalid | no | 512 |
+| Direct | Count | 512 | invalid | no | 512 |
+| Raw | Count | 512 | limit | no | 512 on all eight turns |
+| Direct | Identity | 2048 | finished | no | 936 |
+| Direct | Telemetry | 2048 | finished | no | 643 |
+| Direct | Abstain | 2048 | finished | no | 682 |
+| Direct | Count | 2048 | finished | no | 527 |
+| Raw | Count | 2048 | finished | yes | 882, 979, 1025, 591, 637 |
+| Repaired | Telemetry | 2048 | limit | no | 621, 680, 1836, 1361, 1000, 1316, 2048, 2048 |
+
+Every 512-token response was empty because the cap ran out during reasoning.
+The last run took 144 seconds and still hit the cap twice, so 2048 does not
+rule out truncation. The stored finish_reason identifies truncated responses.
+The report does not count them. MiniCPM5 and raw telemetry were not probed.
+The amended runner was then exercised once on the direct count case, with one
+extra 64-token request to force truncation. Reasoning was stored both times.

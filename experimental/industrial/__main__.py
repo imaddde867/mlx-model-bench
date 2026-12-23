@@ -25,7 +25,7 @@ def batch(root, smoke, condition, host, limit=None):
             raise ValueError("smoke configuration mismatch")
         study.report(prior, True)
         for i, _ in enumerate(study.schedule(True)):
-            if study.read(prior / f"{i:04d}/result.json")["status"] in study.analysis.UNKNOWN:
+            if study.read(prior / f"{i:04d}/result.json")["status"] in ("infrastructure", "interrupted"):
                 raise ValueError("incomplete smoke, investigate and start a fresh smoke ID")
     folder = root / manifest["design"]["phase"]
     if not folder.exists():

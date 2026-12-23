@@ -59,6 +59,45 @@ class Industrial(unittest.TestCase):
         self.assertFalse(agent.grade(c, "raw",
                          [{"text": "?", "result": {"error": "invalid action"}}] * 8, "limit")["verified"])
 
+    def test_completion_keeps_truncated_reasoning(self):
+        message = dict(role="assistant", content=None, reasoning="still thinking")
+        payload = dict(choices=[dict(message=message, finish_reason="length")],
+                       usage=dict(prompt_tokens=5, completion_tokens=agent.MAX_TOKENS))
+        for expected in ("still thinking", ""):
+            with patch.object(mac.urllib.request, "urlopen",
+                              return_value=io.BytesIO(json.dumps(payload).encode())):
+                event = mac.completion([dict(role="user", content="q")], {}, agent.MAX_TOKENS)
+            self.assertEqual((event["text"], event["reasoning"], event["finish_reason"]),
+                             ("", expected, "length"))
+            message.pop("reasoning", None)
+
+    def test_smoke_gate(self):
+        host = dict(checkpoints={m: dict(template={}, tag=t) for m, t in study.MODELS.items()},
+                    versions={"engine": "test"})
+        for status, allowed in (("timeout", True), ("infrastructure", False), ("interrupted", False)):
+            with self.subTest(status=status), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                manifest = dict(**host, condition="clean", design=study.design(True))
+                fixtures = {c.id: c for c in cases(smoke=True)}
+                (root / "smoke").mkdir()
+                cli.save(root / "smoke/manifest.json", manifest)
+                cli.save(root / "smoke/fixtures.json", [cli.asdict(c) for c in fixtures.values()])
+                for i, spec in enumerate(study.schedule(True)):
+                    row = dict(**spec, manifest=study.digest(manifest), versions=host["versions"],
+                               checkpoint=host["checkpoints"][spec["model"]], events=[],
+                               status=status, elapsed_s=300.0)
+                    row.update(study.score(fixtures[spec["case"]], spec["arm"], status, []))
+                    slot = root / f"smoke/{i:04d}"
+                    slot.mkdir()
+                    cli.save(slot / "result.json", row)
+                    cli.save(slot / "seal.json", study.digest(row))
+                if allowed:
+                    cli.batch(root, False, "clean", host, 0)
+                    self.assertTrue((root / "study/manifest.json").exists())
+                else:
+                    with self.assertRaisesRegex(ValueError, "incomplete smoke"):
+                        cli.batch(root, False, "clean", host, 0)
+
     def test_batch(self):
         host = dict(checkpoints={m: dict(template={}, tag=t) for m, t in study.MODELS.items()},
                     versions={"engine": "test"})
