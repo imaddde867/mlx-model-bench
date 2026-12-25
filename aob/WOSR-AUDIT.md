@@ -111,14 +111,27 @@ counter is a complete schema validator.
 ### 3. IoT to TSFM without code
 
 Task 3 explicitly requires registry lookup, projected history, file handoff
-and dense detection. All six saved Stirrup attempts lacked both history and
-TSFM calls. The round-1 IoT environment failed. In round 2 the agent used the
+and dense detection. All six saved Stirrup trajectories are from LFM2.5 and lack
+both history and TSFM calls. The round-1 IoT environment failed. In round 2 it used the
 work-order code CHILLER6 instead of registry name Chiller 6 and attempted
 iot__materialize_iot. The pinned TSFM docstrings cite materialize_iot but
 the IoT service has no such tool. No saved evidence supports the reported
-negative anomaly claim. The three timed-out MiniCPM5 task-3 attempts in
-each of rounds 2 and 3 cannot be diagnosed from missing traces. The reported
-143,499-character payload is absent from the bundle and remains unverified.
+negative anomaly claim.
+
+The three timed-out MiniCPM5 task-3 attempts in each of rounds 2 and 3 saved
+no trajectory. Local console logs, which are not published, record their tool
+calls with shortened outputs. All six runs resolved Chiller 6 and requested the
+history of the correct sensor twice. Neither request passed a cursor, so both
+returned the first 1,000 rows with has_more set. No run called a detection
+recipe or recorded a final answer. The logs give the original size of each
+history result as 143,499 characters. The full payload is not in the bundle.
+
+The server logs show where the time went. In all six runs the server finished
+processing a 53,304-token prompt, then hit the 900-second limit while processing
+one of 53,037 tokens ([extracted log records](https://github.com/imaddde867/mlx-model-bench/blob/3c3b53b/paper/aaai27-b2/review-20261221/supplement.json),
+`scenario3_prefills`). In round 3 no earlier run had used the server, so leftover
+requests cannot explain those timeouts. The logs do not show whether a longer
+limit would have produced a completed or correct answer.
 
 [Harbor migration 4e15d42](https://github.com/ibm-foundation/AssetOpsBench/pull/826)
 removed the historical scorer. At [bcf7bbd](https://github.com/ibm-foundation/AssetOpsBench/blob/bcf7bbd/docs/harbor-runtime.md)
