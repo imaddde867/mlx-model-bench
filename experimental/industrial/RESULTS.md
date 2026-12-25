@@ -33,7 +33,9 @@ family, repaired instead adds inspection by exact name to history paging.
 
 ### Integrity and conditions
 
-- All 504 scheduled attempts are present. Every tool result and grade replays.
+- All 504 scheduled attempts are present. The report command replays every tool result
+  and grade for the 488 attempts that did not time out. It checks less for the 16
+  timeouts, so their 93 tool results were replayed separately, with no mismatches.
 - There were no infrastructure failures or interruptions.
 - Every snapshot showed AC power, with at most 0.001 GB of swap in use.
 - The batch was declared clean. 80 attempts had a background-process warning in a
@@ -312,6 +314,9 @@ any claim about real plants or a live AssetOpsBench system.
   specific failures.
 - Development cases informed four rounds of design changes before the freeze. The
   study cases were not run before then.
+- Questions ask the model to return JSON, while the tool arms must submit through
+  finish. In 8 failed LFM2.5-8B-A1B attempts the exact correct answer appeared only as
+  message text: 3 raw and 3 repaired in abstain, 1 raw and 1 repaired in telemetry.
 - The comparison is between whole interfaces. The extra tool also changes the prompt.
 - The detector is a simple threshold on synthetic records. The live CouchDB route was
   never tested.
@@ -329,4 +334,4 @@ With the local batch in place:
 The first command produces the paired statistics and attempt statuses. The second,
 [breakdown.py](breakdown.py), produces the abstention figures, tool-use counts, long
 routes, token figures and the calculation without the evidence rule. It was written
-after the results were known. Both replay and regrade every attempt first.
+after the results were known. Both first run the replay checks described above.
