@@ -1,7 +1,7 @@
 # Does an order-based sensor lookup improve verified task completion?
 
-Prospective local study, version 4, amended twice on
-[2026-12-23](#amendment-2026-12-23) and once on [2026-12-25](#third-amendment-2026-12-25),
+Prospective local study, version 5, amended twice on
+[2026-12-23](#amendment-2026-12-23) and twice on [2026-12-25](#third-amendment-2026-12-25),
 before any measured attempt. This document contains no measured results.
 Freeze the study commit and run plan before the first measured case. A commit
 records the design but does not constitute external preregistration. Keep
@@ -60,6 +60,9 @@ output, retain those attempts as exploratory and use new cases for confirmation.
 | Telemetry | Identity plus observation count, chronological bounds and number above threshold | Orders, registry and successful inspection for that target |
 | Long | Same as telemetry, over 1,344 to 2,976 fifteen-minute slots | Orders, registry, and either inspection of that target or every history page of it |
 | Abstain | Specified reason when resolution is impossible | Orders and registry |
+
+A successful shortcut lookup of the requested order counts as reading both the
+orders and the registry, because it performs both lookups.
 
 Allow JSON whitespace and key reordering. Preserve identifiers, timestamps,
 keys and types exactly. Reject duplicated keys, extra text, numeric strings
@@ -143,6 +146,12 @@ additional action. Multiply by 100 for percentage points. Show both
 directions of discordance plus successes and failures shared by both arms.
 Report the six case differences and range after omitting each case once.
 A sign change indicates a conclusion sensitive to a single case.
+
+**Secondary outcome, fixed before measurement.** For identity, telemetry and long
+cases, report whether the submitted asset and sensor are both exactly right,
+whatever the other fields say. Use the same paired statistics. It measures the
+lookup that the shortcut performs, needs no evidence, and never replaces the
+primary estimate.
 
 Report these secondary diagnostics alongside the primary estimate.
 
@@ -290,3 +299,40 @@ the harness rejected. The batch is retained locally.
 This change followed smoke accuracy, which step 3 of the go/no-go rules warns
 against. It is justified as a harness defect, since valid tool calls were
 rejected, but it was informed by development results. No study case was run.
+
+## Fourth and final amendment 2026-12-25
+
+Made after smoke batch m4-v4 and before any measured attempt. Cases, answer key,
+arms, limits, the primary estimate and the direct prompt are unchanged.
+
+1. **finish has typed fields** in both tool arms, replacing one encoded string.
+   Counts are declared as integers. Blank fields count as omitted. Every route
+   case offers abstain, so the tool list does not reveal the answer.
+2. **Arguments are converted to their declared type** when the text is a plain
+   integer, or an integer was given for a text field. The server already does this
+   for MiniCPM5 but not for LFM2.5, so the harness now does it for both. In the
+   tool arms this relaxes the earlier rule that rejected numeric strings. The
+   direct arm keeps that rule, which is another reason not to compare it closely.
+3. **A successful shortcut lookup counts as order and registry evidence.** Before,
+   a correct answer reached through the shortcut alone would have been unverified.
+   This can only raise the repaired arm's verified score. Report how many repaired
+   passes depend on it.
+4. **Correct asset and sensor is a secondary outcome,** defined above.
+
+**Smoke batch m4-v4** at commit a5721e8 completed 30 attempts with no
+infrastructure failure: 24 finished, 2 invalid, 2 at the action limit, 2 timed
+out. Three of 20 tool attempts were verified, all LFM2.5 (count in both arms,
+identity repaired). Direct had none of 10. In repaired telemetry, MiniCPM5 gave
+correct values with the count as a string, and LFM2.5 used the shortcut without
+reading orders or assets. These two traces prompted changes 1 to 3. The batch was
+declared clean, but a macOS updater used about 100% CPU through much of its
+second half.
+
+Before committing, the amended runner was tried once per model on repaired
+telemetry, unscored. Both were verified. LFM2.5 used only the shortcut, so its
+pass depends on change 3.
+
+**Freeze.** The development cases have now informed four rounds of changes, so
+smoke scores say nothing about held-out performance. After smoke batch m4-v5,
+change the design only for a harness defect, never for a low score. A null or
+near-zero result is reportable.

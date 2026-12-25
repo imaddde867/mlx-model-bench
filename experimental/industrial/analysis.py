@@ -44,6 +44,11 @@ def _index(rows):
     return grid, families, sorted(models), sorted(repeats)
 
 
+def _located(records):
+    """Whether every attempt has the asset-and-sensor outcome, so it can be compared."""
+    return all(type(r.get("target")) is bool for r in records)
+
+
 def _arm(records, tool):
     counts = Counter(r["status"] for r in records)
     strict = sum(r["strict"] for r in records)
@@ -58,6 +63,8 @@ def _arm(records, tool):
         "observed_seconds": sum(observed) if observed else None,
         "durations_recorded": len(observed),
     }
+    if _located(records):
+        result["target"] = sum(r["target"] for r in records)
     if tool:
         verified = sum(r["verified"] for r in records)
         result.update(verified=verified, verified_per_scheduled=verified / len(records),
@@ -109,7 +116,9 @@ def summarize(rows):
             "cases": len(cases),
             "arms": {a: _arm(list(values.values()), a != "direct") for a, values in arms.items()},
             "repaired_minus_raw": {metric: _paired(arms["raw"], arms["repaired"], metric)
-                                   for metric in ("strict", "verified")},
+                                   for metric in ("strict", "verified",
+                                                  *(("target",) if _located([*arms["raw"].values(),
+                                                                             *arms["repaired"].values()]) else ()))},
         }
 
     return {

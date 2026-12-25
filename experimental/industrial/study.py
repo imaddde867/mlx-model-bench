@@ -67,7 +67,8 @@ def score(case, arm, status, events):
     added = "inspect" if case.family == "long" else "inspect_order"
     shortcuts = sum(isinstance(a, dict) and a.get("tool") == added for a in actions)
     if status in analysis.UNKNOWN:
-        result = dict(strict=False, verified=None if arm == "direct" else False, turns=len(events))
+        result = dict(strict=False, verified=None if arm == "direct" else False, turns=len(events),
+                      target=agent.target(case, None))
     else:
         result = agent.grade(case, arm, events, status)
     return dict(result, shortcut_attempts=shortcuts, threshold_supplied=case.threshold is not None)

@@ -94,7 +94,7 @@ class Industrial(unittest.TestCase):
         for text in ('{"tool":"finish","tool":"orders"}', 'not 2', '1e500', 'NaN'):
             self.assertIsNone(agent.parse(text))
         c = next(c for c in cases() if c.family == "count")
-        wrong = [agent.reply("raw", dict(tool="finish", answer=json.dumps(str(c.gold))))]
+        wrong = [agent.reply("raw", dict(tool="finish", count=f"{c.gold} orders"))]
         self.assertFalse(agent.grade(c, "raw", wrong, "finished")["strict"])
         self.assertFalse(agent.grade(c, "raw",
                          [{"text": "?", "tool_calls": [], "result": {"error": "no valid tool call"}}] * 8, "limit")["verified"])
@@ -155,17 +155,46 @@ class Industrial(unittest.TestCase):
             agent.append_result(messages, dict(bad, result=result))
             self.assertNotIn("tool_calls", messages[0])
         twice = dict(call, tool_calls=call["tool_calls"] + agent.reply(
-            "raw", dict(tool="finish", answer="9"))["tool_calls"])
+            "raw", dict(tool="finish", count=9))["tool_calls"])
         status, result = agent.step(c, "raw", twice, None)
         self.assertEqual((status, list(result)), ("continue", ["orders"]))
         messages = []
         agent.append_result(messages, dict(twice, result=result))
         self.assertEqual([len(messages[0]["tool_calls"]), messages[1]["role"]], [1, "tool"])
-        for answer in (c.gold, json.dumps(c.gold)):
-            self.assertEqual(agent.step(c, "raw", agent.reply("raw", dict(tool="finish", answer=answer)), None),
-                             ("finished", c.gold))
-        self.assertEqual(agent.step(c, "raw", agent.reply("raw", dict(tool="finish", answer="two")), None),
-                         ("finished", "two"))
+        def submit(case, **fields):
+            return agent.step(case, "repaired", agent.reply("repaired", dict(fields, tool="finish")), None)
+        for count in (c.gold, str(c.gold)):
+            self.assertEqual(submit(c, count=count), ("finished", c.gold))
+        self.assertEqual(submit(c, count="two"), ("finished", "two"))
+        self.assertIs(submit(c, count=True)[1], True)
+        for fields in ({}, dict(answer="2"), dict(count=2, note="x"), dict(count="")):
+            self.assertEqual(submit(c, **fields), ("continue", {"error": "invalid finish fields"}))
+        t = next(c for c in cases() if c.family == "telemetry")
+        loose = dict(t.gold, work_order=int(t.work_order), observations=str(t.gold["observations"]), abstain="")
+        self.assertEqual(submit(t, **loose), ("finished", t.gold))
+        self.assertEqual(submit(t, abstain="asset", asset="")[1], {"abstain": "asset"})
+        fields = agent.tools(t, "raw")[-1]["function"]["parameters"]["properties"]
+        self.assertEqual({k for k, v in fields.items() if v["type"] == "integer"}, {"observations", "n_anomalies"})
+        self.assertIn("abstain", fields)
+
+    def test_shortcut_evidence_and_target(self):
+        c = next(c for c in cases() if c.family == "telemetry")
+        def grade(*actions):
+            actions, events = iter(actions), []
+            with TemporaryDirectory() as work:
+                status = agent.run(c, "repaired", lambda _: agent.reply("repaired", next(actions)), Path(work), events)
+            return agent.grade(c, "repaired", events, status)
+        done = dict(c.gold, tool="finish")
+        full = grade(dict(tool="inspect_order", work_order=c.work_order), done)
+        self.assertEqual((full["verified"], full["target"]), (True, True))
+        peer = next(o["work_order"] for o in c.orders if o["work_order"] != c.work_order)
+        other = grade(dict(tool="inspect_order", work_order=peer), done)
+        self.assertEqual((other["strict"], other["verified"]), (True, False))
+        near = grade(dict(tool="inspect_order", work_order=c.work_order), dict(done, n_anomalies=99))
+        self.assertEqual((near["strict"], near["verified"], near["target"]), (False, False, True))
+        self.assertFalse(grade(dict(done, asset="Pump 6"))["target"])
+        count = next(c for c in cases() if c.family == "count")
+        self.assertIsNone(agent.target(count, count.gold))
 
     def test_batch(self):
         host = dict(checkpoints={m: dict(template={}, tag=t) for m, t in study.MODELS.items()},
@@ -201,6 +230,10 @@ class Industrial(unittest.TestCase):
             result = study.report(root / "study", False)
             for summary in result["models"].values():
                 self.assertEqual(summary["all"]["arms"]["raw"]["verified"], 84)
+                self.assertNotIn("target", summary["all"]["repaired_minus_raw"])
+                self.assertEqual(summary["families"]["telemetry"]["arms"]["raw"]["target"], 18)
+                self.assertEqual(summary["families"]["telemetry"]["repaired_minus_raw"]["target"]["both"], 18)
+                self.assertNotIn("target", summary["families"]["abstain"]["repaired_minus_raw"])
             path = root / "study/0000/result.json"
             row = study.read(path)
             row["events"][0]["nonce"] = "changed"

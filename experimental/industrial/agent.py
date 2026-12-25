@@ -1,5 +1,6 @@
 """Bounded native tool-calling agent and independent transcript replay for the industrial extension."""
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -17,7 +18,7 @@ The exact sensor name is the asset name, a space, then the order measurement."""
 TOOL_BASE = BASE.replace(" Return one JSON value only.", "")
 GUIDE = """
 Use the tools to look up records, one call per message. To submit, call finish with
-the requested JSON value encoded as a string.
+only the fields the question requests.
 Before submitting, read orders. Also read assets for any named order. For a requested
 threshold analysis, @GOAL if present. If the order cannot
 be resolved to an installed sensor, follow the question’s abstention instruction.
@@ -25,12 +26,17 @@ be resolved to an installed sensor, follow the question’s abstention instructi
 You have eight actions including finish. Tool errors consume one action."""
 
 
+INTEGERS = ("count", "observations", "n_anomalies")
+
+
 def tool(name, description, required=(), optional=()):
     text = {"site": "Exact site.", "asset": "Registry asset name.", "sensor": "Exact sensor name.",
             "work_order": "Work-order number.", "cursor": "next_cursor from the previous page.",
-            "answer": "The requested JSON value, encoded as a string."}
+            "count": "Requested count.", "observations": "Number of non-null observations.",
+            "n_anomalies": "Number of anomalies.", "start": "Earliest non-null timestamp.",
+            "end": "Latest non-null timestamp.", "abstain": "Reason, only when the order cannot be resolved."}
     return dict(type="function", function=dict(name=name, description=description, parameters=dict(
-        type="object", properties={k: dict(type="string", description=text[k]) for k in (*required, *optional)},
+        type="object", properties={k: dict(type="integer" if k in INTEGERS else "string", description=text[k]) for k in (*required, *optional)},
         required=list(required))))
 
 
@@ -52,7 +58,13 @@ def tools(case, arm):
         if arm == "repaired":
             listed.append(tool("inspect_order", "Resolve the order to a registered sensor and perform the "
                                "same inspection.", ("work_order",)))
-    return [*listed, tool("finish", "Submit the final answer.", ("answer",))]
+    if case.family == "count":
+        return [*listed, tool("finish", "Submit the final answer.", ("count",))]
+    fields = ("work_order", "asset", "sensor")
+    if case.threshold is not None:
+        fields += ("observations", "n_anomalies", "start", "end")
+    return [*listed, tool("finish", "Submit the final answer. Omit fields that do not apply.",
+                          optional=(*fields, "abstain"))]
 
 
 def prompt(case, arm):
@@ -158,6 +170,28 @@ def action_of(event):
     return dict(arguments, tool=calls[0]["function"]["name"])
 
 
+def typed(case, arm, action):
+    """Convert arguments to their declared types, as the server's MiniCPM5 parser already does."""
+    schema = {t["function"]["name"]: t["function"]["parameters"]["properties"] for t in tools(case, arm)}
+    kinds = {k: v["type"] for k, v in schema.get(action["tool"], {}).items()}
+    out = {}
+    for k, v in action.items():
+        if kinds.get(k) == "string" and type(v) is int:
+            v = str(v)
+        elif kinds.get(k) == "integer" and isinstance(v, str) and re.fullmatch(r"-?[0-9]{1,9}", v.strip()):
+            v = int(v)
+        out[k] = v
+    return out, kinds
+
+
+def submission(case, action, kinds):
+    """The answer in a finish call, or None if it has no usable fields. Blank fields count as omitted."""
+    answer = {k: v for k, v in action.items() if k != "tool" and v is not None and v != ""}
+    if not answer or not answer.keys() <= kinds.keys():
+        return None
+    return answer["count"] if case.family == "count" else answer
+
+
 def step(case, arm, event, directory):
     if arm == "direct":
         answer = parse(event["text"])
@@ -165,12 +199,10 @@ def step(case, arm, event, directory):
     action = action_of(event)
     if action is None:
         return "continue", {"error": "no valid tool call"}
-    if action["tool"] == "finish" and action.keys() == {"tool", "answer"}:
-        answer = action["answer"]
-        if isinstance(answer, str):
-            decoded = parse(answer)
-            answer = answer if decoded is None else decoded
-        return "finished", answer
+    action, kinds = typed(case, arm, action)
+    if action["tool"] == "finish":
+        answer = submission(case, action, kinds)
+        return ("continue", {"error": "invalid finish fields"}) if answer is None else ("finished", answer)
     return "continue", dispatch(case, arm, action, directory)
 
 
@@ -221,6 +253,10 @@ def grade(case, arm, events, status):
                 continue
             if json.dumps(event.get("result"), sort_keys=True) != json.dumps(value, sort_keys=True):
                 raise ValueError("tool result does not replay")
+            action = action_of(event)
+            if (action and action["tool"] == "inspect_order" and "error" not in value
+                    and str(action["work_order"]) == case.work_order):
+                observed.update(("orders", "assets"))  # the shortcut performs both lookups
             if "error" in value:
                 errors += 1
             elif "orders" in value or "assets" in value:
@@ -249,7 +285,14 @@ def grade(case, arm, events, status):
     strict = status == "finished" and compare(json.dumps(answer), case.gold)[0]
     return dict(strict=strict, verified=None if arm == "direct" else strict and required <= observed,
                 evidence=sorted(observed), missing=sorted(required - observed) if arm != "direct" else [],
-                tool_errors=errors, turns=len(events))
+                tool_errors=errors, turns=len(events), target=target(case, answer))
+
+
+def target(case, answer):
+    """Secondary outcome: the submitted asset and sensor are right. None where no asset is expected."""
+    if not isinstance(case.gold, dict) or "asset" not in case.gold:
+        return None
+    return isinstance(answer, dict) and all(answer.get(k) == case.gold[k] for k in ("asset", "sensor"))
 
 
 def scripted(case, arm):
@@ -268,7 +311,8 @@ def scripted(case, arm):
                 yield dict(tool="inspect_order", work_order=case.work_order)
             else:
                 yield dict(tool="inspect", **resolve(case, case.work_order))
-    yield case.gold if arm == "direct" else {"tool": "finish", "answer": json.dumps(case.gold)}
+    yield case.gold if arm == "direct" else dict(
+        case.gold if isinstance(case.gold, dict) else {"count": case.gold}, tool="finish")
 
 
 def reply(arm, action):
