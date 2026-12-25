@@ -101,10 +101,26 @@ class BreakdownTest(unittest.TestCase):
         r["events"][0]["text"] = "I will abstain."
         self.assertFalse(breakdown.abstained_in_text(c, r))
 
+    def test_failed_calls_are_not_successes(self):
+        c, failed = self.telemetry, row(self.telemetry, "repaired", {"tool": "orders"}, {"tool": "assets"},
+                                        self.shortcut, verified=True)
+        failed["events"][0]["result"] = {"error": "x"}
+        self.assertEqual([ok for _, ok in breakdown.calls(failed)], [False, True, True])
+        self.assertTrue(breakdown.used(failed, "orders"))
+        self.assertFalse(breakdown.used(failed, "orders", succeeded=True))
+        self.assertTrue(breakdown.needs_rule(failed))
+        rows = batch()
+        r = next(r for r in rows if r["family"] == "abstain" and r["arm"] == "raw")
+        r["events"].insert(0, dict(r["events"][0], result={"error": "x"},
+                                   tool_calls=agent.reply("raw", self.shortcut)["tool_calls"]))
+        got = breakdown.breakdown(rows, {c.id: c for c in cases()})["models"]["m"]["abstain"]
+        self.assertEqual(sum(v["inspected some sensor"] for v in got.values()), 0)
+
     def test_code_as_name(self):
         c, asset = self.telemetry, self.telemetry.assets[0]
         call = dict(tool="inspect", site=asset["site"], sensor=asset["sensors"][0])
         self.assertTrue(breakdown.code_as_name(c, row(c, "raw", dict(call, asset=asset["asset_id"]))))
+        self.assertTrue(breakdown.code_as_name(c, row(c, "raw", dict(call, tool="history", asset=asset["asset_id"]))))
         self.assertFalse(breakdown.code_as_name(c, row(c, "raw", dict(call, asset=asset["asset"]))))
 
     def test_abstention_labels(self):

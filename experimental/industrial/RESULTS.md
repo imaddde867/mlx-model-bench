@@ -128,7 +128,7 @@ of one attempt.
 
 Missingness bounds equal the estimate everywhere except LFM2.5-8B-A1B's long family,
 covered below. Across all families the contrast is +7.1 points for MiniCPM5-2B and +3.6
-for LFM2.5-8B-A1B (missingness bounds −7.1 to +11.9). That figure mixes two
+for LFM2.5-8B-A1B (missingness bounds −7.1 to +11.9; +2.7 over its 74 complete pairs). That figure mixes two
 interventions and cannot be attributed to either.
 
 **Count.** All 18 repaired MiniCPM5-2B attempts hit the action limit. Each read
@@ -152,7 +152,44 @@ other fields say.
 | Long | LFM2.5-8B-A1B | 3/12 → 3/12 | 0.0 | −22.2 to +22.2 | 3 / 3 / 0 / 6 |
 
 Both long-family ranges change sign when one case is left out. LFM2.5-8B-A1B's
-missingness bounds there are −75.0 to +58.3 points.
+missingness bounds there are −75.0 to +58.3 points, and both of its complete pairs favor
+raw (−100.0 points).
+
+### Differences by case
+
+Repaired minus raw in percentage points, averaged over three repeats. Verified telemetry
+is in the primary result.
+
+| Family | Case | Verified, MiniCPM5-2B | Verified, LFM2.5-8B-A1B | Correct target, MiniCPM5-2B | Correct target, LFM2.5-8B-A1B |
+|---|---:|---:|---:|---:|---:|
+| Count | 1774 | 0.0 | +66.7 | n/a | n/a |
+| Count | 3529 | −100.0 | +33.3 | n/a | n/a |
+| Count | 5180 | 0.0 | −33.3 | n/a | n/a |
+| Count | 6821 | −100.0 | 0.0 | n/a | n/a |
+| Count | 7304 | 0.0 | −33.3 | n/a | n/a |
+| Count | 9216 | 0.0 | 0.0 | n/a | n/a |
+| Identity | 2005 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Identity | 4701 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Identity | 6132 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Identity | 7810 | 0.0 | −33.3 | 0.0 | −33.3 |
+| Identity | 8397 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Identity | 9485 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Abstain | 1298 | 0.0 | 0.0 | n/a | n/a |
+| Abstain | 2914 | 0.0 | 0.0 | n/a | n/a |
+| Abstain | 4802 | 0.0 | 0.0 | n/a | n/a |
+| Abstain | 6912 | 0.0 | −33.3 | n/a | n/a |
+| Abstain | 7065 | 0.0 | 0.0 | n/a | n/a |
+| Abstain | 8507 | 0.0 | 0.0 | n/a | n/a |
+| Long | 3057 | 0.0 | 0.0 | −100.0 | +66.7 |
+| Long | 3194 | 0.0 | +33.3 | 0.0 | 0.0 |
+| Long | 3468 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Long | 3879 | 0.0 | 0.0 | +33.3 | −66.7 |
+| Telemetry | 1695 | see above | see above | 0.0 | 0.0 |
+| Telemetry | 3196 | see above | see above | 0.0 | 0.0 |
+| Telemetry | 4518 | see above | see above | 0.0 | +33.3 |
+| Telemetry | 5973 | see above | see above | +100.0 | +33.3 |
+| Telemetry | 7341 | see above | see above | 0.0 | 0.0 |
+| Telemetry | 8620 | see above | see above | +33.3 | 0.0 |
 
 ### Strict passes among finished answers
 
@@ -208,9 +245,10 @@ counts as wrong. Accepting them would not change the conclusion.
 *Exploratory:* in 6 LFM2.5-8B-A1B attempts (3 raw, 3 repaired) the model wrote the exact
 correct abstention as message text instead of calling finish. The harness answered with
 "no valid tool call". Three of those attempts then hit the action limit, two named a
-target and one gave the right reason with an extra field. The rule follows the
-protocol, but the scores understate how often this model recognized an unresolvable
-order.
+target and one gave the right reason with an extra field. This is not
+clear evidence that it recognized an unresolvable order: it also wrote an abstention as
+text in three attempts whose order could be resolved (telemetry case 8620, long cases
+3194 and 3468).
 
 ### Direct answers
 
