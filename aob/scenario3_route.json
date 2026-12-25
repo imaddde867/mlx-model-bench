@@ -1,0 +1,36 @@
+{
+  "aob_revision": "7f1c092f533c23bab6dc60cfefc2681ae70534cd",
+  "database": "in-memory stand-in for CouchDB",
+  "tools_per_server": {
+    "iot": 12,
+    "utilities": 6,
+    "fmsr": 3,
+    "tsfm": 41,
+    "wo": 15,
+    "vibration": 8
+  },
+  "stream_extent": {
+    "start_time": "2020-06-01T00:00:00",
+    "end_time": "2020-06-30T23:45:00",
+    "total_records": 2876
+  },
+  "register_feature": "registered",
+  "series_rows": 2876,
+  "recipe": {
+    "task": "tsfm_anomaly_detection",
+    "estimator": {
+      "sktime_class": "sktime.detection.lof.SubLOF",
+      "params": {
+        "window_size": 24,
+        "n_neighbors": 5,
+        "novelty": true
+      }
+    }
+  },
+  "run_recipe": {
+    "status": "success",
+    "n_observations": 2876,
+    "n_anomalies": 298,
+    "error": null
+  }
+}

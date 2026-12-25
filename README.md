@@ -36,7 +36,8 @@ Token counts belong to each model's tokenizer; output includes stopping tokens.
 | MiniCPM5-2B / `mlx-4bit` / vendor / 4.55 | short | 139 → 4 | 0.275; 0.273–0.293 | 1.646; 1.646–1.646 |
 | LFM2.5-8B-A1B / `mlx-4bit` / vendor / 4.58 | long | 8,542 → 290 | 12.632; 12.497–13.587 | 5.779; 5.779–5.779 |
 
-LFM is an MoE: 8.47B total parameters, about 1.3B active by the vendor label.
+LFM is an MoE: 8.47B total parameters by tensor count. The vendor card states 8.3B total and 1.5B active.
+Result rows recorded 1.3B active, an unsourced registry value; no measurement uses it.
 Its first generated token may be reasoning, not the visible answer. Allocator
 memory is not whole-process or system memory.
 

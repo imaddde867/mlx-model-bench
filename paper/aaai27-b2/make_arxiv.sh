@@ -11,7 +11,9 @@ python3 style_check.py main.tex
 
 out=build
 rm -rf "$out" && mkdir -p "$out/src"
-cp main.tex aaai2027.sty aaai2027.bst references.bib fig_outlined.pdf "$out/src/"
+cp aaai2027.sty aaai2027.bst references.bib fig_outlined.pdf "$out/src/"
+# arXiv publishes the source, so leave working comments out of the bundle.
+sed '/^%/d' main.tex > "$out/src/main.tex"
 (
   cd "$out/src"
   fail() { echo "$1 failed; see $out/$2" >&2; exit 1; }

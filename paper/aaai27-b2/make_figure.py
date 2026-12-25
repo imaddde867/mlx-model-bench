@@ -26,6 +26,9 @@ import registry
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parents[1] / "results/replicated/m4-4bit-clean-20261202/sessions"
 REGIMES = ("short", "medium", "long")
+MARKERS = ("o", "s", "^", "D")  # one per model, so the lines stay distinct in greyscale
+# Vendor card value. Result rows recorded an unsourced 1.3 (see registry.py).
+VENDOR_ACTIVE_B = {"lfm2.5-8b-a1b": 1.5}
 
 
 def collect(study=STUDY):
@@ -51,7 +54,7 @@ def label(row):
     pub = row["publisher"].replace("third-party:", "third-party ")
     # Active parameters only for MoE; Nemotron's E4B is an effective label (AGENTS.md).
     moe = "MoE" in registry.get_model(row["model_id"]).arch
-    active = f", ~{row['params_active']}B active" if moe else ""
+    active = f", {VENDOR_ACTIVE_B[row['model_id']]}B active" if moe else ""
     name = row["model_name"].replace("NVIDIA ", "").replace(" E4B", "")
     return f"{name} ({pub}, {row['bits_per_weight']:.2f} bpw{active})"
 
@@ -59,7 +62,7 @@ def label(row):
 def main():
     data, meta, tokens = collect()
     fig, ax = plt.subplots(figsize=(3.3, 2.9))
-    for model in sorted(data):
+    for model, marker in zip(sorted(data), MARKERS, strict=True):
         xs, ys, lo, hi = [], [], [], []
         for regime in REGIMES:
             sessions = data[model][regime]
@@ -69,7 +72,7 @@ def main():
             ys.append(med)
             lo.append(med - min(sessions))
             hi.append(max(sessions) - med)
-        ax.errorbar(xs, ys, yerr=[lo, hi], marker="o", ms=3, lw=1, capsize=2,
+        ax.errorbar(xs, ys, yerr=[lo, hi], marker=marker, ms=3, lw=1, capsize=2,
                     label=label(meta[model]))
     ax.set_xscale("log")
     ax.set_yscale("log")
