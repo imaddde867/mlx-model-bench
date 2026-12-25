@@ -37,9 +37,11 @@ family, repaired instead adds inspection by exact name to history paging.
 - There were no infrastructure failures or interruptions.
 - Every snapshot showed AC power, with at most 0.001 GB of swap in use.
 - The batch was declared clean. 80 attempts had a background-process warning in a
-  before or after snapshot, mostly short macOS system activity. None were removed.
+  before or after snapshot, all from macOS processes. Snapshots do not show load
+  during an attempt. No attempts were removed.
 - No strict tool-arm pass lacked the required evidence, so strict and verified
   scores are identical in every tool arm.
+- Token counts for every family and arm are in [Stability and tokens](#stability-and-tokens).
 
 ## Primary result: telemetry
 
@@ -64,6 +66,15 @@ Verified passes out of three repeats, raw → repaired:
 | 7341 | 0 → 3 | 3 → 2 |
 | 8620 | 0 → 3 | 1 → 1 |
 
+### Shortcut use
+
+The estimate covers offering the shortcut, whether or not the model used it.
+
+- **MiniCPM5-2B** used it in 15 of 18 repaired attempts, and all 15 passed. The three
+  failures, all on case 1695, never used it. They made the naming error described below.
+- **LFM2.5-8B-A1B** used it in 11 of 18 attempts, and 8 passed. Its other 7 passes
+  used ordinary inspection.
+
 ### Dependence on the evidence rule
 
 The fourth amendment counts a successful shortcut lookup as reading both orders and
@@ -83,7 +94,11 @@ sign of its verified result depends on the rule. Its strict result does not.
 code instead, such as "BCCA25", and got an error. None of those attempts passed. The
 shortcut avoids this step.
 
-LFM2.5-8B-A1B made this mistake in 1 of 18 raw attempts. Its failures were varied:
+In 14 of its 15 failed raw attempts, MiniCPM5-2B then submitted zero observations and
+zero anomalies. It reported no anomalies for a sensor it had never managed to read.
+LFM2.5-8B-A1B did this in 2 raw attempts. Neither model did so in the repaired arm.
+
+LFM2.5-8B-A1B used a maintenance code in 1 of 18 raw attempts. Its failures varied:
 skipping inspection, inspecting or submitting the wrong asset, or not making
 a valid tool call after a successful inspection.
 
@@ -94,18 +109,27 @@ as much as the shortcut. This study did not test either.
 
 ### Other families
 
-Verified passes, raw → repaired:
+Verified success, raw → repaired. Differences are in percentage points.
 
-| Family | MiniCPM5-2B | Difference | LFM2.5-8B-A1B | Difference |
-|---|---:|---:|---:|---:|
-| Count | 6/18 → 0/18 | −33.3 | 12/18 → 13/18 | +5.6 |
-| Identity | 9/18 → 9/18 | 0.0 | 14/18 → 13/18 | −5.6 |
-| Abstain | 0/18 → 0/18 | 0.0 | 1/18 → 0/18 | −5.6 |
-| Long | 0/12 → 0/12 | 0.0 | 0/12 → 1/12 | +8.3 |
+| Family | Model | Passes | Difference | Leave-one-case-out range | Repaired only / raw only / both / neither |
+|---|---|---:|---:|---:|---:|
+| Count | MiniCPM5-2B | 6/18 → 0/18 | −33.3 | −40.0 to −20.0 | 0 / 6 / 0 / 12 |
+| Count | LFM2.5-8B-A1B | 12/18 → 13/18 | +5.6 | −6.7 to +13.3 | 4 / 3 / 9 / 2 |
+| Identity | MiniCPM5-2B | 9/18 → 9/18 | 0.0 | 0.0 to 0.0 | 0 / 0 / 9 / 9 |
+| Identity | LFM2.5-8B-A1B | 14/18 → 13/18 | −5.6 | −6.7 to 0.0 | 1 / 2 / 12 / 3 |
+| Abstain | MiniCPM5-2B | 0/18 → 0/18 | 0.0 | 0.0 to 0.0 | 0 / 0 / 0 / 18 |
+| Abstain | LFM2.5-8B-A1B | 1/18 → 0/18 | −5.6 | −6.7 to 0.0 | 0 / 1 / 0 / 17 |
+| Long | MiniCPM5-2B | 0/12 → 0/12 | 0.0 | 0.0 to 0.0 | 0 / 0 / 0 / 12 |
+| Long | LFM2.5-8B-A1B | 0/12 → 1/12 | +8.3 | 0.0 to +11.1 | 1 / 0 / 0 / 11 |
 
-Differences are in percentage points. Across all families the contrast is +7.1
-points for MiniCPM5-2B and +3.6 for LFM2.5-8B-A1B (missingness bounds −7.1 to
-+11.9). That figure mixes two interventions and cannot be attributed to either.
+LFM2.5-8B-A1B's count difference changes sign when one case is left out, so it depends
+on a single case. Its identity, abstain and long differences each rest on a net change
+of one attempt.
+
+Missingness bounds equal the estimate everywhere except LFM2.5-8B-A1B's long family,
+covered below. Across all families the contrast is +7.1 points for MiniCPM5-2B and +3.6
+for LFM2.5-8B-A1B (missingness bounds −7.1 to +11.9). That figure mixes two
+interventions and cannot be attributed to either.
 
 **Count.** All 18 repaired MiniCPM5-2B attempts hit the action limit. Each read
 orders and assets, then made six calls to the ordinary inspection tool, which is not
@@ -118,21 +142,43 @@ the changed interface, not use of the new tool.
 This counts attempts where both submitted names are exactly right, whatever the
 other fields say.
 
-| Family | MiniCPM5-2B, raw → repaired | LFM2.5-8B-A1B, raw → repaired |
-|---|---:|---:|
-| Identity | 9/18 → 9/18 | 14/18 → 13/18 |
-| Telemetry | 11/18 → 15/18 | 15/18 → 17/18 |
-| Long | 6/12 → 4/12 | 3/12 → 3/12 |
+| Family | Model | Correct | Difference | Leave-one-case-out range | Repaired only / raw only / both / neither |
+|---|---|---:|---:|---:|---:|
+| Identity | MiniCPM5-2B | 9/18 → 9/18 | 0.0 | 0.0 to 0.0 | 0 / 0 / 9 / 9 |
+| Identity | LFM2.5-8B-A1B | 14/18 → 13/18 | −5.6 | −6.7 to 0.0 | 1 / 2 / 12 / 3 |
+| Telemetry | MiniCPM5-2B | 11/18 → 15/18 | +22.2 | +6.7 to +26.7 | 4 / 0 / 11 / 3 |
+| Telemetry | LFM2.5-8B-A1B | 15/18 → 17/18 | +11.1 | +6.7 to +13.3 | 3 / 1 / 14 / 0 |
+| Long | MiniCPM5-2B | 6/12 → 4/12 | −16.7 | −33.3 to +11.1 | 1 / 3 / 3 / 5 |
+| Long | LFM2.5-8B-A1B | 3/12 → 3/12 | 0.0 | −22.2 to +22.2 | 3 / 3 / 0 / 6 |
 
-On telemetry the differences are +22.2 points for MiniCPM5-2B (leave-one-case-out
-+6.7 to +26.7) and +11.1 for LFM2.5-8B-A1B (+6.7 to +13.3).
+Both long-family ranges change sign when one case is left out. LFM2.5-8B-A1B's
+missingness bounds there are −75.0 to +58.3 points.
+
+### Strict passes among finished answers
+
+Every scheduled attempt counts in the tables above. This one drops attempts that never
+submitted a valid answer, so its denominators differ between arms.
+
+| Family | Model | Direct | Raw | Repaired |
+|---|---|---:|---:|---:|
+| Telemetry | MiniCPM5-2B | 0/18 | 3/18 | 15/18 |
+| Telemetry | LFM2.5-8B-A1B | 0/12 | 12/16 | 15/17 |
+| Count | MiniCPM5-2B | 0/18 | 6/18 | none finished |
+| Count | LFM2.5-8B-A1B | 0/18 | 12/18 | 13/18 |
+| Identity | MiniCPM5-2B | 0/18 | 9/18 | 9/18 |
+| Identity | LFM2.5-8B-A1B | 0/18 | 14/17 | 13/18 |
+| Abstain | MiniCPM5-2B | 3/18 | 0/18 | 0/18 |
+| Abstain | LFM2.5-8B-A1B | 6/16 | 1/17 | 0/16 |
+| Long | MiniCPM5-2B | 0/12 | 0/12 | 0/12 |
+| Long | LFM2.5-8B-A1B | 0/11 | 0/3 | 1/5 |
 
 ### Long series
 
 This batch cannot show whether a file route helps with long series.
 
 - **LFM2.5-8B-A1B** timed out in 9 of 12 raw and 7 of 12 repaired attempts. The
-  missingness bounds run from −66.7 to +66.7 points, with only two complete pairs.
+  missingness bounds run from −66.7 to +66.7 points. Only two pairs are complete, and
+  neither has a pass, so the complete-pair difference is 0.0.
   With both routes available, it paged in 9 attempts and inspected in 3. Paging
   prompts reached about 79,000 tokens. The single pass used inspection.
 - **MiniCPM5-2B** never timed out. It tried both routes in all 12 repaired attempts,
@@ -158,6 +204,13 @@ for an order that could not be resolved.
 Each row has nine attempts. The last column overlaps the others. Five LFM2.5-8B-A1B
 attempts gave the right reason but filled in other fields, which the strict rule
 counts as wrong. Accepting them would not change the conclusion.
+
+*Exploratory:* in 6 LFM2.5-8B-A1B attempts (3 raw, 3 repaired) the model wrote the exact
+correct abstention as message text instead of calling finish. The harness answered with
+"no valid tool call". Three of those attempts then hit the action limit, two named a
+target and one gave the right reason with an extra field. The rule follows the
+protocol, but the scores understate how often this model recognized an unresolvable
+order.
 
 ### Direct answers
 
@@ -187,14 +240,21 @@ For LFM2.5-8B-A1B this held in 20 of 28 cases per arm. Repeats measure stability
 within a case. They do not add independent cases.
 
 LFM2.5-8B-A1B hit the token cap in 29 of 736 responses. MiniCPM5-2B never did.
-Telemetry tokens per response:
 
-| Model | Arm | Prompt tokens, range | Generated tokens, median (maximum) |
-|---|---|---:|---:|
-| MiniCPM5-2B | Raw | 853–1,466 | 38 (91) |
-| MiniCPM5-2B | Repaired | 927–1,541 | 18 (94) |
-| LFM2.5-8B-A1B | Raw | 713–1,688 | 613 (2,035) |
-| LFM2.5-8B-A1B | Repaired | 786–1,536 | 637 (2,048) |
+Tokens per response, as prompt range; generated median (maximum):
+
+| Family | Model | Direct | Raw | Repaired |
+|---|---|---:|---:|---:|
+| Telemetry | MiniCPM5-2B | 216–221; 8 (45) | 853–1,466; 38 (91) | 927–1,541; 18 (94) |
+| Telemetry | LFM2.5-8B-A1B | 216–220; 764 (2,048) | 713–1,688; 613 (2,035) | 786–1,536; 637 (2,048) |
+| Count | MiniCPM5-2B | 110–120; 6.5 (7) | 596–1,434; 7 (43) | 669–1,776; 42 (43) |
+| Count | LFM2.5-8B-A1B | 106–113; 563 (902) | 454–1,117; 632 (2,048) | 527–1,000; 624 (1,883) |
+| Identity | MiniCPM5-2B | 161–167; 17 (19) | 718–1,048; 22.5 (40) | 791–1,223; 18 (40) |
+| Identity | LFM2.5-8B-A1B | 157–161; 620 (983) | 573–1,082; 411 (1,368) | 645–1,069; 648 (2,048) |
+| Abstain | MiniCPM5-2B | 162–220; 8 (35) | 718–1,343; 37 (93) | 790–1,510; 18 (69) |
+| Abstain | LFM2.5-8B-A1B | 156–220; 772 (1,971) | 573–1,185; 716 (2,048) | 645–1,552; 567 (2,048) |
+| Long | MiniCPM5-2B | 217–222; 8 (8) | 895–1,284; 38 (70) | 1,003–37,592; 38 (93) |
+| Long | LFM2.5-8B-A1B | 217–222; 722.5 (1,721) | 754–75,157; 739.5 (2,048) | 860–79,239; 629 (2,048) |
 
 Counts use each model's own tokenizer and must not be compared between models.
 
@@ -229,6 +289,6 @@ With the local batch in place:
 ```
 
 The first command produces the paired statistics and attempt statuses. The second,
-[breakdown.py](breakdown.py), produces the abstention table, tool-use counts, long
+[breakdown.py](breakdown.py), produces the abstention figures, tool-use counts, long
 routes, token figures and the calculation without the evidence rule. It was written
 after the results were known. Both replay and regrade every attempt first.

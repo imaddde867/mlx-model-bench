@@ -53,6 +53,25 @@ def abstention(case, row):
     return "right reason, extra fields" if given["abstain"] == case.gold["abstain"] else "wrong reason"
 
 
+def empty_claim(case, row):
+    """A finished answer reporting zero observations and zero anomalies."""
+    given = answer(case, row)
+    return isinstance(given, dict) and given.get("observations") == given.get("n_anomalies") == 0
+
+
+def abstained_in_text(case, row):
+    """The exact abstention was written as message text, which the harness does not accept."""
+    return any(a is None and agent.parse(e["text"].strip()) == case.gold
+               for (a, _), e in zip(calls(row), row["events"]))
+
+
+def token_use(rows):
+    usage = [e["usage"] for r in rows for e in r["events"]]
+    prompt, generated = ([u[k] for u in usage] for k in ("prompt_tokens", "completion_tokens"))
+    return {"prompt_range": [min(prompt), max(prompt)], "generated_median": statistics.median(generated),
+            "generated_max": max(generated)}
+
+
 def without_rule(rows):
     """Telemetry repaired minus raw, and its leave-one-case-out range, dropping rule-dependent passes."""
     by_case = defaultdict(list)
@@ -85,18 +104,21 @@ def breakdown(rows, fixtures):
             given = answer(fixtures[r["case"]], r)
             if isinstance(given, dict) and "abstain" in given:
                 reasons[given["abstain"]] += 1
-        stable, tokens = {}, {}
+        stable = {}
         for arm in TOOL_ARMS:
             verdicts = defaultdict(set)
             for r in pick(None, arm):
                 verdicts[r["case"]].add(r["verified"])
             stable[arm] = [sum(len(v) == 1 for v in verdicts.values()), len(verdicts)]
-            usage = [e["usage"] for r in pick("telemetry", arm) for e in r["events"]]
-            prompt, generated = ([u[k] for u in usage] for k in ("prompt_tokens", "completion_tokens"))
-            tokens[arm] = {"prompt_range": [min(prompt), max(prompt)],
-                           "generated_median": statistics.median(generated), "generated_max": max(generated)}
+        as_text = [r for r in pick("abstain", *TOOL_ARMS) if abstained_in_text(fixtures[r["case"]], r)]
+        shortcut = [r for r in pick("telemetry", "repaired") if used(r, "inspect_order")]
         finishes = [e["finish_reason"] for r in pick() for e in r["events"]]
         out["models"][model] = {
+            "telemetry_shortcut_attempts": {"attempts": len(shortcut),
+                                            "verified": sum(r["verified"] for r in shortcut)},
+            "telemetry_unverified_empty_claims": {
+                arm: sum(not r["verified"] and empty_claim(fixtures[r["case"]], r)
+                         for r in pick("telemetry", arm)) for arm in TOOL_ARMS},
             "telemetry_passes_needing_shortcut_rule": sum(map(needs_rule, pick("telemetry", "repaired"))),
             "telemetry_without_shortcut_rule": without_rule(pick("telemetry", *TOOL_ARMS)),
             "telemetry_code_as_name": {
@@ -112,9 +134,12 @@ def breakdown(rows, fixtures):
             "long_max_prompt_tokens": max(e["usage"]["prompt_tokens"] for r in pick("long", *TOOL_ARMS)
                                           for e in r["events"]),
             "abstain": {k: dict(v) for k, v in sorted(abstain.items())},
+            "abstained_in_text": {"attempts": len(as_text), "outcomes": dict(Counter(
+                abstention(fixtures[r["case"]], r) for r in as_text))},
             "direct_abstain_reasons": dict(reasons),
             "cases_with_one_verdict": stable,
-            "telemetry_tokens": tokens,
+            "tokens": {f: {arm: token_use(pick(f, arm)) for arm in agent.ARMS}
+                       for f in dict.fromkeys(r["family"] for r in rows)},
             "responses_at_token_cap": [finishes.count("length"), len(finishes)],
         }
     return out
