@@ -42,19 +42,22 @@ response to its reviews.}
 \maketitle
 
 \begin{abstract}
-In round 2, two local language models each passed three of nine scheduled tool-agent runs
-on AssetOpsBench. LFM2.5 completed all nine, but repeatedly reported that a
-chiller showed no anomalies without running the requested detector. MiniCPM5
-completed three. With a fresh server per run, MiniCPM5 completed and passed six, but all three anomaly-check runs still timed out. The same round-2 score therefore leaves an engineer with two different
-questions: whether to trust a completed check and whether a check will finish.
-We use this pilot and a 12-checkpoint benchmark on a 16\,GB Apple M4 to examine
-which claims each measurement supports. Among four plain 4-bit checkpoints, LFM2.5 had the lowest response-end
-latency on the long retrieval prompt and the highest on the short one. On 12
-arithmetic items, its score rose from four to twelve when a post-hoc audit
-extracted the final number. We present a worksheet for matching evidence to
-a proposed use and a decision rule for reviewing anomaly reports before field
-work is approved.
-
+We ask which deployment claims the measurements of one local benchmark can support.
+The evidence is a 12-checkpoint benchmark on a 16\,GB Apple M4 and a small pilot in
+which two 4-bit models, LFM2.5 and MiniCPM5, acted as tool-using agents on three
+AssetOpsBench tasks. Each model passed three of nine scheduled runs in the primary
+round, for different reasons. LFM2.5 returned an answer every time, lost three runs to
+answer format, and reported no anomalies for a chiller sensor whose history it never
+retrieved. MiniCPM5 finished only three runs. With a fresh server per run and full
+cleanup after timeouts it finished and passed six, and its three anomaly checks still
+timed out. Six was the most either agent could pass, because the reference answer for the
+anomaly check was wrong. Our setup also offered no intended way to complete that check.
+LFM2.5's repeated sessions were identical, so these are case studies and not pass rates.
+In the benchmark, LFM2.5 had the shortest response time of four 4-bit checkpoints
+on a long prompt and the longest on a short one, and its arithmetic score was 4 or 12
+out of 12 depending on the grader. We give a worksheet for matching evidence to a
+proposed use, and propose a rule, not yet tested, for holding anomaly reports for review
+before field work.
 \end{abstract}
 
 \section{Introduction}
@@ -78,7 +81,8 @@ vendors, a community organization or individual third parties, and the published
 comparison table lists the publisher and bits per weight of each. The study measured latency,
 memory, accuracy on 30 auto-graded prompts, blind human ratings on 8 prompts,
 and latency in two replicated studies with 20 independent sessions each (five
-per model, plain 4-bit tier), reported separately.
+per model, plain 4-bit tier), reported separately. We then ran a small agent pilot
+on AssetOpsBench with two of the four models.
 
 \section{A Claim--Evidence Ladder}
 
@@ -420,7 +424,8 @@ right detector and misreads its output, so tool use is necessary but not
 sufficient. A further check would compare each value the report states (asset,
 observation count, anomaly flag) with the value in the corresponding tool
 result, and route free-text interpretation to a human reviewer. We have not
-implemented or tested this check.
+implemented or tested this check. A monitor that verifies tool results before the agent
+continues has reduced fabricated answers in a separate testbed~\citep{kaynar2026fabricate}.
 Only LFM2.5 completed the device check for the agent across all three sessions.
 Neither model established reliability on a representative set of work orders.
 
@@ -433,8 +438,16 @@ and statistical reporting~\citep{miller2024errorbars} relates model differences
 to measurement variability. Our unit-of-analysis case shows this for latency.
 Position bias in model-based judges~\citep{wang2023fair} motivates our balanced
 blind slots for human raters. For agents, the Agentic Benchmark Checklist~\citep{zhu2025abc} shows that flaws in task and outcome validity can change
-measured performance substantially. The ladder complements such checklists by
-recording which deployment claims a body of evidence supports.
+measured performance substantially. Validity frameworks already ask whether evidence
+supports the claim made from it~\citep{salaudeen2025validity} or determines a
+deployment action~\citep{mansouri2026deployment}, and safety cases structure such
+arguments~\citep{buhl2024safety}. We do not propose a new theory of validity. The
+ladder is a worked example on one device that records which deployment claims
+our evidence supports. For agents, $\tau$-bench measures consistency over
+repeated trials~\citep{yao2024tau}, which our identical sessions cannot do. Recent
+studies find that agents assert values their tools did not
+return~\citep{sethi2026fabrication,kaynar2026fabricate}. Our LFM2.5 anomaly report is
+one such case on a local model.
 
 \section{Limitations}
 
@@ -457,10 +470,13 @@ on CUDA hardware.
 
 \section{Conclusion}
 
-The same round-2 score calls for different checks. For LFM2.5, verify the
-sensor report against the detector output. For MiniCPM5, check whether
-the run finishes within the limit and whether the service recovers after a timeout. Completion counts and tool traces
-explain why the scores alone cannot guide deployment.
+In this pilot the same pass count called for different checks. For LFM2.5, verify the
+sensor report against the detector output. For MiniCPM5, check whether the run
+finishes within the limit and whether the service recovers after a timeout. The benchmark
+itself needed the same care: one reference answer was wrong, and our configuration
+removed the intended route to one task. In the latency and arithmetic results, the
+ranking or score changed with prompt length, endpoint and grading rule. A deployment
+decision should state which of these conditions it depends on.
 
 \section{Acknowledgments}
 
