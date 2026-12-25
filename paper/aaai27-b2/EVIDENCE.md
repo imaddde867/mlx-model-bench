@@ -90,6 +90,16 @@ changes in the paper, change it here in the same commit.
 
 The IoT gate passed. The [runbook](../../aob/RERUN-r3.md) used the December 16 amendment at 19fa800d, AssetOpsBench 7f1c092 and unchanged static_json. Each of 18 distinct launch logs records a new listener on port 8090. The order matches round 2. Each invocation shared its server across tool calls. The driver also cleans up the process group on timeout, so attribution to server restart alone is uncertain. All eight errors became completions. All three 900-second timeouts persisted without trajectories or scores. Fifteen trajectories match fifteen scores. No rapid 404 exclusions apply. All runs had condition warnings. No new ratings or LFM trials. The device criterion remains unmet.
 
+The server logs show where the three timeouts went ([supplement](review-20261221/supplement.json), `scenario3_prefills`). Seconds run from the start of the trial, and only progress before the 900 s limit counts.
+
+| Session | 53,304-token prompt, first to last progress line | 53,037-token prompt, processed at the last line before the limit |
+|---|---|---|
+| R3 s1 | 102 to 518 s, complete | 34,816 at 887 s |
+| R3 s2 | 103 to 516 s, complete | 36,864 at 885 s |
+| R3 s3 | 102 to 504 s, complete | 38,912 at 882 s |
+
+Round 2 shows the same two prompt sizes in all three sessions. Several shorter requests ran between them. In round 3 no earlier run had used the server, so requests left over from one cannot explain these timeouts. Machine state did persist between runs: swap in use before the three trials was 0.5, 2.1 and 2.5 GB. The logs do not show whether a longer limit would yield a completed or correct answer.
+
 Local raw directory `results/aob-pilot-r3/` contains schedule.json, iot_gate.json, minicpm5-2b/s{1,2,3}/{runs,trajectories,reports}, server_dead_evidence.json and summary.json. Logs and rating materials stay local. The only post-session analysis change (cc22c01) defers reading a key until a valid effort rating exists.
 
 ### #45. Historical comparisons
@@ -108,6 +118,25 @@ Cold trials had nonces and zero cached tokens. Warm trials reused 8332 after the
 The replay SHA-256 values refer to 19fa800d. For the two files whose local model path was redacted on main in #51, `sha256_after_path_cleanup` identifies the redacted copy. All other fields matched.
 
 For each saved answer the triple is recorded, checker before 29c51b1, current strict checker. All 360 current verdicts agree with the recorded verdicts. For LFM vendor 4-bit arithmetic the older checker accepts 12/12, strict accepts 4/12 and the separate last-number diagnostic accepts 12/12. Nemotron rapid-mlx stays at 6/12. Replaying a permissive checker on later files is counterfactual. Fresh Nemotron accuracy under mlx-lm matched all original item verdicts for rapid-mlx (24/30, arithmetic 6/12) and mlx-community OptiQ weights (7.00 bpw, 25/30, arithmetic 7/12). Both scored 10/10 on JSON. Fresh quality responses remain unrated.
+
+Conditions during these repeats, from the per-trial snapshots ([supplement](review-20261221/supplement.json), `repeat_conditions`): the LFM2.5 decode session had 1.993 GB of swap in use and `mediaanalysisd` at 212 to 227% CPU in all 25 trials. The MiniCPM5 session had 1.993 to 2.357 GB and 203 to 226%. Both Nemotron HTTP series had 1.829 GB of swap. The decode repeats are therefore contended measurements, not estimates of an idle machine.
+
+All 76 fresh Nemotron answers (30 accuracy and eight quality prompts, two checkpoints) are byte-identical to the historical ones. The eight rapid-mlx quality answers also appear verbatim in the blind round r1 prompt file, so the text rated there matches the output of the verified weights. No rating was repeated.
+
+Checks each cited historical cell lacked when it was recorded:
+
+| Cited cell (first recorded, UTC) | Missing at the time | Now |
+|---|---|---|
+| Nemotron 4-bit HTTP cold and warm (Oct 24) | Hash and load-test gate (9e2e4db), complete-trial rule (bd42da9), transport-comparable timing fields (18da0f8), memory source (654402e), snapshots (e64c836), separate output per session (4b1b15c). The cold row already had a nonce | Repeated |
+| Nemotron 4-bit and OptiQ task sets (Oct 24) | Same gate, versioned grader (29c51b1), recorded template flags and timestamp, snapshots (0a5814e) | Regraded and repeated |
+| Template counts and OptiQ engine failure (Oct 24) | Hash and load-test gate | Repeated |
+| LFM2.5 and MiniCPM5 4-bit decode (Oct 25) | Snapshots (e64c836), separate output per session (4b1b15c) | Repeated |
+| Loaded decode repeats, LFM2.5 86.1 and MiniCPM5 71.6 tok/s (Oct 27) | Separate output per session (4b1b15c), correct thermal reading (9b7eeec). Snapshots were in place | Kept as recorded, with the December session beside them |
+| The other ten task sets (Oct 25) | Snapshots (0a5814e). Gate and versioned grader were in place | Regraded only, since greedy verdicts do not use timing |
+| Blind round r1 | Nemotron answers predate the gate | Text reproduced, ratings not repeated |
+| October replicated study | Correct thermal reading (9b7eeec) | December study, reported separately |
+
+The remaining ten in-process rows in `results/COMPARE.md` also lack snapshots. The paper quotes no timing from them. Only the Nemotron 4-bit row has a fresh control, on the long prompt.
 
 ### #46–48. Scope
 

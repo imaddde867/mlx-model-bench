@@ -1,0 +1,257 @@
+{
+ "scenario3_prefills": {
+  "aob-pilot-r2/s1": {
+   "status": "timeout",
+   "log_sha256": "b0c04909ec991df0f7cabcc6d88f565e9b3b4f2ce1c978d92c93a5b8f36b1192",
+   "prefills": [
+    {
+     "prompt_tokens": 53304,
+     "first_progress_s": 97,
+     "processed": 53304,
+     "last_progress_s": 488
+    },
+    {
+     "prompt_tokens": 53037,
+     "first_progress_s": 597,
+     "processed": 45056,
+     "last_progress_s": 897
+    }
+   ]
+  },
+  "aob-pilot-r2/s2": {
+   "status": "timeout",
+   "log_sha256": "7f8545e8b8f81802a44ec3c5d8b8c370df8bfe98d2689c6b5e15b8a9ffb5ea71",
+   "prefills": [
+    {
+     "prompt_tokens": 53304,
+     "first_progress_s": 98,
+     "processed": 53304,
+     "last_progress_s": 485
+    },
+    {
+     "prompt_tokens": 53037,
+     "first_progress_s": 601,
+     "processed": 45056,
+     "last_progress_s": 897
+    }
+   ]
+  },
+  "aob-pilot-r2/s3": {
+   "status": "timeout",
+   "log_sha256": "451fcb0e80d7b4e96c022da4e1833054a3d5e551d3ef431082e4907799ab21a7",
+   "prefills": [
+    {
+     "prompt_tokens": 53304,
+     "first_progress_s": 97,
+     "processed": 53304,
+     "last_progress_s": 485
+    },
+    {
+     "prompt_tokens": 53037,
+     "first_progress_s": 606,
+     "processed": 43008,
+     "last_progress_s": 883
+    }
+   ]
+  },
+  "aob-pilot-r3/s1": {
+   "status": "timeout",
+   "log_sha256": "5b6139bd9f4869370a476492c7ddb7c8ed94b38e17e0480034dd380bef05e9d2",
+   "prefills": [
+    {
+     "prompt_tokens": 53304,
+     "first_progress_s": 102,
+     "processed": 53304,
+     "last_progress_s": 518
+    },
+    {
+     "prompt_tokens": 53037,
+     "first_progress_s": 654,
+     "processed": 34816,
+     "last_progress_s": 887
+    }
+   ]
+  },
+  "aob-pilot-r3/s2": {
+   "status": "timeout",
+   "log_sha256": "d59c2d34477cdf740e85b4d68c01a85b4e408748407a92e2fb895bd55142ee73",
+   "prefills": [
+    {
+     "prompt_tokens": 53304,
+     "first_progress_s": 103,
+     "processed": 53304,
+     "last_progress_s": 516
+    },
+    {
+     "prompt_tokens": 53037,
+     "first_progress_s": 651,
+     "processed": 36864,
+     "last_progress_s": 885
+    }
+   ]
+  },
+  "aob-pilot-r3/s3": {
+   "status": "timeout",
+   "log_sha256": "40d14553394b7f1a4c74eec45a2f2a853edadf4acfcc01050474a49e2aedde85",
+   "prefills": [
+    {
+     "prompt_tokens": 53304,
+     "first_progress_s": 102,
+     "processed": 53304,
+     "last_progress_s": 504
+    },
+    {
+     "prompt_tokens": 53037,
+     "first_progress_s": 634,
+     "processed": 38912,
+     "last_progress_s": 882
+    }
+   ]
+  }
+ },
+ "nemotron_answers": {
+  "mlx-4bit": {
+   "historical_sha256": "298217cf61987fd86df6fa84091f02d7b84c80bdd18446fe9acb475b2e510224",
+   "repeat_sha256": "c7941d748777839c401c89c1f2a70fbf7cc341b4cad6b48a42154a6a513c151e",
+   "accuracy_runs": {
+    "identical": 30,
+    "total": 30
+   },
+   "quality_runs": {
+    "identical": 8,
+    "total": 8
+   },
+   "quality_repeats_found_in_blind_r1": 8
+  },
+  "optiq-4bit": {
+   "historical_sha256": "af0552756e93c146767f7ecdc8f746f81e5c053c5bc0bdb068fd01680b0362f2",
+   "repeat_sha256": "6f0cdc539d68766152416029e8c259eb44d55fe149d952821eadc891e5418020",
+   "accuracy_runs": {
+    "identical": 30,
+    "total": 30
+   },
+   "quality_runs": {
+    "identical": 8,
+    "total": 8
+   }
+  }
+ },
+ "repeat_conditions": {
+  "lfm2.5-8b-a1b/mlx-4bit-inproc": {
+   "trials": 25,
+   "swap_used_gb": [
+    1.993,
+    1.993
+   ],
+   "processes_at_or_above_15_pct_cpu": {
+    "NotificationCenter": [
+     19.6,
+     19.6,
+     1
+    ],
+    "OrbStack Helper": [
+     29.6,
+     29.6,
+     1
+    ],
+    "WindowServer": [
+     28.9,
+     28.9,
+     1
+    ],
+    "cfprefsd": [
+     23.8,
+     23.8,
+     1
+    ],
+    "mediaanalysisd": [
+     212.4,
+     227.4,
+     25
+    ],
+    "spotlightknowledged.updater": [
+     84.5,
+     84.5,
+     1
+    ]
+   }
+  },
+  "minicpm5-2b/mlx-4bit-inproc": {
+   "trials": 25,
+   "swap_used_gb": [
+    1.993,
+    2.357
+   ],
+   "processes_at_or_above_15_pct_cpu": {
+    "OrbStack Helper": [
+     21.2,
+     21.2,
+     1
+    ],
+    "WindowServer": [
+     15.0,
+     35.0,
+     4
+    ],
+    "codex": [
+     17.1,
+     17.1,
+     1
+    ],
+    "mediaanalysisd": [
+     203.0,
+     225.8,
+     25
+    ],
+    "spotlightknowledged.updater": [
+     27.7,
+     78.3,
+     3
+    ]
+   }
+  },
+  "nemotron-3.5-bolt/mlx-4bit-http": {
+   "trials": 5,
+   "swap_used_gb": [
+    1.829,
+    1.829
+   ],
+   "processes_at_or_above_15_pct_cpu": {
+    "WindowServer": [
+     20.9,
+     23.4,
+     2
+    ]
+   }
+  },
+  "nemotron-3.5-bolt/mlx-4bit-http-cached": {
+   "trials": 5,
+   "swap_used_gb": [
+    1.829,
+    1.829
+   ],
+   "processes_at_or_above_15_pct_cpu": {
+    "BiomeAgent": [
+     24.2,
+     24.2,
+     1
+    ],
+    "WindowServer": [
+     19.4,
+     19.4,
+     1
+    ],
+    "biomesyncd": [
+     35.2,
+     35.2,
+     1
+    ],
+    "python": [
+     18.6,
+     20.1,
+     4
+    ]
+   }
+  }
+ }
+}
