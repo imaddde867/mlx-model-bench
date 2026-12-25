@@ -71,6 +71,7 @@ changes in the paper, change it here in the same commit.
 | AOB LFM2.5 scenario 1 example | Site MAIN, work-order total 2, finish answer 2, strict pass | `results/aob-pilot-r2/lfm2.5-8b-a1b/s1/trajectories/stirrup_no_code_1.json` and corresponding aggregate score |
 | AOB LFM2.5 scenario 2 | answer `\boxed{1}` vs gold `1` in s1 to s3; no finish call; 30 turns | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_2.json`, `reports/_aggregate.json` |
 | AOB LFM2.5 scenario 3 | `CHILLER6` used after `iot__asset_ids` listed `Chiller 6`; `iot__materialize_iot` "is not a valid tool"; no `tsfm` call; 30 turns; answered observations 1, anomalies_found false in s1 to s3; gold 2876, true | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_3.json`, `s*/reports/_aggregate.json` (`details`) |
+| AOB scenario 3 reference end | Reference 2020-06-26T11:14:36 (a record without the flow value); last flow value 2020-06-30T23:45:00, 435 values later than the reference end; official scorer rejects the corrected answer; no saved answer passes with it | `results/wosr-audit/reference.json`; `aob/WOSR-AUDIT.md` §1; recomputed 2026-12-25 from AOB `7f1c092` `shared/iot/chiller_6.json` |
 | AOB device rung | LFM2.5 met, MiniCPM5 not met; agent reliability not met for both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), verdicts |
 
 ## Reviewer experiments 2026-12-21

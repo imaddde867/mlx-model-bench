@@ -278,7 +278,7 @@ Each model ran three sessions with a fresh server process, counterbalanced
 order and a 900\,s limit per run: nine runs per model and agent (three
 scenarios in three sessions), 36 per round, scored by the unmodified
 AOB scorer. The protocol required the device check to hold across all three sessions:
-every tool-agent run had to finish and call a tool. It treated the three
+every tool-agent run had to end without a crash or timeout and call a tool. It treated the three
 scenarios as insufficient for an agent-reliability claim. Later amendments are dated.
 Table~\ref{tab:aob} gives the primary round.
 
@@ -345,6 +345,12 @@ The scorer can also hide errors. It reduces both \texttt{Chiller 6} and
 \texttt{Pump 6} to the number 6, so a match can miss a wrong asset.
 All six passes in each of rounds 2 and 3 were scalar counts that matched
 the reference answers exactly before normalization.
+
+A later audit found an error in the scenario-3 reference. It ends the series on
+June 26, but the last recorded value for that sensor is on June 30. The scorer
+rejects the later time, so no answer that followed the question could pass
+scenario 3, and a tool agent could pass at most six of nine runs. Correcting the
+end time alone changes no saved verdict.
 
 \paragraph{Invented values reported as fact.} In all three scenario-3 sessions,
 LFM2.5 used \texttt{CHILLER6} after the registry listed \texttt{Chiller 6},
