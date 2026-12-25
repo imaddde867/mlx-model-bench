@@ -1,5 +1,7 @@
 # Industrial agent experiment on the M4
 
+Results of the measured batch are in [RESULTS.md](RESULTS.md) (draft).
+
 Read the [prospective protocol](PROTOCOL.md) before smoke testing. The
 [upstream pipeline check](PIPELINE.md) is a separate experiment. It uses
 real FastMCP tools with fixture-backed reads. The controlled MLX study uses
