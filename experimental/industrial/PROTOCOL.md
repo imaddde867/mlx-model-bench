@@ -1,7 +1,8 @@
 # Does an order-based sensor lookup improve verified task completion?
 
-Prospective local study, version 3, [amended twice on 2026-12-23](#amendment-2026-12-23)
-before any smoke or measured attempt. This document contains no measured results.
+Prospective local study, version 4, amended twice on
+[2026-12-23](#amendment-2026-12-23) and once on [2026-12-25](#third-amendment-2026-12-25),
+before any measured attempt. This document contains no measured results.
 Freeze the study commit and run plan before the first measured case. A commit
 records the design but does not constitute external preregistration. Keep
 the [historical pilot](../../aob/PROTOCOL.md), [post-hoc audit](../../aob/WOSR-AUDIT.md)
@@ -40,7 +41,7 @@ handoff. Neither arm gets the order shortcut. This contrast is a separate,
 secondary estimand: does offering a file route help when the series is too large
 to read in context? Never pool it with the primary telemetry estimate.
 
-This is a bounded JSON agent with a deterministic synthetic detector. No
+This is a bounded native tool-calling agent with a deterministic synthetic detector. No
 score is an official AssetOpsBench result. A separate live WOSR integration
 check must verify the harvested series and dense TSFM output before claiming
 that the upstream system works. Synthetic passes cannot establish that fact.
@@ -250,3 +251,42 @@ series. LFM2.5 repaired abstained without calling a tool. No attempt used
 inspection successfully. If this pattern holds, both long arms will score near
 zero and the contrast will say little about the file route. No prompt or case
 was changed in response.
+
+## Third amendment 2026-12-25
+
+Made after one complete smoke batch and before any measured attempt. Cases,
+answer key, arms, limits, evidence rules and the primary estimate are unchanged.
+The direct prompt is byte-identical.
+
+**The tool arms now use native tool calls instead of JSON text actions.** This
+replaces the rule in the second amendment that a native call is invalid.
+
+- One call runs per message. If a message holds several, only the first runs.
+- A message without a usable call returns an error and consumes one action.
+- finish takes the answer as a JSON value encoded as a string. An unencoded value
+  is also accepted. Types inside the answer are still checked exactly.
+- The plan digest now covers every prompt and tool definition.
+
+**Why.** Smoke batch m4-v3 at commit 874cb57 completed all 30 development
+attempts with no infrastructure failure, and none was correct: 19 finished with
+a wrong answer, 8 reached the action limit, 2 timed out and 1 was invalid. In
+the count case both models submitted 0 in both tool arms without reading any
+record. LFM2.5 once issued a native inspect call for the correct asset, which
+the harness rejected. The batch is retained locally.
+
+**Unscored checks behind the change.** All used development cases and vendor MLX
+4-bit checkpoints (LFM2.5-8B-A1B 4.58 bpw, MiniCPM5-2B 4.55 bpw).
+
+- A probe with raw-arm tools, a shorter prompt and one attempt per case. LFM2.5
+  was correct on count and identity and wrong on abstain. Its telemetry case was
+  not run. MiniCPM5 was wrong on count, identity, abstain and telemetry, but read
+  the records each time. The prompt also differed, so the format alone cannot be
+  credited.
+- The amended runner, one attempt each. LFM2.5 raw count was verified.
+  MiniCPM5 repaired telemetry used the order shortcut and returned correct
+  values, but gave the observation count as a string and failed the type rule.
+  The rule was not relaxed.
+
+This change followed smoke accuracy, which step 3 of the go/no-go rules warns
+against. It is justified as a harness defect, since valid tool calls were
+rejected, but it was informed by development results. No study case was run.

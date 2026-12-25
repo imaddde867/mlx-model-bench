@@ -60,9 +60,9 @@ def qualification():
                 os=platform.mac_ver()[0], chip=chip, memory=memory, commit=command("git", "rev-parse", "HEAD"))
 
 
-def completion(messages, template, tokens):
+def completion(messages, template, tokens, tools=None):
     nonce = secrets.token_hex(6)
-    body = request_body(messages, template, tokens, nonce)
+    body = request_body(messages, template, tokens, nonce, tools)
     request = urllib.request.Request(driver.BASE + "/v1/chat/completions",
                                      data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
@@ -113,7 +113,8 @@ def attempt(spec, case, manifest, directory):
         try:
             signal.setitimer(signal.ITIMER_REAL, agent.SECONDS)
             row["status"] = agent.run(case, spec["arm"],
-                                      lambda msgs: completion(msgs, template, agent.MAX_TOKENS),
+                                      lambda msgs: completion(msgs, template, agent.MAX_TOKENS,
+                                                              agent.tools(case, spec["arm"])),
                                       directory, row["events"])
         except Deadline as e:
             row.update(status="timeout", error=str(e))

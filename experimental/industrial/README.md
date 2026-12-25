@@ -4,7 +4,7 @@ Read the [prospective protocol](PROTOCOL.md) before smoke testing. The
 [upstream pipeline check](PIPELINE.md) is a separate experiment. It uses
 real FastMCP tools with fixture-backed reads. The controlled MLX study uses
 synthetic records and a transparent threshold detector. All three arms
-use the same bounded JSON harness. Raw is an exact-name interface, not
+use the same bounded harness, and the tool arms use native tool calls. Raw is an exact-name interface, not
 a reproduction of the historical Stirrup agent. The study does not require
 CouchDB, Harbor, a network connection or API credentials.
 

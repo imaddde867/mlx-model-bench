@@ -37,7 +37,7 @@ def controls():
             for arm in agent.ARMS:
                 events = []
                 actions = agent.scripted(case, arm)
-                status = agent.run(case, arm, lambda _: dict(text=json.dumps(next(actions))),
+                status = agent.run(case, arm, lambda _: agent.reply(arm, next(actions)),
                                    Path(work) / case.id / arm, events)
                 result = agent.grade(case, arm, events, status)
                 if not result["strict"] or result["verified"] is False:
@@ -51,7 +51,8 @@ def controls():
 
 
 def design(smoke):
-    return dict(phase="smoke" if smoke else "study", schedule=list(schedule(smoke)),
+    interface = digest([[agent.prompt(c, a), agent.tools(c, a)] for c in cases(smoke=smoke) for a in agent.ARMS])
+    return dict(phase="smoke" if smoke else "study", schedule=list(schedule(smoke)), interface=interface,
                 fixtures=digest([asdict(c) for c in cases(smoke=smoke)]),
                 turns=agent.MAX_TURNS, tokens=agent.MAX_TOKENS, seconds=agent.SECONDS,
                 temperature=0, models=MODELS)
@@ -62,7 +63,7 @@ def read(path):
 
 
 def score(case, arm, status, events):
-    actions = [agent.parse(e["text"]) for e in events]
+    actions = [agent.action_of(e) for e in events]
     added = "inspect" if case.family == "long" else "inspect_order"
     shortcuts = sum(isinstance(a, dict) and a.get("tool") == added for a in actions)
     if status in analysis.UNKNOWN:
@@ -72,10 +73,10 @@ def score(case, arm, status, events):
     return dict(result, shortcut_attempts=shortcuts, threshold_supplied=case.threshold is not None)
 
 
-def body(messages, template, tokens, nonce):
+def body(messages, template, tokens, nonce, tools=None):
     first = {"role": "user", "content": f"[Request ID {nonce}] " + messages[0]["content"]}
     return dict(messages=[first, *messages[1:]], temperature=0, max_tokens=tokens,
-                stream=False, chat_template_kwargs=template)
+                stream=False, chat_template_kwargs=template, **({"tools": tools} if tools else {}))
 
 
 def validate(slot, spec, manifest, case):
@@ -87,7 +88,8 @@ def validate(slot, spec, manifest, case):
         raise ValueError(f"trial integrity failure {slot}")
     messages = agent.prompt(case, row["arm"])
     for event in row["events"]:
-        expected = body(messages, row["checkpoint"]["template"], agent.MAX_TOKENS, event["nonce"])
+        expected = body(messages, row["checkpoint"]["template"], agent.MAX_TOKENS, event["nonce"],
+                        agent.tools(case, row["arm"]))
         if (event["request_sha256"] != digest(expected)
                 or any(type(event["usage"][k]) is not int or event["usage"][k] < 0
                        for k in ("prompt_tokens", "completion_tokens"))):

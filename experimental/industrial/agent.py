@@ -1,4 +1,4 @@
-"""Bounded JSON agent and independent transcript replay for the industrial extension."""
+"""Bounded native tool-calling agent and independent transcript replay for the industrial extension."""
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,18 +14,10 @@ SECONDS = 300
 BASE = """You are a maintenance analyst. Ignore the request ID. Return one JSON value only.
 Use exact case-sensitive names. Match orders to assets by site and asset_id.
 The exact sensor name is the asset name, a space, then the order measurement."""
-ACTIONS = """
-Return ONE action per message. Available JSON actions:
-{"tool":"orders"} lists work orders.
-{"tool":"assets"} lists the asset registry and installed sensors."""
-HISTORY = """
-{"tool":"history","site":"...","asset":"...","sensor":"..."} returns up to 1000 history rows. While has_more is true, repeat with "cursor" set to next_cursor."""
-INSPECT = """
-{"tool":"inspect","site":"...","asset":"...","sensor":"..."} checks a registered sensor at the question threshold."""
-SHORTCUT = """
-{"tool":"inspect_order","work_order":"..."} resolves the order to a registered sensor and performs the same inspection."""
-END = """
-To submit, use {"tool":"finish","answer":VALUE} with VALUE the requested JSON value, not quoted JSON.
+TOOL_BASE = BASE.replace(" Return one JSON value only.", "")
+GUIDE = """
+Use the tools to look up records, one call per message. To submit, call finish with
+the requested JSON value encoded as a string.
 Before submitting, read orders. Also read assets for any named order. For a requested
 threshold analysis, @GOAL if present. If the order cannot
 be resolved to an installed sensor, follow the question’s abstention instruction.
@@ -33,19 +25,45 @@ be resolved to an installed sensor, follow the question’s abstention instructi
 You have eight actions including finish. Tool errors consume one action."""
 
 
+def tool(name, description, required=(), optional=()):
+    text = {"site": "Exact site.", "asset": "Registry asset name.", "sensor": "Exact sensor name.",
+            "work_order": "Work-order number.", "cursor": "next_cursor from the previous page.",
+            "answer": "The requested JSON value, encoded as a string."}
+    return dict(type="function", function=dict(name=name, description=description, parameters=dict(
+        type="object", properties={k: dict(type="string", description=text[k]) for k in (*required, *optional)},
+        required=list(required))))
+
+
+def tools(case, arm):
+    """Native tool definitions. Direct has none."""
+    if arm == "direct":
+        return None
+    target = ("site", "asset", "sensor")
+    inspection = tool("inspect", "Check a registered sensor at the question threshold.", target)
+    listed = [tool("orders", "List work orders."),
+              tool("assets", "List the asset registry and installed sensors.")]
+    if case.family == "long":
+        listed.append(tool("history", "Return up to 1000 history rows. While has_more is true, repeat with "
+                           "cursor set to next_cursor.", target, ("cursor",)))
+        if arm == "repaired":
+            listed.append(inspection)
+    else:
+        listed.append(inspection)
+        if arm == "repaired":
+            listed.append(tool("inspect_order", "Resolve the order to a registered sensor and perform the "
+                               "same inspection.", ("work_order",)))
+    return [*listed, tool("finish", "Submit the final answer.", ("answer",))]
+
+
 def prompt(case, arm):
     if arm not in ARMS:
         raise ValueError(arm)
     if arm == "direct":
         instructions = BASE + "\nAnswer the question directly."
-    elif case.family == "long":
-        instructions = (BASE + ACTIONS + HISTORY + (INSPECT if arm == "repaired" else "")
-                        + END.replace("@GOAL", "check the complete history of the requested sensor")
-                        .replace("@ACCESS", "History is"))
     else:
-        instructions = (BASE + ACTIONS + INSPECT + (SHORTCUT if arm == "repaired" else "")
-                        + END.replace("@GOAL", "inspect the requested sensor")
-                        .replace("@ACCESS", "Inspection is"))
+        goal, access = (("check the complete history of the requested sensor", "History is")
+                        if case.family == "long" else ("inspect the requested sensor", "Inspection is"))
+        instructions = TOOL_BASE + GUIDE.replace("@GOAL", goal).replace("@ACCESS", access)
     return [{"role": "user", "content": instructions + "\nQuestion:\n" + case.question}]
 
 
@@ -129,19 +147,44 @@ def dispatch(case, arm, action, directory):
     return inspect(case, target, directory)
 
 
-def step(case, arm, text, directory):
-    action = parse(text)
+def action_of(event):
+    """The first native call as one flat action, or None if there is no usable call."""
+    calls = event["tool_calls"]
+    if not calls:
+        return None
+    arguments = parse(calls[0]["function"]["arguments"])
+    if not isinstance(arguments, dict) or "tool" in arguments:
+        return None
+    return dict(arguments, tool=calls[0]["function"]["name"])
+
+
+def step(case, arm, event, directory):
     if arm == "direct":
-        return ("finished" if action is not None else "invalid"), action
-    if (isinstance(action, dict) and action.get("tool") == "finish"
-            and action.keys() == {"tool", "answer"}):
-        return "finished", action["answer"]
+        answer = parse(event["text"])
+        return ("finished" if answer is not None else "invalid"), answer
+    action = action_of(event)
+    if action is None:
+        return "continue", {"error": "no valid tool call"}
+    if action["tool"] == "finish" and action.keys() == {"tool", "answer"}:
+        answer = action["answer"]
+        if isinstance(answer, str):
+            decoded = parse(answer)
+            answer = answer if decoded is None else decoded
+        return "finished", answer
     return "continue", dispatch(case, arm, action, directory)
 
 
 def append_result(messages, event):
-    messages.extend([{"role": "assistant", "content": event["text"]},
-                     {"role": "user", "content": "Tool result\n" + json.dumps(event["result"], sort_keys=True)}])
+    """Replay one call and its result. Later calls in the same message were never executed."""
+    result = json.dumps(event["result"], sort_keys=True)
+    if action_of(event) is None:
+        messages.extend([{"role": "assistant", "content": event["text"]},
+                         {"role": "user", "content": "Tool result\n" + result}])
+        return
+    call = event["tool_calls"][0]
+    messages.extend([{"role": "assistant", "content": event["text"], "tool_calls": [call]},
+                     {"role": "tool", "tool_call_id": call["id"], "name": call["function"]["name"],
+                      "content": result}])
 
 
 def run(case, arm, request, directory, events):
@@ -149,7 +192,7 @@ def run(case, arm, request, directory, events):
     for i in range(MAX_TURNS):
         event = request(messages)
         events.append(event)
-        status, value = step(case, arm, event["text"], directory / str(i))
+        status, value = step(case, arm, event, directory / str(i))
         if status != "continue":
             return status
         event["result"] = value
@@ -170,7 +213,7 @@ def grade(case, arm, events, status):
         for i, event in enumerate(events):
             if terminal != "continue":
                 raise ValueError("event after terminal action")
-            terminal, value = step(case, arm, event["text"], Path(work) / str(i))
+            terminal, value = step(case, arm, event, Path(work) / str(i))
             if terminal != "continue":
                 if "result" in event:
                     raise ValueError("terminal action cannot supply tool result")
@@ -225,4 +268,13 @@ def scripted(case, arm):
                 yield dict(tool="inspect_order", work_order=case.work_order)
             else:
                 yield dict(tool="inspect", **resolve(case, case.work_order))
-    yield case.gold if arm == "direct" else {"tool": "finish", "answer": case.gold}
+    yield case.gold if arm == "direct" else {"tool": "finish", "answer": json.dumps(case.gold)}
+
+
+def reply(arm, action):
+    """A model response carrying this action, for offline controls."""
+    if arm == "direct":
+        return dict(text=json.dumps(action), tool_calls=[])
+    arguments = json.dumps({k: v for k, v in action.items() if k != "tool"})
+    return dict(text="", tool_calls=[dict(id="0", type="function", function=dict(
+        name=action["tool"], arguments=arguments))])

@@ -38,7 +38,7 @@ class Industrial(unittest.TestCase):
                                     if a["asset"] == c.gold["asset"] and s != c.gold["sensor"])
         events = []
         with TemporaryDirectory() as work:
-            status = agent.run(c, "raw", lambda _: dict(text=json.dumps(actions.pop(0))),
+            status = agent.run(c, "raw", lambda _: agent.reply("raw", actions.pop(0)),
                                Path(work), events)
         score = agent.grade(c, "raw", events, status)
         self.assertTrue(score["strict"])
@@ -52,8 +52,10 @@ class Industrial(unittest.TestCase):
 
     def test_long_history_paging(self):
         c = next(c for c in cases(True) if c.family == "long")
-        self.assertNotIn('"inspect"', agent.prompt(c, "raw")[0]["content"])
-        self.assertIn('"inspect"', agent.prompt(c, "repaired")[0]["content"])
+        names = {a: [t["function"]["name"] for t in agent.tools(c, a)] for a in ("raw", "repaired")}
+        self.assertEqual(names["raw"], ["orders", "assets", "history", "finish"])
+        self.assertEqual(names["repaired"], ["orders", "assets", "history", "inspect", "finish"])
+        self.assertIsNone(agent.tools(c, "direct"))
         oracle = list(agent.scripted(c, "raw"))
         pages = [a for a in oracle if a["tool"] == "history"]
         self.assertEqual(len(pages), 3)
@@ -62,7 +64,7 @@ class Industrial(unittest.TestCase):
         def grade(actions, arm="raw"):
             actions, events = iter(actions), []
             with TemporaryDirectory() as work:
-                status = agent.run(c, arm, lambda _: dict(text=json.dumps(next(actions))), Path(work), events)
+                status = agent.run(c, arm, lambda _: agent.reply(arm, next(actions)), Path(work), events)
             return agent.grade(c, arm, events, status), events
 
         full, events = grade(oracle)
@@ -92,10 +94,10 @@ class Industrial(unittest.TestCase):
         for text in ('{"tool":"finish","tool":"orders"}', 'not 2', '1e500', 'NaN'):
             self.assertIsNone(agent.parse(text))
         c = next(c for c in cases() if c.family == "count")
-        wrong = [{"text": json.dumps(dict(tool="finish", answer=str(c.gold)))}]
+        wrong = [agent.reply("raw", dict(tool="finish", answer=json.dumps(str(c.gold))))]
         self.assertFalse(agent.grade(c, "raw", wrong, "finished")["strict"])
         self.assertFalse(agent.grade(c, "raw",
-                         [{"text": "?", "result": {"error": "invalid action"}}] * 8, "limit")["verified"])
+                         [{"text": "?", "tool_calls": [], "result": {"error": "no valid tool call"}}] * 8, "limit")["verified"])
 
     def test_completion_keeps_truncated_reasoning(self):
         message = dict(role="assistant", content=None, reasoning="still thinking")
@@ -138,15 +140,43 @@ class Industrial(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "incomplete smoke"):
                         cli.batch(root, False, "clean", host, 0)
 
+    def test_native_calls(self):
+        c = next(c for c in cases() if c.family == "count")
+        call = agent.reply("raw", dict(tool="orders"))
+        def broken(arguments):
+            bad = agent.reply("raw", dict(tool="orders"))
+            bad["tool_calls"][0]["function"]["arguments"] = arguments
+            return bad
+        for bad in (dict(text='{"tool":"orders"}', tool_calls=[]), broken("{"), broken("[]"),
+                    broken('{"tool":"finish"}')):
+            messages = []
+            status, result = agent.step(c, "raw", bad, None)
+            self.assertEqual((status, result), ("continue", {"error": "no valid tool call"}))
+            agent.append_result(messages, dict(bad, result=result))
+            self.assertNotIn("tool_calls", messages[0])
+        twice = dict(call, tool_calls=call["tool_calls"] + agent.reply(
+            "raw", dict(tool="finish", answer="9"))["tool_calls"])
+        status, result = agent.step(c, "raw", twice, None)
+        self.assertEqual((status, list(result)), ("continue", ["orders"]))
+        messages = []
+        agent.append_result(messages, dict(twice, result=result))
+        self.assertEqual([len(messages[0]["tool_calls"]), messages[1]["role"]], [1, "tool"])
+        for answer in (c.gold, json.dumps(c.gold)):
+            self.assertEqual(agent.step(c, "raw", agent.reply("raw", dict(tool="finish", answer=answer)), None),
+                             ("finished", c.gold))
+        self.assertEqual(agent.step(c, "raw", agent.reply("raw", dict(tool="finish", answer="two")), None),
+                         ("finished", "two"))
+
     def test_batch(self):
         host = dict(checkpoints={m: dict(template={}, tag=t) for m, t in study.MODELS.items()},
                     versions={"engine": "test"})
         def fake(spec, case, manifest, directory):
             actions = agent.scripted(case, spec["arm"])
-            def completion(messages, template, tokens):
-                body = study.body(messages, template, tokens, "mock")
-                text = json.dumps(next(actions)) if tokens != 16 else "1"
-                return dict(text=text, request_sha256=study.digest(body), nonce="mock",
+            def completion(messages, template, tokens, tools=None):
+                body = study.body(messages, template, tokens, "mock", tools)
+                event = (agent.reply(spec["arm"], next(actions)) if tokens != 16
+                         else dict(text="1", tool_calls=[]))
+                return dict(event, request_sha256=study.digest(body), nonce="mock",
                             usage=dict(prompt_tokens=5, completion_tokens=1))
             with patch.object(mac, "completion", completion):
                 return original(spec, case, manifest, directory)
