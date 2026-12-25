@@ -140,7 +140,7 @@ The remaining ten in-process rows in `results/COMPARE.md` also lack snapshots. T
 
 ### #46–48. Scope
 
-Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287.
+Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287. The WOSR audit and industrial study bring it to 326 at 3b13160, the commit the paper cites.
 
 ## Validation of the public copies
 
