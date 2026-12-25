@@ -35,3 +35,6 @@ __pycache__/
 # Private raw reviewer runs. Reviewed exports live beside the paper.
 /results/aob-pilot-r3/
 /results/review-20261221T0010Z/
+
+# Local industrial study observations
+/results/industrial/

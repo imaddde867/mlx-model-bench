@@ -1,0 +1,45 @@
+{
+  "revision": "bcf7bbd951dcf45ceb93e49696c0d69561932ed0",
+  "mode": "recipe",
+  "series": {
+    "site": "MAIN",
+    "asset": "Chiller 6",
+    "sensor": "Chiller 6 Condenser Water Flow",
+    "sha256": "2f9216170eb8c5ffc6364e4acbd2d909235f39b63df7c941633fc7d222dca884",
+    "pages": 3,
+    "observations": 2876,
+    "start": "2020-06-01T00:00:00",
+    "end": "2020-06-30T23:45:00"
+  },
+  "result": {
+    "n_observations": 2876,
+    "n_anomalies": 298,
+    "anomalies_found": true,
+    "labels_sha256": "1dde255f9555c0c15a459fb6b62217aa2815ad19ebec3cf41672bad0493a5000",
+    "detector": "TSFM",
+    "recipe": {
+      "task": "tsfm_anomaly_detection",
+      "estimator": {
+        "sktime_class": "sktime.detection.lof.SubLOF",
+        "params": {
+          "window_size": 24,
+          "n_neighbors": 5,
+          "novelty": true
+        }
+      }
+    },
+    "run_id": "run:13e0e4329c",
+    "results_file": "anomaly_7f4c1267.json"
+  },
+  "versions": {
+    "mcp": "1.30.0",
+    "scikit-learn": "1.7.2",
+    "sktime": "1.2.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "couchdb3": "2.0.2",
+    "scipy": "1.17.0",
+    "scikit-base": "1.0.2",
+    "python": "3.12.16"
+  }
+}

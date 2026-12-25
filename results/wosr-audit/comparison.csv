@@ -1,0 +1,11 @@
+round,model,agent,scheduled,done,timeout,error,official,strict,count_observed,count_content,finish_consistent
+1,lfm2.5-8b-a1b,direct_llm,9,9,0,0,0,0,6,0,
+1,lfm2.5-8b-a1b,stirrup_no_code,9,9,0,0,3,3,6,6,6
+1,minicpm5-2b,direct_llm,9,3,0,6,0,0,2,0,
+1,minicpm5-2b,stirrup_no_code,9,2,0,7,2,2,2,2,2
+2,lfm2.5-8b-a1b,direct_llm,9,9,0,0,0,0,6,0,
+2,lfm2.5-8b-a1b,stirrup_no_code,9,9,0,0,3,3,6,6,3
+2,minicpm5-2b,direct_llm,9,4,0,5,0,0,3,0,
+2,minicpm5-2b,stirrup_no_code,9,3,3,3,3,3,3,3,3
+3,minicpm5-2b,direct_llm,9,9,0,0,0,,,,
+3,minicpm5-2b,stirrup_no_code,9,6,3,0,6,,,,

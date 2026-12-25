@@ -158,3 +158,13 @@ For conditions count each trial's `system` plus `observed.before` and `observed.
 The standard timing and task gate checks the saved hashes and current sizes. Its P0 fingerprint covers weight filenames and expected hashes. Fetching identical weights leaves it unchanged. See [gates.py](../../gates.py) and [run_bench.py](../../run_bench.py).
 
 At AssetOpsBench 7f1c092, `static_json` can reduce identifiers containing one number to that number ([scorer](https://github.com/IBM/AssetOpsBench/blob/7f1c092/src/evaluation/scorers/static_json.py), [example report](../../results/aob-pilot-r2/lfm2.5-8b-a1b/s1/reports/_aggregate.json)). Comparing passing answers directly with the scenario reference files yielded six literal matches in each of rounds 2 and 3. Every pass answered 2 for scenario 1 or 1 for scenario 2. No scenario 3 answer passed. The pinned mlx-lm 0.32.2 server defaults to ten cached sequences. Round 2 explicitly limited it to one.
+
+### Post-hoc WOSR replay, separate from the submitted endpoint
+
+[Methods, controls and reproducible comparisons](../../aob/WOSR-AUDIT.md).
+The stricter answer contract preserved all 48 available round-1/2 verdicts.
+All 11 passes had a matching terminal submission and source-consistent MAIN
+records. In round 2, nine LFM2.5 tool responses were available for scoring,
+but only three included a matching terminal submission. The scenario-3
+reference end conflicts with the projected series. Correcting it alone
+rescued no saved answer. Round 3 has only redacted records for this audit.
