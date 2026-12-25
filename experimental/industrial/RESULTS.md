@@ -225,8 +225,10 @@ With the local batch in place:
 
 ```bash
 .venv-mlxlm/bin/python -m experimental.industrial report m4-v5
+.venv-mlxlm/bin/python -m experimental.industrial.breakdown m4-v5
 ```
 
-This replays and regrades every attempt before producing the paired statistics.
-The trace counts, abstention breakdown, token figures and the calculation without the
-evidence rule came from separate one-off scripts that are not in the repository.
+The first command produces the paired statistics and attempt statuses. The second,
+[breakdown.py](breakdown.py), produces the abstention table, tool-use counts, long
+routes, token figures and the calculation without the evidence rule. It was written
+after the results were known. Both replay and regrade every attempt first.
