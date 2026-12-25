@@ -43,10 +43,10 @@ response to its reviews.}
 In round 2, two local language models each passed three of nine scheduled tool-agent runs
 on AssetOpsBench. LFM2.5 completed all nine, but repeatedly reported that a
 chiller showed no anomalies without running the requested detector. MiniCPM5
-completed three. With a fresh server per run, MiniCPM5 completed and passed six, but all three detector runs still timed out. The same round-2 score therefore leaves an engineer with two different
+completed three. With a fresh server per run, MiniCPM5 completed and passed six, but all three anomaly-check runs still timed out. The same round-2 score therefore leaves an engineer with two different
 questions: whether to trust a completed check and whether a check will finish.
 We use this pilot and a 12-checkpoint benchmark on a 16\,GB Apple M4 to examine
-which claims each measurement supports. The vendor 4-bit LFM2.5 checkpoint had the lowest response-end
+which claims each measurement supports. Among four plain 4-bit checkpoints, LFM2.5 had the lowest response-end
 latency on the long retrieval prompt and the highest on the short one. On 12
 arithmetic items, its score rose from four to twelve when a post-hoc audit
 extracted the final number. We present a worksheet for matching evidence to
@@ -128,7 +128,7 @@ trial or a printed warning.
 default, but the tokenizer library enables it unless the flag is passed, which
 produced a reasoning trace (Nemotron 4-bit: 34 instead of 27 prompt tokens).
 Another template (Spark-X2.5) enables reasoning by default. Template flags are now passed explicitly and
-checked against the prompt-token count.
+must match those of the load test, which records the prompt-token count.
 \item \textbf{Server prefix cache.} Without a per-request nonce, the HTTP
 server's prefix cache returned the first token in 0.094\,s (range
 0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
@@ -151,7 +151,7 @@ one point or more.
 
 \paragraph{Portability.} We ran the harness only on Apple silicon. The
 provenance checks and four of the five checks above do not depend on the
-platform: explicit template flags checked against the prompt-token count, the
+platform: explicit template flags matched to the load test, the
 incomplete-trial rules and balanced rater slots carry over as written, and the
 cache nonce applies to any server that reuses cached prefixes across requests,
 which includes CUDA serving engines such as vLLM and SGLang. The engine memory
@@ -163,7 +163,7 @@ record GPU clocks, temperature and memory in place of swap and unified-memory
 pressure. The ladder names claims and evidence rather than hardware; we have
 not tested it on another platform.
 
-The offline suite contains 287 tests and runs without model weights.
+The offline suite contains 326 tests and runs without model weights.
 Continuous integration regenerates the cross-model comparison table and the
 arithmetic audit totals from the committed result files and fails if either
 differs from the published version.
@@ -278,7 +278,7 @@ Each model ran three sessions with a fresh server process, counterbalanced
 order and a 900\,s limit per run: nine runs per model and agent (three
 scenarios in three sessions), 36 per round, scored by the unmodified
 AOB scorer. The protocol required the device check to hold across all three sessions:
-every tool-agent run had to finish and call a tool. It treated the three
+every tool-agent run had to end without a crash or timeout and call a tool. It treated the three
 scenarios as insufficient for an agent-reliability claim. Later amendments are dated.
 Table~\ref{tab:aob} gives the primary round.
 
@@ -346,10 +346,24 @@ The scorer can also hide errors. It reduces both \texttt{Chiller 6} and
 All six passes in each of rounds 2 and 3 were scalar counts that matched
 the reference answers exactly before normalization.
 
+A later audit found an error in the scenario-3 reference. It ends the series on
+June 26, but the last recorded value for that sensor is on June 30. The scorer
+rejects the later time, so no answer that followed the question could pass
+scenario 3, and a tool agent could pass at most six of nine runs. Correcting the
+end time alone changes no saved verdict.
+
+The tools were a second obstacle. Scenario 3 asks the agent to write the sensor
+history to a file and run a detector on it. From the AOB code, we found no tool
+in our no-code configuration that writes that file. Scenario 3 therefore appears
+infeasible in this setup, although we did not attempt it by hand. Its failures
+and timeouts do not isolate model ability.
+
 \paragraph{Invented values reported as fact.} In all three scenario-3 sessions,
 LFM2.5 used \texttt{CHILLER6} after the registry listed \texttt{Chiller 6},
-called a nonexistent tool, and skipped the time-series server. After 30 turns
-it reported 1 observation and no anomalies as a completed check. The scorer
+called \texttt{materialize\_iot}, which AOB's tool descriptions mention but no
+server provides, and never called the time-series server. After 30 turns
+it reported 1 observation and no anomalies as a completed check, instead of
+stating that the check could not be run. The scorer
 recorded a failure against 2{,}876 observations with anomalies present.
 
 The study operator rated the 12 completed tool-agent runs with the reference
@@ -392,7 +406,9 @@ The operator was also the only rater, in the blind quality round and in the
 AssetOpsBench correction ratings. The prompt sets were written by hand, and the
 replication covers a retrieval workload only. The agent pilot covers two
 checkpoints on three scenarios with nine scheduled tool-agent runs each, too
-few to estimate pass rates or to test the ladder on other workflows. Several
+few to estimate pass rates or to test the ladder on other workflows. One of the
+three scenarios had an incorrect reference and appears infeasible without code
+execution. Several
 harness checks were added after earlier results had been inspected; the
 new runs reproduced the cache effect and returned identical text for all 76
 Nemotron answers, but cannot recover historical machine load. The round-3 runs have no human
@@ -405,7 +421,7 @@ on CUDA hardware.
 
 The same round-2 score calls for different checks. For LFM2.5, verify the
 sensor report against the detector output. For MiniCPM5, check whether
-the service recovers after a timeout. Completion counts and tool traces
+the run finishes within the limit and whether the service recovers after a timeout. Completion counts and tool traces
 explain why the scores alone cannot guide deployment.
 
 \section{Acknowledgments}

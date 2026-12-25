@@ -71,6 +71,9 @@ changes in the paper, change it here in the same commit.
 | AOB LFM2.5 scenario 1 example | Site MAIN, work-order total 2, finish answer 2, strict pass | `results/aob-pilot-r2/lfm2.5-8b-a1b/s1/trajectories/stirrup_no_code_1.json` and corresponding aggregate score |
 | AOB LFM2.5 scenario 2 | answer `\boxed{1}` vs gold `1` in s1 to s3; no finish call; 30 turns | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_2.json`, `reports/_aggregate.json` |
 | AOB LFM2.5 scenario 3 | `CHILLER6` used after `iot__asset_ids` listed `Chiller 6`; `iot__materialize_iot` "is not a valid tool"; no `tsfm` call; 30 turns; answered observations 1, anomalies_found false in s1 to s3; gold 2876, true | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_3.json`, `s*/reports/_aggregate.json` (`details`) |
+| AOB scenario 3 reference end | Reference 2020-06-26T11:14:36 (a record without the flow value); last flow value 2020-06-30T23:45:00, 435 values later than the reference end; official scorer rejects the corrected answer; no saved answer passes with it | `results/wosr-audit/reference.json`; `aob/WOSR-AUDIT.md` §1; recomputed 2026-12-25 from AOB `7f1c092` `shared/iot/chiller_6.json` |
+| AOB scenario 3 feasibility | Code reading, not a manual solve: `run_recipe` needs a `dataset_path`; `iot.history` returns rows inline; with `--no-code` only MCP tools are attached; no exposed tool writes the series. `materialize_iot` is a helper in `tsfm/io/refs.py`, named in the `run_recipe` and `extract_features` docstrings. No MiniCPM5 or LFM2.5 run called a detector | AOB `7f1c092`: `src/servers/tsfm/main.py` 1059, 1557-1578; `src/servers/iot/main.py` 707; `src/agent/stirrup_agent/runner.py` 287; `aob/WOSR-AUDIT.md` §3 |
+| Template flag check | Gate compares template kwargs with the P0 row; P0 records the prompt-token count | `gates.py`, `p0_load.py` |
 | AOB device rung | LFM2.5 met, MiniCPM5 not met; agent reliability not met for both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), verdicts |
 
 ## Reviewer experiments 2026-12-21
@@ -140,7 +143,7 @@ The remaining ten in-process rows in `results/COMPARE.md` also lack snapshots. T
 
 ### #46–48. Scope
 
-Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287.
+Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287. The WOSR audit and industrial study bring it to 326 at 3b13160, the commit the paper cites.
 
 ## Validation of the public copies
 
