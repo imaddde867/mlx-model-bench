@@ -32,7 +32,7 @@ parameters over the tensors the engine actually loads.
 | **Spark-X2.5-4B** | 4.11B / 4.11B | 4-bit | `abenzerps/Spark-X2.5-4B-MLX-4bit` | 2.32 GB | 4.51 | **third-party** | mlx_lm |
 | | | OptiQ | `mlx-community/…-OptiQ-4bit` | 3.05 GB | 5.93 | mlx-community | mlx_lm + optiq |
 | | | 8-bit | `abenzerps/Spark-X2.5-4B-MLX-8bit` | 4.38 GB | 8.52 | **third-party** | mlx_lm |
-| **LFM2.5-8B-A1B** | 8.47B / ~1.3B label | 4-bit | `LiquidAI/LFM2.5-8B-A1B-MLX-4bit` | 4.85 GB | 4.58 | **vendor** | mlx_lm |
+| **LFM2.5-8B-A1B** | 8.47B / 1.5B per vendor card | 4-bit | `LiquidAI/LFM2.5-8B-A1B-MLX-4bit` | 4.85 GB | 4.58 | **vendor** | mlx_lm |
 | | | OptiQ | `mlx-community/…-OptiQ-4bit` | 5.47 GB | 5.17 | mlx-community | mlx_lm + optiq |
 | | | 8-bit | `LiquidAI/LFM2.5-8B-A1B-MLX-8bit` | 9.02 GB | 8.52 | **vendor** | mlx_lm |
 
@@ -63,7 +63,7 @@ Architecture, in the terms that change what the numbers mean:
 | Nemotron 3.5 Bolt | dense GQA, 42 layers, Gemma-4 derived | the baseline; agentic post-training | 7.46B params at 4.5 bpw is still the largest dense read here |
 | MiniCPM5-2B | dense Llama, 42 layers, 16 heads / **2 KV heads**, 131k vocab | intelligence per GB; tiny KV cache | 2 KV heads means long context is cheap — check 8k prefill against the 7.5× larger model |
 | Spark-X2.5-4B | dense, **3:1 sliding : full attention**, head_dim 256, gated attn out, 1M trained ctx | coding / tool use at 4B | sliding attention should bend prefill tps — if it doesn't, that is the finding |
-| LFM2.5-8B-A1B | **hybrid conv + attention MoE**, 18 of 24 layers conv, 32 experts top-4 | decode speed: 8.5B of weights, ~1.3B active | conv layers change prefill scaling entirely; 4.85 GB is the biggest download here |
+| LFM2.5-8B-A1B | **hybrid conv + attention MoE**, 18 of 24 layers conv, 32 experts top-4 | decode speed: 8.5B of weights, 1.5B active per vendor card | conv layers change prefill scaling entirely; 4.85 GB is the biggest download here |
 
 Each model has a plain 4-bit checkpoint and an OptiQ mixed 4/8-bit checkpoint,
 which is exactly the pairing the Nemotron report already measures. So the same
@@ -142,8 +142,8 @@ one of them means the comparison is no longer comparing models.
 6. **`bpw` and publisher in every checkpoint row**, because "4-bit" is a family,
    not a number: the spread here is 4.50–7.00 bpw and the OptiQ premium ranges
    from +13% (LFM) to +56% (Nemotron) by weight.
-7. **Active parameters stated for the MoE** (8.47B total, ~1.3B active by the
-   vendor's label; config arithmetic lands nearer 1.6B once embed, conv and dense
+7. **Active parameters stated for the MoE** (8.47B total by tensor count, 1.5B active
+   per the vendor card; result rows recorded an unsourced 1.3B; config arithmetic lands nearer 1.6B once embed, conv and dense
    layers are counted). Decode tps is measured against active work, so the label
    goes next to the number and the arithmetic is flagged as arithmetic.
 8. **Peak memory from `mx.get_peak_memory()` in-process, `ps` RSS for HTTP**, with

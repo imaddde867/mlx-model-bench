@@ -5,7 +5,7 @@ changes in the paper, change it here in the same commit.
 
 | Paper claim | Value | Source |
 |---|---|---|
-| Roster parameters | 7.46B / 2.52B / 4.11B / 8.47B (~1.3B active) | `registry.py` (`python3 registry.py`) |
+| Roster parameters | 7.46B / 2.52B / 4.11B / 8.47B by tensor count; LFM2.5 vendor label 8.3B total, 1.5B active | `registry.py` (`python3 registry.py`); LiquidAI/LFM2.5-8B-A1B model card, read 2026-12-25. The registry and result rows carry an unsourced 1.3B |
 | bpw range | 4.50 to 8.53 | `registry.py`, `results/COMPARE.md` |
 | Pins | mlx 0.32.4, mlx-lm 0.32.2 | `REPORT.md` header, every result row |
 | Provenance for all checkpoints | 12/12 sha256-verified | `results/<model>/p0/*-provenance.json`; commit `7ab614b` |
@@ -26,7 +26,7 @@ changes in the paper, change it here in the same commit.
 | Decode repeat | 86.1 [82.6-86.6] vs 70.9 [69.8-73.1] tok/s, +21.4%, labelled `loaded` | `results/COMPARE.md`, repeat table |
 | Cross-model decode, original | MiniCPM 69.0, LFM 70.9 tok/s | `results/COMPARE.md` |
 | Blind totals | LFM 91/120; others 80 to 82 | `REPORT.md` §"Blind quality round r1"; `results/blind-r1/summary.json` |
-| Slot means | 9.75 to 11.12, spread 1.37 | same |
+| Slot means | 9.75 to 11.125, spread 1.375 (summary prints 11.12 and 1.37) | same |
 | Token caps | 1,536 vs 384 | same |
 | Conditions, October | 20/20 sessions flagged; swap 2.313 to 4.077 GB; thermal "unavailable" in 20 sessions was a harness misread (fixed in 9b7eeec) | `results/replicated/m4-4bit-20261029/REVIEW.md`, `STATISTICS.md` §8; fix: `git show 9b7eeec` |
 | Conditions, December | 20/20 sessions flagged busy (other process >= 15% CPU, `sysinfo.WARN_OTHER_CPU_PCT`), mainly indexing; swap 0.0 GB and `cpu_speed_limit_pct` 100 in all 400 snapshots | 18 trial snapshots including warm-ups and two boundary snapshots per session (October also has 400, swap 2.313-4.077, limit null); caveats in each `session.json` |
@@ -36,7 +36,7 @@ changes in the paper, change it here in the same commit.
 | AssetOpsBench scope | tool-using agents, industrial asset operations and maintenance | arXiv 2506.03828 (verify before submitting) |
 | LFM long generated tokens | 290 | `REPLICATED_STUDY.md`, main table |
 | Short-prompt token counts | LFM 138 prompt / 153 generated; MiniCPM 139 / 4 | same |
-| Checkpoint identity in text | Nemotron 4-bit third-party `rapid-mlx` 4.50 bpw; MiniCPM5 vendor 4.55; LFM2.5 vendor 4.58, 8.47B total / ~1.3B active (vendor label) | `registry.py`, `results/COMPARE.md` |
+| Checkpoint identity in text | Nemotron 4-bit third-party `rapid-mlx` 4.50 bpw; MiniCPM5 vendor 4.55; LFM2.5 vendor 4.58, 8.47B total / 1.5B active (vendor card) | `registry.py`, `results/COMPARE.md` |
 | Decode-short tokens | LFM 53 prompt / 256 generated; MiniCPM 55 / 256 | `results/<model>/mlx-4bit-inproc/summary.json` |
 | Repeat ran faster while `loaded` | 86.1 vs 70.9 tok/s | `results/COMPARE.md`, repeat table |
 | Replication scope | 5 sessions per model per study, plain 4-bit only | both `plan.json` files |
@@ -48,7 +48,7 @@ changes in the paper, change it here in the same commit.
 | Ladder status column | Authors’ synthesis across 12 identity and in-process load checks, four replicated checkpoints, four blind-rated checkpoints and two pilot agents | Per-checkpoint output from `python3 evidence_card.py --all` and study-specific records below |
 | AOB scoring and reporting practice | `static_json` exact match after normalization; `llm_judge` for open-ended answers; "Record the dataset revision, configuration, and code commit" | github.com/IBM/AssetOpsBench README and `docs/static-json-evaluation.md`, read 2026-12-02 |
 | CODS execution correlation | r = -0.13 public vs hidden execution | AOB README (verbatim) and arXiv 2605.08518 abstract |
-| CODS planning correlation | r = 0.69 ("public and private" scores) | arXiv 2605.08518 abstract, confirmed by two independent searches 2026-12-02 |
+| CODS planning correlation | Spearman 0.69, n = 20; execution -0.13, n = 13, p = 0.71 | arXiv 2605.08518 §3.2 and Table 3, read 2026-12-25. Its Appendix F.4 gives 0.62 for planning without explaining the difference |
 | CODS composite-score sensitivity | "changing the scaling of one composite-score term would exchange the top two teams" | AOB README (verbatim) |
 | Checkpoint size range | 1.43 to 9.02 GB | `registry.py` |
 | LFM P3 accuracy budget | 1,024 vs 256 tokens | `registry.py` (`p3_budget_x=4`), `run_p3.py` |
@@ -72,7 +72,21 @@ changes in the paper, change it here in the same commit.
 | AOB LFM2.5 scenario 2 | answer `\boxed{1}` vs gold `1` in s1 to s3; no finish call; 30 turns | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_2.json`, `reports/_aggregate.json` |
 | AOB LFM2.5 scenario 3 | `CHILLER6` used after `iot__asset_ids` listed `Chiller 6`; `iot__materialize_iot` "is not a valid tool"; no `tsfm` call; 30 turns; answered observations 1, anomalies_found false in s1 to s3; gold 2876, true | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_3.json`, `s*/reports/_aggregate.json` (`details`) |
 | AOB scenario 3 reference end | Reference 2020-06-26T11:14:36 (a record without the flow value); last flow value 2020-06-30T23:45:00, 435 values later than the reference end; official scorer rejects the corrected answer; no saved answer passes with it | `results/wosr-audit/reference.json`; `aob/WOSR-AUDIT.md` §1; recomputed 2026-12-25 from AOB `7f1c092` `shared/iot/chiller_6.json` |
-| AOB scenario 3 feasibility | Code reading, not a manual solve: `run_recipe` needs a `dataset_path`; `iot.history` returns rows inline; with `--no-code` only MCP tools are attached; no exposed tool writes the series. `materialize_iot` is a helper in `tsfm/io/refs.py`, named in the `run_recipe` and `extract_features` docstrings. No MiniCPM5 or LFM2.5 run called a detector | AOB `7f1c092`: `src/servers/tsfm/main.py` 1059, 1557-1578; `src/servers/iot/main.py` 707; `src/agent/stirrup_agent/runner.py` 287; `aob/WOSR-AUDIT.md` §3 |
+| AOB scenario 3 feasibility | Corrects the earlier code reading, which missed this route. No tool is meant for exporting a series, but `register_feature` runs submitted Python (`src/servers/tsfm/engine/feature_runner.py` 27). A deterministic client used it to write the CSV, and `run_recipe` then analysed 2,876 values. CouchDB was an in-memory stand-in loaded from the scenario manifest. Neither model tried this. The answer would still fail on the reference end | [`aob/scenario3_route.py`](../../aob/scenario3_route.py), output [`aob/scenario3_route.json`](../../aob/scenario3_route.json); AOB `7f1c092` |
+| AOB repeated sessions | LFM2.5 turn texts, tool inputs, tool outputs and answers are identical across s1 to s3 for all six agent and scenario cells of round 2. So are the completed MiniCPM5 cells of round 3 | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/*.json`, ignoring ids and durations; round 3 from the private raw records |
+| AOB timed-out agent kept running (round 2) | Each round-2 console log of a timed-out scenario-3 run contains the 404 "generation thread died", which the server sent only after the timeout. The string is absent in round 3, where the whole process group was stopped | Private raw records `aob-pilot-r2/logs/minicpm5-2b-s*-stirrup_no_code_3.txt` and the r3 counterparts; `aob/driver.py`, commit 19fa800 |
+| AOB MiniCPM5 scenario 3 course | All six timed-out runs resolved `Chiller 6` and the sensor. `stream_extent` returned 2,876 records ending 2020-06-30T23:45:00. `history` was called twice, on either side of a context summary. No `run_recipe` call | Same private console logs; `aob/WOSR-AUDIT.md` §3 |
+| Prompt sizes 53,304 and 53,037 | Tokens newly processed by the server, excluding the cached prefix. The agent reported 78.1 to 78.2% of a 100,000-token budget before summarizing | Server and console logs of the six runs |
+| AOB LFM2.5 scenario 3 duration | 860.4, 855.8 and 882.8 s of 900 s | `wall_s` in `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/runs/stirrup_no_code_3.json` |
+| AOB protocol timing | Protocol committed 2026-12-04 15:33 UTC (ae63e76), first scored run 18:28 UTC. The branch was first pushed 2026-12-10 | `git log aob/PROTOCOL.md`; run records; repository activity log |
+| AOB smoke-test wording | "a smoke test, not a benchmark result" | AOB `7f1c092`, `benchmarks/scenario_suite/open.yaml` 10-12 |
+| AOB rating page | Showed the reference answer and an exact-match flag | `aob/rate_ui.py` 211-234 |
+| AOB condition warnings | 36/36, 36/36 and 18/18 runs in rounds 1 to 3 | `warnings` in each run record |
+| First token, short prompt | LFM2.5 0.203 s, MiniCPM5 0.226 s, Nemotron 0.286 s, Spark-X2.5 0.433 s | `results/replicated/m4-4bit-clean-20261202/REPLICATED_STUDY.md`, main table |
+| Block gaps | October 509, 127, 247 and 247 s; December 6 to 7 s | `started_utc` and `ended_utc` in each `session.json` |
+| Evidence cards | Rungs 1 and 2 met by 12/12; speed partly met by 4; nothing above. Accuracy and deployment return "not met" on every path | `python3 evidence_card.py --all`; `evidence_card.py` |
+| OptiQ engine scope | Failed on the Nemotron checkpoint only | `P0.md`; `results/{lfm2.5-8b-a1b,minicpm5-2b,spark-x2.5-4b}/optiq-4bit-http-optiq-engine/summary.json` |
+| Bits per weight | From decimal GB rounded to two places. Byte counts in the provenance files give 4.50 for MiniCPM5 4-bit (paper 4.55), 4.57 for LFM2.5 (4.58) | `registry.py`; `results/<model>/p0/*-provenance.json` |
 | Template flag check | Gate compares template kwargs with the P0 row; P0 records the prompt-token count | `gates.py`, `p0_load.py` |
 | AOB device rung | LFM2.5 met, MiniCPM5 not met; agent reliability not met for both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), verdicts |
 
@@ -113,7 +127,7 @@ Local raw directory `results/aob-pilot-r3/` contains schedule.json, iot_gate.jso
 |---|---|---|
 | Nemotron rapid-mlx third-party 4.50 bpw, cold HTTP 8341/6, seconds | 14.3888 [14.0881, 14.6016] | 16.0049 [15.9255, 16.1394] |
 | Same, warm HTTP 8333/6, seconds | 0.0937 [0.0912, 0.1035] | 0.0934 [0.0875, 0.1016] |
-| LFM2.5 vendor 4.58 bpw, 1.3B active (vendor), 53/256, tok/s | 70.9 [69.8, 73.1], later loaded 86.1 [82.6, 86.6] | 81.8 [80.9, 82.0] |
+| LFM2.5 vendor 4.58 bpw, 1.5B active (vendor card), 53/256, tok/s | 70.9 [69.8, 73.1], later loaded 86.1 [82.6, 86.6] | 81.8 [80.9, 82.0] |
 | MiniCPM5 vendor 4.55 bpw, 55/256, tok/s | 69.0 [54.7, 71.7], later loaded 71.6 [71.4, 72.1] | 67.0 [65.4, 67.4] |
 
 Cold trials had nonces and zero cached tokens. Warm trials reused 8332 after the warm-up. Six generated tokens support a first-token comparison only. The raw decode metric preserves COMPARE's definition. The spread between sessions persists. The omitted thinking flag again produced 34 prompt tokens and exhausted 24 generated tokens without passing sanity. Explicit false yielded 27/3 and answered 391. OptiQ 0.7.3 serving again failed during warm-up (11274289152 bytes requested, limit 9534832640), with zero kept trials.

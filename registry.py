@@ -356,6 +356,8 @@ MODELS: Dict[str, Model] = {
         vendor="Liquid AI",
         arch="Hybrid conv+attention MoE (24 layers: 18 conv, 6 full attention; 32 experts, top-4)",
         params_total=8.468,
+        # The vendor card states 1.5B active. The unsourced 1.3 stays because every recorded
+        # row carries it and study.py checks rows against this value; no measurement uses it.
         params_active=1.3,
         context_train=128000,
         p3_budget_x=4,      # 1024 accuracy / 1536 quality tokens: thinking must finish before the answer
@@ -409,10 +411,10 @@ MODELS: Dict[str, Model] = {
                 ),
             ),
         },
-        role="Speed row: 8.5B of weights, ~1.3B active per token. Tests whether MoE wins decode tps on M4.",
+        role="Speed row: 8.5B of weights, 1.5B active per token (vendor card). Tests whether MoE wins decode tps on M4.",
         source="https://huggingface.co/LiquidAI/LFM2.5-8B-A1B",
         notes=(
-            "params_active is the vendor's A1B label. Arithmetic from config (24 layers, "
+            "params_active is an unsourced 1.3; the vendor card states 1.5B. Arithmetic from config (24 layers, "
             "32 experts, top-4, moe_intermediate 1792) lands nearer 1.6B once embed, conv "
             "and dense layers are counted — measured decode tps is the arbiter, and the "
             "report should say which number it used. 18 of 24 layers are conv, so a long "

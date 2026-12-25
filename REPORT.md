@@ -235,8 +235,8 @@ plain-versus-OptiQ conclusion. The objective set shows perfect tool-call pass ra
 
 ## 4. Liquid AI LFM2.5-8B-A1B
 
-LFM2.5 combines 8.468B total parameters with a vendor-labelled ~1.3B active per token (the
-registry's label, not a locally counted parameter total), in a hybrid architecture with 18 of
+LFM2.5 combines 8.468B total parameters with 1.5B active per token according to the vendor card
+(result rows and the generated tables recorded 1.3B, an unsourced registry value that enters no measurement), in a hybrid architecture with 18 of
 24 convolutional layers. It has the highest 4-bit long-prompt decode median (68.8 tok/s) and
 lowest long-prompt TTFT (9.285 s for 8,510 tokenizer-specific prompt tokens). The 8-bit checkpoint
 fits in this run: its peak is 9.947 GB, the highest in the matrix but below the machine's 16 GB
