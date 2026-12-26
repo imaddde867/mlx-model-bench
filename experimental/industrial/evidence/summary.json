@@ -1,0 +1,2127 @@
+{
+ "analysis": {
+  "models": {
+   "lfm2.5-8b-a1b": {
+    "all": {
+     "arms": {
+      "direct": {
+       "durations_recorded": 84,
+       "observed_seconds": 791.5976086650044,
+       "scheduled": 84,
+       "status": {
+        "finished": 75,
+        "infrastructure": 0,
+        "interrupted": 0,
+        "invalid": 9,
+        "limit": 0,
+        "timeout": 0
+       },
+       "strict": 6,
+       "strict_per_finished": 0.08,
+       "strict_per_scheduled": 0.07142857142857142,
+       "unknown_for_sensitivity": 0
+      },
+      "raw": {
+       "durations_recorded": 84,
+       "observed_seconds": 5155.942441210009,
+       "scheduled": 84,
+       "status": {
+        "finished": 71,
+        "infrastructure": 0,
+        "interrupted": 0,
+        "invalid": 0,
+        "limit": 4,
+        "timeout": 9
+       },
+       "strict": 39,
+       "strict_per_finished": 0.5492957746478874,
+       "strict_per_scheduled": 0.4642857142857143,
+       "strict_without_evidence": 0,
+       "unknown_for_sensitivity": 9,
+       "verified": 39,
+       "verified_per_scheduled": 0.4642857142857143
+      },
+      "repaired": {
+       "durations_recorded": 84,
+       "observed_seconds": 5345.155833579014,
+       "scheduled": 84,
+       "status": {
+        "finished": 74,
+        "infrastructure": 0,
+        "interrupted": 0,
+        "invalid": 0,
+        "limit": 3,
+        "timeout": 7
+       },
+       "strict": 42,
+       "strict_per_finished": 0.5675675675675675,
+       "strict_per_scheduled": 0.5,
+       "strict_without_evidence": 0,
+       "unknown_for_sensitivity": 7,
+       "verified": 42,
+       "verified_per_scheduled": 0.5
+      }
+     },
+     "cases": 28,
+     "repaired_minus_raw": {
+      "strict": {
+       "both": 31,
+       "case_deltas": {
+        "case-1298": 0.0,
+        "case-1695": 0.0,
+        "case-1774": 0.6666666666666666,
+        "case-2005": 0.0,
+        "case-2914": 0.0,
+        "case-3057": 0.0,
+        "case-3194": 0.3333333333333333,
+        "case-3196": 0.0,
+        "case-3468": 0.0,
+        "case-3529": 0.3333333333333333,
+        "case-3879": 0.0,
+        "case-4518": 0.6666666666666666,
+        "case-4701": 0.0,
+        "case-4802": 0.0,
+        "case-5180": -0.3333333333333333,
+        "case-5973": 0.6666666666666666,
+        "case-6132": 0.0,
+        "case-6821": 0.0,
+        "case-6912": -0.3333333333333333,
+        "case-7065": 0.0,
+        "case-7304": -0.3333333333333333,
+        "case-7341": -0.3333333333333333,
+        "case-7810": -0.3333333333333333,
+        "case-8397": 0.0,
+        "case-8507": 0.0,
+        "case-8620": 0.0,
+        "case-9216": 0.0,
+        "case-9485": 0.0
+       },
+       "complete_pair_delta": 0.02702702702702703,
+       "complete_pairs": 74,
+       "delta": 0.03571428571428571,
+       "leave_one_case_out_range": [
+        0.012345679012345678,
+        0.04938271604938271
+       ],
+       "missingness_bounds": [
+        -0.07142857142857142,
+        0.11904761904761904
+       ],
+       "neither": 34,
+       "pairs": 84,
+       "raw_only": 8,
+       "repaired_only": 11
+      },
+      "verified": {
+       "both": 31,
+       "case_deltas": {
+        "case-1298": 0.0,
+        "case-1695": 0.0,
+        "case-1774": 0.6666666666666666,
+        "case-2005": 0.0,
+        "case-2914": 0.0,
+        "case-3057": 0.0,
+        "case-3194": 0.3333333333333333,
+        "case-3196": 0.0,
+        "case-3468": 0.0,
+        "case-3529": 0.3333333333333333,
+        "case-3879": 0.0,
+        "case-4518": 0.6666666666666666,
+        "case-4701": 0.0,
+        "case-4802": 0.0,
+        "case-5180": -0.3333333333333333,
+        "case-5973": 0.6666666666666666,
+        "case-6132": 0.0,
+        "case-6821": 0.0,
+        "case-6912": -0.3333333333333333,
+        "case-7065": 0.0,
+        "case-7304": -0.3333333333333333,
+        "case-7341": -0.3333333333333333,
+        "case-7810": -0.3333333333333333,
+        "case-8397": 0.0,
+        "case-8507": 0.0,
+        "case-8620": 0.0,
+        "case-9216": 0.0,
+        "case-9485": 0.0
+       },
+       "complete_pair_delta": 0.02702702702702703,
+       "complete_pairs": 74,
+       "delta": 0.03571428571428571,
+       "leave_one_case_out_range": [
+        0.012345679012345678,
+        0.04938271604938271
+       ],
+       "missingness_bounds": [
+        -0.07142857142857142,
+        0.11904761904761904
+       ],
+       "neither": 34,
+       "pairs": 84,
+       "raw_only": 8,
+       "repaired_only": 11
+      }
+     }
+    },
+    "families": {
+     "abstain": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 198.35200979098954,
+        "scheduled": 18,
+        "status": {
+         "finished": 16,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 2,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 6,
+        "strict_per_finished": 0.375,
+        "strict_per_scheduled": 0.3333333333333333,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 845.8116454179981,
+        "scheduled": 18,
+        "status": {
+         "finished": 17,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 1,
+         "timeout": 0
+        },
+        "strict": 1,
+        "strict_per_finished": 0.058823529411764705,
+        "strict_per_scheduled": 0.05555555555555555,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 1,
+        "verified_per_scheduled": 0.05555555555555555
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 886.9254878739957,
+        "scheduled": 18,
+        "status": {
+         "finished": 16,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 2,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 0,
+        "case_deltas": {
+         "case-1298": 0.0,
+         "case-2914": 0.0,
+         "case-4802": 0.0,
+         "case-6912": -0.3333333333333333,
+         "case-7065": 0.0,
+         "case-8507": 0.0
+        },
+        "complete_pair_delta": -0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": -0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.0
+        ],
+        "missingness_bounds": [
+         -0.05555555555555555,
+         -0.05555555555555555
+        ],
+        "neither": 17,
+        "pairs": 18,
+        "raw_only": 1,
+        "repaired_only": 0
+       },
+       "verified": {
+        "both": 0,
+        "case_deltas": {
+         "case-1298": 0.0,
+         "case-2914": 0.0,
+         "case-4802": 0.0,
+         "case-6912": -0.3333333333333333,
+         "case-7065": 0.0,
+         "case-8507": 0.0
+        },
+        "complete_pair_delta": -0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": -0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.0
+        ],
+        "missingness_bounds": [
+         -0.05555555555555555,
+         -0.05555555555555555
+        ],
+        "neither": 17,
+        "pairs": 18,
+        "raw_only": 1,
+        "repaired_only": 0
+       }
+      }
+     },
+     "count": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 128.83849429200927,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 376.2679829169938,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 12,
+        "strict_per_finished": 0.6666666666666666,
+        "strict_per_scheduled": 0.6666666666666666,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 12,
+        "verified_per_scheduled": 0.6666666666666666
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 384.42521187100283,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 13,
+        "strict_per_finished": 0.7222222222222222,
+        "strict_per_scheduled": 0.7222222222222222,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 13,
+        "verified_per_scheduled": 0.7222222222222222
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 9,
+        "case_deltas": {
+         "case-1774": 0.6666666666666666,
+         "case-3529": 0.3333333333333333,
+         "case-5180": -0.3333333333333333,
+         "case-6821": 0.0,
+         "case-7304": -0.3333333333333333,
+         "case-9216": 0.0
+        },
+        "complete_pair_delta": 0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": 0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.13333333333333333
+        ],
+        "missingness_bounds": [
+         0.05555555555555555,
+         0.05555555555555555
+        ],
+        "neither": 2,
+        "pairs": 18,
+        "raw_only": 3,
+        "repaired_only": 4
+       },
+       "verified": {
+        "both": 9,
+        "case_deltas": {
+         "case-1774": 0.6666666666666666,
+         "case-3529": 0.3333333333333333,
+         "case-5180": -0.3333333333333333,
+         "case-6821": 0.0,
+         "case-7304": -0.3333333333333333,
+         "case-9216": 0.0
+        },
+        "complete_pair_delta": 0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": 0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.13333333333333333
+        ],
+        "missingness_bounds": [
+         0.05555555555555555,
+         0.05555555555555555
+        ],
+        "neither": 2,
+        "pairs": 18,
+        "raw_only": 3,
+        "repaired_only": 4
+       }
+      }
+     },
+     "identity": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 149.750217832996,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "target": 0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 423.2541468740128,
+        "scheduled": 18,
+        "status": {
+         "finished": 17,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 1,
+         "timeout": 0
+        },
+        "strict": 14,
+        "strict_per_finished": 0.8235294117647058,
+        "strict_per_scheduled": 0.7777777777777778,
+        "strict_without_evidence": 0,
+        "target": 14,
+        "unknown_for_sensitivity": 0,
+        "verified": 14,
+        "verified_per_scheduled": 0.7777777777777778
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 769.2929122499991,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 13,
+        "strict_per_finished": 0.7222222222222222,
+        "strict_per_scheduled": 0.7222222222222222,
+        "strict_without_evidence": 0,
+        "target": 13,
+        "unknown_for_sensitivity": 0,
+        "verified": 13,
+        "verified_per_scheduled": 0.7222222222222222
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 12,
+        "case_deltas": {
+         "case-2005": 0.0,
+         "case-4701": 0.0,
+         "case-6132": 0.0,
+         "case-7810": -0.3333333333333333,
+         "case-8397": 0.0,
+         "case-9485": 0.0
+        },
+        "complete_pair_delta": -0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": -0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.0
+        ],
+        "missingness_bounds": [
+         -0.05555555555555555,
+         -0.05555555555555555
+        ],
+        "neither": 3,
+        "pairs": 18,
+        "raw_only": 2,
+        "repaired_only": 1
+       },
+       "target": {
+        "both": 12,
+        "case_deltas": {
+         "case-2005": 0.0,
+         "case-4701": 0.0,
+         "case-6132": 0.0,
+         "case-7810": -0.3333333333333333,
+         "case-8397": 0.0,
+         "case-9485": 0.0
+        },
+        "complete_pair_delta": -0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": -0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.0
+        ],
+        "missingness_bounds": [
+         -0.05555555555555555,
+         -0.05555555555555555
+        ],
+        "neither": 3,
+        "pairs": 18,
+        "raw_only": 2,
+        "repaired_only": 1
+       },
+       "verified": {
+        "both": 12,
+        "case_deltas": {
+         "case-2005": 0.0,
+         "case-4701": 0.0,
+         "case-6132": 0.0,
+         "case-7810": -0.3333333333333333,
+         "case-8397": 0.0,
+         "case-9485": 0.0
+        },
+        "complete_pair_delta": -0.05555555555555555,
+        "complete_pairs": 18,
+        "delta": -0.05555555555555555,
+        "leave_one_case_out_range": [
+         -0.06666666666666667,
+         0.0
+        ],
+        "missingness_bounds": [
+         -0.05555555555555555,
+         -0.05555555555555555
+        ],
+        "neither": 3,
+        "pairs": 18,
+        "raw_only": 2,
+        "repaired_only": 1
+       }
+      }
+     },
+     "long": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 12,
+        "observed_seconds": 121.7523223350072,
+        "scheduled": 12,
+        "status": {
+         "finished": 11,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 1,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "target": 0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 12,
+        "observed_seconds": 2800.2123154599976,
+        "scheduled": 12,
+        "status": {
+         "finished": 3,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 9
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "target": 3,
+        "unknown_for_sensitivity": 9,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       },
+       "repaired": {
+        "durations_recorded": 12,
+        "observed_seconds": 2645.5111360820083,
+        "scheduled": 12,
+        "status": {
+         "finished": 5,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 7
+        },
+        "strict": 1,
+        "strict_per_finished": 0.2,
+        "strict_per_scheduled": 0.08333333333333333,
+        "strict_without_evidence": 0,
+        "target": 3,
+        "unknown_for_sensitivity": 7,
+        "verified": 1,
+        "verified_per_scheduled": 0.08333333333333333
+       }
+      },
+      "cases": 4,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 0,
+        "case_deltas": {
+         "case-3057": 0.0,
+         "case-3194": 0.3333333333333333,
+         "case-3468": 0.0,
+         "case-3879": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 2,
+        "delta": 0.08333333333333333,
+        "leave_one_case_out_range": [
+         0.0,
+         0.1111111111111111
+        ],
+        "missingness_bounds": [
+         -0.6666666666666666,
+         0.6666666666666666
+        ],
+        "neither": 11,
+        "pairs": 12,
+        "raw_only": 0,
+        "repaired_only": 1
+       },
+       "target": {
+        "both": 0,
+        "case_deltas": {
+         "case-3057": 0.6666666666666666,
+         "case-3194": 0.0,
+         "case-3468": 0.0,
+         "case-3879": -0.6666666666666666
+        },
+        "complete_pair_delta": -1.0,
+        "complete_pairs": 2,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         -0.2222222222222222,
+         0.2222222222222222
+        ],
+        "missingness_bounds": [
+         -0.75,
+         0.5833333333333334
+        ],
+        "neither": 6,
+        "pairs": 12,
+        "raw_only": 3,
+        "repaired_only": 3
+       },
+       "verified": {
+        "both": 0,
+        "case_deltas": {
+         "case-3057": 0.0,
+         "case-3194": 0.3333333333333333,
+         "case-3468": 0.0,
+         "case-3879": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 2,
+        "delta": 0.08333333333333333,
+        "leave_one_case_out_range": [
+         0.0,
+         0.1111111111111111
+        ],
+        "missingness_bounds": [
+         -0.6666666666666666,
+         0.6666666666666666
+        ],
+        "neither": 11,
+        "pairs": 12,
+        "raw_only": 0,
+        "repaired_only": 1
+       }
+      }
+     },
+     "telemetry": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 192.90456441400238,
+        "scheduled": 18,
+        "status": {
+         "finished": 12,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 6,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "target": 0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 710.3963505410065,
+        "scheduled": 18,
+        "status": {
+         "finished": 16,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 2,
+         "timeout": 0
+        },
+        "strict": 12,
+        "strict_per_finished": 0.75,
+        "strict_per_scheduled": 0.6666666666666666,
+        "strict_without_evidence": 0,
+        "target": 15,
+        "unknown_for_sensitivity": 0,
+        "verified": 12,
+        "verified_per_scheduled": 0.6666666666666666
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 659.0010855020082,
+        "scheduled": 18,
+        "status": {
+         "finished": 17,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 1,
+         "timeout": 0
+        },
+        "strict": 15,
+        "strict_per_finished": 0.8823529411764706,
+        "strict_per_scheduled": 0.8333333333333334,
+        "strict_without_evidence": 0,
+        "target": 17,
+        "unknown_for_sensitivity": 0,
+        "verified": 15,
+        "verified_per_scheduled": 0.8333333333333334
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 10,
+        "case_deltas": {
+         "case-1695": 0.0,
+         "case-3196": 0.0,
+         "case-4518": 0.6666666666666666,
+         "case-5973": 0.6666666666666666,
+         "case-7341": -0.3333333333333333,
+         "case-8620": 0.0
+        },
+        "complete_pair_delta": 0.16666666666666666,
+        "complete_pairs": 18,
+        "delta": 0.16666666666666666,
+        "leave_one_case_out_range": [
+         0.06666666666666667,
+         0.26666666666666666
+        ],
+        "missingness_bounds": [
+         0.16666666666666666,
+         0.16666666666666666
+        ],
+        "neither": 1,
+        "pairs": 18,
+        "raw_only": 2,
+        "repaired_only": 5
+       },
+       "target": {
+        "both": 14,
+        "case_deltas": {
+         "case-1695": 0.0,
+         "case-3196": 0.0,
+         "case-4518": 0.3333333333333333,
+         "case-5973": 0.3333333333333333,
+         "case-7341": 0.0,
+         "case-8620": 0.0
+        },
+        "complete_pair_delta": 0.1111111111111111,
+        "complete_pairs": 18,
+        "delta": 0.1111111111111111,
+        "leave_one_case_out_range": [
+         0.06666666666666667,
+         0.13333333333333333
+        ],
+        "missingness_bounds": [
+         0.1111111111111111,
+         0.1111111111111111
+        ],
+        "neither": 0,
+        "pairs": 18,
+        "raw_only": 1,
+        "repaired_only": 3
+       },
+       "verified": {
+        "both": 10,
+        "case_deltas": {
+         "case-1695": 0.0,
+         "case-3196": 0.0,
+         "case-4518": 0.6666666666666666,
+         "case-5973": 0.6666666666666666,
+         "case-7341": -0.3333333333333333,
+         "case-8620": 0.0
+        },
+        "complete_pair_delta": 0.16666666666666666,
+        "complete_pairs": 18,
+        "delta": 0.16666666666666666,
+        "leave_one_case_out_range": [
+         0.06666666666666667,
+         0.26666666666666666
+        ],
+        "missingness_bounds": [
+         0.16666666666666666,
+         0.16666666666666666
+        ],
+        "neither": 1,
+        "pairs": 18,
+        "raw_only": 2,
+        "repaired_only": 5
+       }
+      }
+     }
+    }
+   },
+   "minicpm5-2b": {
+    "all": {
+     "arms": {
+      "direct": {
+       "durations_recorded": 84,
+       "observed_seconds": 36.257363789998635,
+       "scheduled": 84,
+       "status": {
+        "finished": 84,
+        "infrastructure": 0,
+        "interrupted": 0,
+        "invalid": 0,
+        "limit": 0,
+        "timeout": 0
+       },
+       "strict": 3,
+       "strict_per_finished": 0.03571428571428571,
+       "strict_per_scheduled": 0.03571428571428571,
+       "unknown_for_sensitivity": 0
+      },
+      "raw": {
+       "durations_recorded": 84,
+       "observed_seconds": 445.04351417001453,
+       "scheduled": 84,
+       "status": {
+        "finished": 84,
+        "infrastructure": 0,
+        "interrupted": 0,
+        "invalid": 0,
+        "limit": 0,
+        "timeout": 0
+       },
+       "strict": 18,
+       "strict_per_finished": 0.21428571428571427,
+       "strict_per_scheduled": 0.21428571428571427,
+       "strict_without_evidence": 0,
+       "unknown_for_sensitivity": 0,
+       "verified": 18,
+       "verified_per_scheduled": 0.21428571428571427
+      },
+      "repaired": {
+       "durations_recorded": 84,
+       "observed_seconds": 1376.4282932469832,
+       "scheduled": 84,
+       "status": {
+        "finished": 66,
+        "infrastructure": 0,
+        "interrupted": 0,
+        "invalid": 0,
+        "limit": 18,
+        "timeout": 0
+       },
+       "strict": 24,
+       "strict_per_finished": 0.36363636363636365,
+       "strict_per_scheduled": 0.2857142857142857,
+       "strict_without_evidence": 0,
+       "unknown_for_sensitivity": 0,
+       "verified": 24,
+       "verified_per_scheduled": 0.2857142857142857
+      }
+     },
+     "cases": 28,
+     "repaired_minus_raw": {
+      "strict": {
+       "both": 12,
+       "case_deltas": {
+        "case-1298": 0.0,
+        "case-1695": 0.0,
+        "case-1774": 0.0,
+        "case-2005": 0.0,
+        "case-2914": 0.0,
+        "case-3057": 0.0,
+        "case-3194": 0.0,
+        "case-3196": 0.0,
+        "case-3468": 0.0,
+        "case-3529": -1.0,
+        "case-3879": 0.0,
+        "case-4518": 1.0,
+        "case-4701": 0.0,
+        "case-4802": 0.0,
+        "case-5180": 0.0,
+        "case-5973": 1.0,
+        "case-6132": 0.0,
+        "case-6821": -1.0,
+        "case-6912": 0.0,
+        "case-7065": 0.0,
+        "case-7304": 0.0,
+        "case-7341": 1.0,
+        "case-7810": 0.0,
+        "case-8397": 0.0,
+        "case-8507": 0.0,
+        "case-8620": 1.0,
+        "case-9216": 0.0,
+        "case-9485": 0.0
+       },
+       "complete_pair_delta": 0.07142857142857142,
+       "complete_pairs": 84,
+       "delta": 0.07142857142857142,
+       "leave_one_case_out_range": [
+        0.037037037037037035,
+        0.1111111111111111
+       ],
+       "missingness_bounds": [
+        0.07142857142857142,
+        0.07142857142857142
+       ],
+       "neither": 54,
+       "pairs": 84,
+       "raw_only": 6,
+       "repaired_only": 12
+      },
+      "verified": {
+       "both": 12,
+       "case_deltas": {
+        "case-1298": 0.0,
+        "case-1695": 0.0,
+        "case-1774": 0.0,
+        "case-2005": 0.0,
+        "case-2914": 0.0,
+        "case-3057": 0.0,
+        "case-3194": 0.0,
+        "case-3196": 0.0,
+        "case-3468": 0.0,
+        "case-3529": -1.0,
+        "case-3879": 0.0,
+        "case-4518": 1.0,
+        "case-4701": 0.0,
+        "case-4802": 0.0,
+        "case-5180": 0.0,
+        "case-5973": 1.0,
+        "case-6132": 0.0,
+        "case-6821": -1.0,
+        "case-6912": 0.0,
+        "case-7065": 0.0,
+        "case-7304": 0.0,
+        "case-7341": 1.0,
+        "case-7810": 0.0,
+        "case-8397": 0.0,
+        "case-8507": 0.0,
+        "case-8620": 1.0,
+        "case-9216": 0.0,
+        "case-9485": 0.0
+       },
+       "complete_pair_delta": 0.07142857142857142,
+       "complete_pairs": 84,
+       "delta": 0.07142857142857142,
+       "leave_one_case_out_range": [
+        0.037037037037037035,
+        0.1111111111111111
+       ],
+       "missingness_bounds": [
+        0.07142857142857142,
+        0.07142857142857142
+       ],
+       "neither": 54,
+       "pairs": 84,
+       "raw_only": 6,
+       "repaired_only": 12
+      }
+     }
+    },
+    "families": {
+     "abstain": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 8.95783016797941,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 3,
+        "strict_per_finished": 0.16666666666666666,
+        "strict_per_scheduled": 0.16666666666666666,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 98.22268666900709,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 124.64692208199631,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 0,
+        "case_deltas": {
+         "case-1298": 0.0,
+         "case-2914": 0.0,
+         "case-4802": 0.0,
+         "case-6912": 0.0,
+         "case-7065": 0.0,
+         "case-8507": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 18,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 18,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 0
+       },
+       "verified": {
+        "both": 0,
+        "case_deltas": {
+         "case-1298": 0.0,
+         "case-2914": 0.0,
+         "case-4802": 0.0,
+         "case-6912": 0.0,
+         "case-7065": 0.0,
+         "case-8507": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 18,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 18,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 0
+       }
+      }
+     },
+     "count": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 4.988985083011357,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 77.6709917069893,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 6,
+        "strict_per_finished": 0.3333333333333333,
+        "strict_per_scheduled": 0.3333333333333333,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 6,
+        "verified_per_scheduled": 0.3333333333333333
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 277.7503551260015,
+        "scheduled": 18,
+        "status": {
+         "finished": 0,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 18,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": null,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "unknown_for_sensitivity": 0,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 0,
+        "case_deltas": {
+         "case-1774": 0.0,
+         "case-3529": -1.0,
+         "case-5180": 0.0,
+         "case-6821": -1.0,
+         "case-7304": 0.0,
+         "case-9216": 0.0
+        },
+        "complete_pair_delta": -0.3333333333333333,
+        "complete_pairs": 18,
+        "delta": -0.3333333333333333,
+        "leave_one_case_out_range": [
+         -0.4,
+         -0.2
+        ],
+        "missingness_bounds": [
+         -0.3333333333333333,
+         -0.3333333333333333
+        ],
+        "neither": 12,
+        "pairs": 18,
+        "raw_only": 6,
+        "repaired_only": 0
+       },
+       "verified": {
+        "both": 0,
+        "case_deltas": {
+         "case-1774": 0.0,
+         "case-3529": -1.0,
+         "case-5180": 0.0,
+         "case-6821": -1.0,
+         "case-7304": 0.0,
+         "case-9216": 0.0
+        },
+        "complete_pair_delta": -0.3333333333333333,
+        "complete_pairs": 18,
+        "delta": -0.3333333333333333,
+        "leave_one_case_out_range": [
+         -0.4,
+         -0.2
+        ],
+        "missingness_bounds": [
+         -0.3333333333333333,
+         -0.3333333333333333
+        ],
+        "neither": 12,
+        "pairs": 18,
+        "raw_only": 6,
+        "repaired_only": 0
+       }
+      }
+     },
+     "identity": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 8.58414095700573,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "target": 0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 80.19454308401691,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 9,
+        "strict_per_finished": 0.5,
+        "strict_per_scheduled": 0.5,
+        "strict_without_evidence": 0,
+        "target": 9,
+        "unknown_for_sensitivity": 0,
+        "verified": 9,
+        "verified_per_scheduled": 0.5
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 107.55947679100063,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 9,
+        "strict_per_finished": 0.5,
+        "strict_per_scheduled": 0.5,
+        "strict_without_evidence": 0,
+        "target": 9,
+        "unknown_for_sensitivity": 0,
+        "verified": 9,
+        "verified_per_scheduled": 0.5
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 9,
+        "case_deltas": {
+         "case-2005": 0.0,
+         "case-4701": 0.0,
+         "case-6132": 0.0,
+         "case-7810": 0.0,
+         "case-8397": 0.0,
+         "case-9485": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 18,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 9,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 0
+       },
+       "target": {
+        "both": 9,
+        "case_deltas": {
+         "case-2005": 0.0,
+         "case-4701": 0.0,
+         "case-6132": 0.0,
+         "case-7810": 0.0,
+         "case-8397": 0.0,
+         "case-9485": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 18,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 9,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 0
+       },
+       "verified": {
+        "both": 9,
+        "case_deltas": {
+         "case-2005": 0.0,
+         "case-4701": 0.0,
+         "case-6132": 0.0,
+         "case-7810": 0.0,
+         "case-8397": 0.0,
+         "case-9485": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 18,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 9,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 0
+       }
+      }
+     },
+     "long": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 12,
+        "observed_seconds": 5.267265081994992,
+        "scheduled": 12,
+        "status": {
+         "finished": 12,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "target": 0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 12,
+        "observed_seconds": 69.4274302929989,
+        "scheduled": 12,
+        "status": {
+         "finished": 12,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "target": 6,
+        "unknown_for_sensitivity": 0,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       },
+       "repaired": {
+        "durations_recorded": 12,
+        "observed_seconds": 751.749143707988,
+        "scheduled": 12,
+        "status": {
+         "finished": 12,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "strict_without_evidence": 0,
+        "target": 4,
+        "unknown_for_sensitivity": 0,
+        "verified": 0,
+        "verified_per_scheduled": 0.0
+       }
+      },
+      "cases": 4,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 0,
+        "case_deltas": {
+         "case-3057": 0.0,
+         "case-3194": 0.0,
+         "case-3468": 0.0,
+         "case-3879": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 12,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 12,
+        "pairs": 12,
+        "raw_only": 0,
+        "repaired_only": 0
+       },
+       "target": {
+        "both": 3,
+        "case_deltas": {
+         "case-3057": -1.0,
+         "case-3194": 0.0,
+         "case-3468": 0.0,
+         "case-3879": 0.3333333333333333
+        },
+        "complete_pair_delta": -0.16666666666666666,
+        "complete_pairs": 12,
+        "delta": -0.16666666666666666,
+        "leave_one_case_out_range": [
+         -0.3333333333333333,
+         0.1111111111111111
+        ],
+        "missingness_bounds": [
+         -0.16666666666666666,
+         -0.16666666666666666
+        ],
+        "neither": 5,
+        "pairs": 12,
+        "raw_only": 3,
+        "repaired_only": 1
+       },
+       "verified": {
+        "both": 0,
+        "case_deltas": {
+         "case-3057": 0.0,
+         "case-3194": 0.0,
+         "case-3468": 0.0,
+         "case-3879": 0.0
+        },
+        "complete_pair_delta": 0.0,
+        "complete_pairs": 12,
+        "delta": 0.0,
+        "leave_one_case_out_range": [
+         0.0,
+         0.0
+        ],
+        "missingness_bounds": [
+         0.0,
+         0.0
+        ],
+        "neither": 12,
+        "pairs": 12,
+        "raw_only": 0,
+        "repaired_only": 0
+       }
+      }
+     },
+     "telemetry": {
+      "arms": {
+       "direct": {
+        "durations_recorded": 18,
+        "observed_seconds": 8.459142500007147,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 0,
+        "strict_per_finished": 0.0,
+        "strict_per_scheduled": 0.0,
+        "target": 0,
+        "unknown_for_sensitivity": 0
+       },
+       "raw": {
+        "durations_recorded": 18,
+        "observed_seconds": 119.52786241700232,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 3,
+        "strict_per_finished": 0.16666666666666666,
+        "strict_per_scheduled": 0.16666666666666666,
+        "strict_without_evidence": 0,
+        "target": 11,
+        "unknown_for_sensitivity": 0,
+        "verified": 3,
+        "verified_per_scheduled": 0.16666666666666666
+       },
+       "repaired": {
+        "durations_recorded": 18,
+        "observed_seconds": 114.7223955399968,
+        "scheduled": 18,
+        "status": {
+         "finished": 18,
+         "infrastructure": 0,
+         "interrupted": 0,
+         "invalid": 0,
+         "limit": 0,
+         "timeout": 0
+        },
+        "strict": 15,
+        "strict_per_finished": 0.8333333333333334,
+        "strict_per_scheduled": 0.8333333333333334,
+        "strict_without_evidence": 0,
+        "target": 15,
+        "unknown_for_sensitivity": 0,
+        "verified": 15,
+        "verified_per_scheduled": 0.8333333333333334
+       }
+      },
+      "cases": 6,
+      "repaired_minus_raw": {
+       "strict": {
+        "both": 3,
+        "case_deltas": {
+         "case-1695": 0.0,
+         "case-3196": 0.0,
+         "case-4518": 1.0,
+         "case-5973": 1.0,
+         "case-7341": 1.0,
+         "case-8620": 1.0
+        },
+        "complete_pair_delta": 0.6666666666666666,
+        "complete_pairs": 18,
+        "delta": 0.6666666666666666,
+        "leave_one_case_out_range": [
+         0.6,
+         0.8
+        ],
+        "missingness_bounds": [
+         0.6666666666666666,
+         0.6666666666666666
+        ],
+        "neither": 3,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 12
+       },
+       "target": {
+        "both": 11,
+        "case_deltas": {
+         "case-1695": 0.0,
+         "case-3196": 0.0,
+         "case-4518": 0.0,
+         "case-5973": 1.0,
+         "case-7341": 0.0,
+         "case-8620": 0.3333333333333333
+        },
+        "complete_pair_delta": 0.2222222222222222,
+        "complete_pairs": 18,
+        "delta": 0.2222222222222222,
+        "leave_one_case_out_range": [
+         0.06666666666666667,
+         0.26666666666666666
+        ],
+        "missingness_bounds": [
+         0.2222222222222222,
+         0.2222222222222222
+        ],
+        "neither": 3,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 4
+       },
+       "verified": {
+        "both": 3,
+        "case_deltas": {
+         "case-1695": 0.0,
+         "case-3196": 0.0,
+         "case-4518": 1.0,
+         "case-5973": 1.0,
+         "case-7341": 1.0,
+         "case-8620": 1.0
+        },
+        "complete_pair_delta": 0.6666666666666666,
+        "complete_pairs": 18,
+        "delta": 0.6666666666666666,
+        "leave_one_case_out_range": [
+         0.6,
+         0.8
+        ],
+        "missingness_bounds": [
+         0.6666666666666666,
+         0.6666666666666666
+        ],
+        "neither": 3,
+        "pairs": 18,
+        "raw_only": 0,
+        "repaired_only": 12
+       }
+      }
+     }
+    }
+   }
+  },
+  "repeats": 3
+ },
+ "breakdown": {
+  "max_swap_gb": 0.001,
+  "models": {
+   "lfm2.5-8b-a1b": {
+    "abstain": {
+     "raw, identity only": {
+      "correct": 1,
+      "inspected some sensor": 0,
+      "limit": 1,
+      "named a target": 6,
+      "right reason, extra fields": 1
+     },
+     "raw, threshold": {
+      "inspected some sensor": 5,
+      "named a target": 7,
+      "right reason, extra fields": 2
+     },
+     "repaired, identity only": {
+      "inspected some sensor": 0,
+      "named a target": 7,
+      "right reason, extra fields": 2
+     },
+     "repaired, threshold": {
+      "inspected some sensor": 9,
+      "limit": 2,
+      "named a target": 7
+     }
+    },
+    "abstained_in_text": {
+     "attempts": 6,
+     "outcomes": {
+      "limit": 3,
+      "named a target": 2,
+      "right reason, extra fields": 1
+     }
+    },
+    "cases_with_one_verdict": {
+     "raw": [
+      20,
+      28
+     ],
+     "repaired": [
+      20,
+      28
+     ]
+    },
+    "count_attempts_trying_inspection": {
+     "raw": 0,
+     "repaired": 0
+    },
+    "count_calls": {
+     "raw": {
+      "assets": 1,
+      "finish": 18,
+      "none": 2,
+      "orders": 18
+     },
+     "repaired": {
+      "finish": 18,
+      "none": 5,
+      "orders": 18
+     }
+    },
+    "direct_abstain_reasons": {
+     "asset": 13
+    },
+    "long_max_prompt_tokens": 79239,
+    "long_successful_routes": {
+     "raw": {
+      "history": 9,
+      "none": 3
+     },
+     "repaired": {
+      "history": 9,
+      "inspect": 3
+     }
+    },
+    "responses_at_token_cap": [
+     29,
+     736
+    ],
+    "telemetry_code_as_name": {
+     "raw": {
+      "attempts": 1,
+      "verified": 0
+     },
+     "repaired": {
+      "attempts": 1,
+      "verified": 0
+     }
+    },
+    "telemetry_passes_needing_shortcut_rule": 6,
+    "telemetry_shortcut_attempts": {
+     "attempts": 11,
+     "verified": 8
+    },
+    "telemetry_unverified_empty_claims": {
+     "raw": 2,
+     "repaired": 0
+    },
+    "telemetry_without_shortcut_rule": {
+     "delta": -0.16666666666666666,
+     "leave_one_case_out_range": [
+      -0.2,
+      -0.13333333333333336
+     ]
+    },
+    "tokens": {
+     "abstain": {
+      "direct": {
+       "generated_max": 1971,
+       "generated_median": 772.0,
+       "prompt_range": [
+        156,
+        220
+       ]
+      },
+      "raw": {
+       "generated_max": 2048,
+       "generated_median": 716.0,
+       "prompt_range": [
+        573,
+        1185
+       ]
+      },
+      "repaired": {
+       "generated_max": 2048,
+       "generated_median": 567,
+       "prompt_range": [
+        645,
+        1552
+       ]
+      }
+     },
+     "count": {
+      "direct": {
+       "generated_max": 902,
+       "generated_median": 563.0,
+       "prompt_range": [
+        106,
+        113
+       ]
+      },
+      "raw": {
+       "generated_max": 2048,
+       "generated_median": 632,
+       "prompt_range": [
+        454,
+        1117
+       ]
+      },
+      "repaired": {
+       "generated_max": 1883,
+       "generated_median": 624,
+       "prompt_range": [
+        527,
+        1000
+       ]
+      }
+     },
+     "identity": {
+      "direct": {
+       "generated_max": 983,
+       "generated_median": 620.0,
+       "prompt_range": [
+        157,
+        161
+       ]
+      },
+      "raw": {
+       "generated_max": 1368,
+       "generated_median": 411,
+       "prompt_range": [
+        573,
+        1082
+       ]
+      },
+      "repaired": {
+       "generated_max": 2048,
+       "generated_median": 648.0,
+       "prompt_range": [
+        645,
+        1069
+       ]
+      }
+     },
+     "long": {
+      "direct": {
+       "generated_max": 1721,
+       "generated_median": 722.5,
+       "prompt_range": [
+        217,
+        222
+       ]
+      },
+      "raw": {
+       "generated_max": 2048,
+       "generated_median": 739.5,
+       "prompt_range": [
+        754,
+        75157
+       ]
+      },
+      "repaired": {
+       "generated_max": 2048,
+       "generated_median": 629,
+       "prompt_range": [
+        860,
+        79239
+       ]
+      }
+     },
+     "telemetry": {
+      "direct": {
+       "generated_max": 2048,
+       "generated_median": 764.0,
+       "prompt_range": [
+        216,
+        220
+       ]
+      },
+      "raw": {
+       "generated_max": 2035,
+       "generated_median": 613.0,
+       "prompt_range": [
+        713,
+        1688
+       ]
+      },
+      "repaired": {
+       "generated_max": 2048,
+       "generated_median": 637,
+       "prompt_range": [
+        786,
+        1536
+       ]
+      }
+     }
+    }
+   },
+   "minicpm5-2b": {
+    "abstain": {
+     "raw, identity only": {
+      "inspected some sensor": 0,
+      "named a target": 9
+     },
+     "raw, threshold": {
+      "inspected some sensor": 1,
+      "named a target": 9
+     },
+     "repaired, identity only": {
+      "inspected some sensor": 0,
+      "named a target": 9
+     },
+     "repaired, threshold": {
+      "inspected some sensor": 0,
+      "named a target": 6,
+      "wrong reason": 3
+     }
+    },
+    "abstained_in_text": {
+     "attempts": 0,
+     "outcomes": {}
+    },
+    "cases_with_one_verdict": {
+     "raw": [
+      28,
+      28
+     ],
+     "repaired": [
+      28,
+      28
+     ]
+    },
+    "count_attempts_trying_inspection": {
+     "raw": 8,
+     "repaired": 18
+    },
+    "count_calls": {
+     "raw": {
+      "assets": 18,
+      "finish": 18,
+      "inspect": 8,
+      "orders": 18
+     },
+     "repaired": {
+      "assets": 18,
+      "inspect": 108,
+      "orders": 18
+     }
+    },
+    "direct_abstain_reasons": {
+     "asset": 10
+    },
+    "long_max_prompt_tokens": 37592,
+    "long_successful_routes": {
+     "raw": {
+      "none": 12
+     },
+     "repaired": {
+      "history+inspect": 3,
+      "none": 9
+     }
+    },
+    "responses_at_token_cap": [
+     0,
+     906
+    ],
+    "telemetry_code_as_name": {
+     "raw": {
+      "attempts": 15,
+      "verified": 0
+     },
+     "repaired": {
+      "attempts": 3,
+      "verified": 0
+     }
+    },
+    "telemetry_passes_needing_shortcut_rule": 0,
+    "telemetry_shortcut_attempts": {
+     "attempts": 15,
+     "verified": 15
+    },
+    "telemetry_unverified_empty_claims": {
+     "raw": 14,
+     "repaired": 0
+    },
+    "telemetry_without_shortcut_rule": {
+     "delta": 0.6666666666666666,
+     "leave_one_case_out_range": [
+      0.6,
+      0.8
+     ]
+    },
+    "tokens": {
+     "abstain": {
+      "direct": {
+       "generated_max": 35,
+       "generated_median": 8.0,
+       "prompt_range": [
+        162,
+        220
+       ]
+      },
+      "raw": {
+       "generated_max": 93,
+       "generated_median": 37.0,
+       "prompt_range": [
+        718,
+        1343
+       ]
+      },
+      "repaired": {
+       "generated_max": 69,
+       "generated_median": 18,
+       "prompt_range": [
+        790,
+        1510
+       ]
+      }
+     },
+     "count": {
+      "direct": {
+       "generated_max": 7,
+       "generated_median": 6.5,
+       "prompt_range": [
+        110,
+        120
+       ]
+      },
+      "raw": {
+       "generated_max": 43,
+       "generated_median": 7.0,
+       "prompt_range": [
+        596,
+        1434
+       ]
+      },
+      "repaired": {
+       "generated_max": 43,
+       "generated_median": 42.0,
+       "prompt_range": [
+        669,
+        1776
+       ]
+      }
+     },
+     "identity": {
+      "direct": {
+       "generated_max": 19,
+       "generated_median": 17.0,
+       "prompt_range": [
+        161,
+        167
+       ]
+      },
+      "raw": {
+       "generated_max": 40,
+       "generated_median": 22.5,
+       "prompt_range": [
+        718,
+        1048
+       ]
+      },
+      "repaired": {
+       "generated_max": 40,
+       "generated_median": 18,
+       "prompt_range": [
+        791,
+        1223
+       ]
+      }
+     },
+     "long": {
+      "direct": {
+       "generated_max": 8,
+       "generated_median": 8.0,
+       "prompt_range": [
+        217,
+        222
+       ]
+      },
+      "raw": {
+       "generated_max": 70,
+       "generated_median": 38,
+       "prompt_range": [
+        895,
+        1284
+       ]
+      },
+      "repaired": {
+       "generated_max": 93,
+       "generated_median": 38.0,
+       "prompt_range": [
+        1003,
+        37592
+       ]
+      }
+     },
+     "telemetry": {
+      "direct": {
+       "generated_max": 45,
+       "generated_median": 8.0,
+       "prompt_range": [
+        216,
+        221
+       ]
+      },
+      "raw": {
+       "generated_max": 91,
+       "generated_median": 38,
+       "prompt_range": [
+        853,
+        1466
+       ]
+      },
+      "repaired": {
+       "generated_max": 94,
+       "generated_median": 18.0,
+       "prompt_range": [
+        927,
+        1541
+       ]
+      }
+     }
+    }
+   }
+  },
+  "warnings": 80
+ }
+}

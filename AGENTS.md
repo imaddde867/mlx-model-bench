@@ -131,6 +131,7 @@ Per model, read from `chat_template.jinja` at the pinned repo; recorded in
 - [x] P4 harness — 20 simulated agent tasks and offline tests. One unvalidated MiniCPM5-2B `mlx-4bit` pilot run (`results/p4-round1/`, status `pilot_unvalidated`). **No validated P4 scores yet.**
 - [x] R5 — replicated M4 4-bit study published with condition caveats (`results/replicated/m4-4bit-20261029/REPLICATED_STUDY.md`); evidence-backed model choices in `README.md` §"Which model should I try?".
 - [ ] LFM3 isolated comparison (`experimental/lfm3/`, `.venv-lfm3`) — prepared only: protocol, registry entries, `study.py`, tests, plan and P0 preflight exist. The timed batch was terminated (SIGTERM) on 2026-10-29 with no session results recorded; the study refuses in-place reruns, so a rerun needs a new output directory.
+- [x] Industrial study m4-v5 — 504 attempts, redacted per-attempt records in `experimental/industrial/evidence/`, checked offline by `python3 -m experimental.industrial.dataset verify` and an independent grader. Results in `experimental/industrial/RESULTS.md`; raw records stay local.
 - [x] Housekeeping 2026-11-07 — 256 offline tests pass; `readiness.py` reports BLOCKED, as expected for the existing matrix (output collisions with published rows, `optiq-4bit` and `8bit` tiers not downloaded, host drift macOS 27.0.1 → 27.2 and Python 3.12.10 → 3.12.13); `mlx-optiq` is not installed in the current venv. Do not treat BLOCKED as a regression.
 
 ## Known traps
