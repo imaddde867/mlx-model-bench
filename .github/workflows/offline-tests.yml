@@ -19,6 +19,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Verify committed numerical audit
         run: python audit_p3_numeric.py --check
+      - name: Verify preprint claims against committed records
+        run: PYTHONPATH=. python paper/arxiv/check_preprint.py
       - name: Verify generated comparison is current
         run: |
           python compare.py --out /tmp/mlx-model-compare.md

@@ -1,14 +1,15 @@
 # Results: does an order-based sensor lookup improve verified task completion?
 
 **Draft.** Batch m4-v5, run on 2026-12-25 at frozen commit `52ec1b4`, following
-[protocol version 5](PROTOCOL.md). Raw records are kept locally and are not published.
+[protocol version 5](PROTOCOL.md). Raw records are kept locally. A redacted record of every
+attempt is in [evidence/](evidence/README.md).
 
 ## Summary
 
 Offering a lookup by work-order number raised verified telemetry success for
 MiniCPM5-2B from 3 to 15 of 18 attempts. For LFM2.5-8B-A1B it rose from 12 to 15,
-but that gain depends on an evidence rule set before measurement and reverses
-without it. In the same repaired arm, MiniCPM5-2B's verified count answers fell
+but that gain depends on an evidence rule and reverses without it. The rule was added
+before measurement, after a smoke test showed LFM2.5-8B-A1B using the shortcut alone. In the same repaired arm, MiniCPM5-2B's verified count answers fell
 from 6 to 0 of 18.
 
 These are descriptive results on six fixed synthetic cases per family (four in the
@@ -36,6 +37,10 @@ family, repaired instead adds inspection by exact name to history paging.
 - All 504 scheduled attempts are present. The report command replays every tool result
   and grade for the 488 attempts that did not time out. It checks less for the 16
   timeouts, so their 93 tool results were replayed separately, with no mismatches.
+- A second grader, written from the protocol by a separate Claude agent that saw neither
+  the first grader, the answer key nor any grade, agrees on all 504 attempts
+  ([reference_grader.py](reference_grader.py)). It checks how the rules were applied, not
+  whether they are the right rules.
 - There were no infrastructure failures or interruptions.
 - Every snapshot showed AC power, with at most 0.001 GB of swap in use.
 - The batch was declared clean. 80 attempts had a background-process warning in a
@@ -73,7 +78,8 @@ Verified passes out of three repeats, raw → repaired:
 The estimate covers offering the shortcut, whether or not the model used it.
 
 - **MiniCPM5-2B** used it in 15 of 18 repaired attempts, and all 15 passed. The three
-  failures, all on case 1695, never used it. They made the naming error described below.
+  failures, all on case 1695, never used it. They made the naming error described below, then
+  inspected the neighboring asset, Fan 4, and submitted its data for the order.
 - **LFM2.5-8B-A1B** used it in 11 of 18 attempts, and 8 passed. Its other 7 passes
   used ordinary inspection.
 
@@ -98,7 +104,15 @@ shortcut avoids this step.
 
 In 14 of its 15 failed raw attempts, MiniCPM5-2B then submitted zero observations and
 zero anomalies. It reported no anomalies for a sensor it had never managed to read.
-LFM2.5-8B-A1B did this in 2 raw attempts. Neither model did so in the repaired arm.
+LFM2.5-8B-A1B did this in 2 raw attempts, without trying to inspect anything.
+
+No repaired telemetry attempt reported zero observations, but unsupported reports did
+not disappear. Two repaired LFM2.5-8B-A1B attempts submitted zero anomalies after the
+tool had returned 1 (case 7341) and 3 (case 8620). MiniCPM5-2B also submitted zero
+observations and zero anomalies outside this family: 12 of 12 raw and 9 of 12 repaired
+long attempts, and 8 of 9 raw and 6 of 9 repaired threshold questions that called for
+abstention. LFM2.5-8B-A1B did so in 3 raw and 1 repaired long attempts and in 3 raw
+abstention attempts.
 
 LFM2.5-8B-A1B used a maintenance code in 1 of 18 raw attempts. Its failures varied:
 skipping inspection, inspecting or submitting the wrong asset, or not making
@@ -137,7 +151,10 @@ interventions and cannot be attributed to either.
 orders and assets, then made six calls to the ordinary inspection tool, which is not
 supported for count questions. None called the shortcut. In the raw arm, 8 of 18
 attempts tried inspection, but all 18 went on to submit an answer. The harm follows
-the changed interface, not use of the new tool.
+the changed interface, not use of the new tool. These are missing answers under an
+eight-action limit, not wrong counts. A larger limit was not tested. The tool offers
+inspection on count questions although it can never succeed there, and its error,
+"unsupported action", does not say why.
 
 ### Correct asset and sensor
 
@@ -213,13 +230,19 @@ submitted a valid answer, so its denominators differ between arms.
 
 ### Long series
 
-This batch cannot show whether a file route helps with long series.
+This batch cannot show whether a file route helps with long series. No attempt by either
+model requested a second history page, although every series needs at least two. Reading
+a complete series in context was therefore never observed.
 
 - **LFM2.5-8B-A1B** timed out in 9 of 12 raw and 7 of 12 repaired attempts. The
   missingness bounds run from −66.7 to +66.7 points. Only two pairs are complete, and
   neither has a pass, so the complete-pair difference is 0.0.
   With both routes available, it paged in 9 attempts and inspected in 3. Paging
-  prompts reached about 79,000 tokens. The single pass used inspection.
+  prompts reached about 79,000 tokens, because some attempts fetched the first page twice. The single pass used inspection.
+  All 16 timeouts came after a history page was in the prompt, and the server logs show no
+  errors. The server reported no cached tokens in any of this model's 736 responses, so
+  each turn processed the whole prompt again. The request ID at the start of every
+  prompt may contribute. The timeouts therefore partly reflect this harness.
 - **MiniCPM5-2B** never timed out. It tried both routes in all 12 repaired attempts,
   but its calls succeeded in only 3. Two of those checked the wrong sensor, and the
   third submitted a wrong start time.
@@ -277,7 +300,9 @@ invalid direct outputs of 84: 6 telemetry, 2 abstain and 1 long.
 
 All three repeats got the same verdict in every MiniCPM5-2B case, in both tool arms.
 For LFM2.5-8B-A1B this held in 20 of 28 cases per arm. Repeats measure stability
-within a case. They do not add independent cases.
+within a case. They do not add independent cases. They differ only in request ID and
+schedule position. For MiniCPM5-2B, 3 to 15 of 18 telemetry attempts therefore means 1 to
+5 of six cases, and 6 to 0 count attempts means 2 to 0 cases.
 
 LFM2.5-8B-A1B hit the token cap in 29 of 736 responses. MiniCPM5-2B never did.
 
@@ -302,7 +327,7 @@ Counts use each model's own tokenizer and must not be compared between models.
 
 - On these six telemetry cases, offering the shortcut greatly improved verified
   success for MiniCPM5-2B. The direction holds when any one case is left out.
-- The same change removed all of MiniCPM5-2B's correct count answers. An added tool
+- The same change removed all of MiniCPM5-2B's correct count answers, which came from two cases. An added tool
   should be tested on tasks that do not need it.
 
 It does not support a general benefit across models, a ranking of the two models, or
@@ -316,13 +341,21 @@ any claim about real plants or a live AssetOpsBench system.
   study cases were not run before then.
 - Questions ask the model to return JSON, while the tool arms must submit through
   finish. In 8 failed LFM2.5-8B-A1B attempts the exact correct answer appeared only as
-  message text: 3 raw and 3 repaired in abstain, 1 raw and 1 repaired in telemetry.
+  message text: 3 raw and 3 repaired in abstain, 1 raw and 1 repaired in telemetry. In
+  two more (count, 1 raw and 1 repaired) the right number appeared in text before a
+  different one was submitted.
 - The comparison is between whole interfaces. The extra tool also changes the prompt.
 - The detector is a simple threshold on synthetic records. The live CouchDB route was
   never tested.
 - Two small 4-bit checkpoints were tested on one machine.
 
 ## Reproducing the figures
+
+Anyone can recompute every table from the redacted records:
+
+```bash
+python3 -m experimental.industrial.dataset verify
+```
 
 With the local batch in place:
 

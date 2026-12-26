@@ -1,0 +1,783 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,array,microtype,xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors={blue!55!black},pdfusetitle]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\title{What Can One Benchmark Support?\\
+\large Evidence Gates for Deploying Local Language Models on 16 GB of Unified Memory}
+\author{Imad Eddine El Mouss}
+\date{\small Independent researcher, Turku, Finland\\[5pt]Extended preprint, December 2026}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+A tool that simplifies one maintenance task can interfere with another
+even when the agent never calls it on the second task. We examine what
+a benchmark of 12 quantized checkpoints on a 16\,GB Apple M4 can
+tell us about tool use. The fastest checkpoint by time to first token
+on a short prompt was slowest to finish its response. In an AssetOpsBench pilot, two agents each passed
+three of nine attempts across three scenarios in the primary round. A cleanup fault
+left requests running after timeouts, and the sensor task had a faulty
+reference. Our configuration also removed the intended data export route. A stricter scorer rejected
+12 constructed violations that the historical scorer accepted, yet changed
+none of 48 saved verdicts. We then tested an additional sensor lookup by
+work-order number in 504 attempts across 28 fixed synthetic cases.
+Across six telemetry cases repeated three times, MiniCPM5 rose from 3 to
+15 verified successes in 18 attempts. On six counting cases its successes
+fell from 6 to 0 in 18. The agent never invoked the added tool on counts. Its verdicts were
+identical across repeats, so these changes come from four telemetry cases
+and two counting cases. LFM2.5 rose from 12 to 15 verified telemetry successes when the lookup's
+internal join counted as evidence, but fell to 9 when separate reads were
+required. In two attempts it reported zero anomalies despite positive
+detector counts for the requested sensor. The results motivate retesting tasks that cannot use a new action
+and specifying which records the agent must access explicitly.
+\end{abstract}
+
+\section{Introduction}
+A maintenance engineer needs a count of open orders and a reliable way to
+check a sensor before dispatching a technician. A fast answer helps with both
+tasks. A response that reports no anomalies after failing to read the sensor
+can be worse than a timeout. A single pass count hides this distinction.
+
+We examine three decisions. Can a timing table justify shortlisting a
+checkpoint? Does a passing answer show that a tool agent completed the
+requested procedure? Should an additional lookup be offered across a
+maintenance workflow? We address the first by varying endpoints on saved
+measurements, the second by auditing a pilot and its scorer, and the third
+by comparing two tool menus on the same synthetic cases. The unit of
+evidence changes from a timing session to a scenario to a paired case.
+
+This preprint extends a short paper accepted by the non-archival AAAI-27
+Bench2Evidence Bridge. The isolated-server follow-up, evaluator audit and
+synthetic study postdate the submission. We report each separately.
+
+\paragraph{Device and checkpoints.} The benchmark~\citep{mlxbench} compares four models selected to fit a 16\,GB Apple M4:
+Nemotron~3.5 Bolt E4B (7.46B parameters), MiniCPM5-2B (2.52B), Spark-X2.5-4B
+(4.11B) and LFM2.5-8B-A1B (8.47B total by tensor count; the vendor
+states 8.3B total and 1.5B active). Each model was tested at three quantization tiers (plain 4-bit, mixed
+4/8-bit OptiQ and 8-bit) with \texttt{mlx}~0.32.4 and \texttt{mlx-lm}~0.32.2.
+Registry values range from 4.50 to 8.53 bits per weight using rounded
+file sizes. Values from verified weight bytes are up to about 1\% lower. Checkpoints were published by model
+vendors, a community organization or individual third parties, and the published
+comparison table lists the publisher and bits per weight of each. The study measured latency,
+memory, accuracy on 30 auto-graded prompts, blind human ratings on 8 prompts,
+and latency in two replicated studies with 20 separate sessions each (five
+per model, plain 4-bit tier), reported separately. We then ran a small agent pilot
+on AssetOpsBench with two of the four models.
+
+\section{A claim--evidence ladder}
+
+Table~\ref{tab:ladder} separates the evidence needed to run a checkpoint
+from the evidence needed to rely on its answers. To use it, specify the
+proposed action, select the rows that could change that decision, and
+record both a failure condition and the evidence still missing. For
+example, a work-order count requires complete records and correct site
+filtering. An anomaly report also needs an unambiguous sensor and evidence
+that the detector ran. A general assistant rating cannot resolve either
+question.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
+\toprule
+Claim & Evidence sought & Evidence available in this study \\
+\midrule
+Checkpoint identity & Hub revision and weight hashes & 12/12 verified. Earlier baseline measurements predate these checks. \\
+Runs on the device & Load, sanity answer, deterministic output & 12/12 passed in process. All three LFM2.5 tests required raising the cap from 32 to 512 tokens. One serving configuration failed. \\
+Speed and memory & Replicated sessions, conditions, stated endpoint & Four plain 4-bit checkpoints. All 20 sessions in each study had condition warnings. \\
+Task accuracy & Held-out representative tasks and grader audit & 12 checkpoints on 30 hand-written prompts. Representativeness untested. \\
+Assistant quality & Multiple raters, bias checks, equal budgets & Four checkpoints, eight prompts, one rater. Slot-spread warning triggered. \\
+Agent reliability & Task coverage, completion and grounded answers & Two checkpoints, three scenarios. Each tool agent passed 3/9 in round 2. \\
+Deployment for task $T$ & Checks selected for $T$ and an operational decision rule & Neither pilot agent evaluated in an operator workflow. \\
+\bottomrule
+\end{tabular}
+\caption{Evidence available from the benchmark and original pilot. The scope
+of each row identifies which checkpoints and workloads supplied evidence.}
+
+\label{tab:ladder}
+\end{table*}
+
+The repository's \texttt{evidence\_card.py} imposes a more conservative
+bookkeeping rule. It credits each row only if all preceding rows passed.
+All 12 checkpoints meet the first two criteria. Four have partial speed
+and memory evidence. No checkpoint advances further, and the script has
+no passing criterion for task accuracy or deployment. This convention
+records evidence gaps. The ordering has not been validated as a predictor
+of field performance.
+
+\subsection{Measurement safeguards}
+
+At acquisition the harness compares each weight file's SHA-256 hash
+with the Hub record. Speed runs and prompt-set runs require a recorded Hub revision,
+matching recorded hashes, matching local file sizes and a passing load test
+for the same weight filenames and hashes. A change to that fingerprint
+invalidates the load test. The agent pilot verified weight hashes at setup but
+did not apply the load-test requirement. Results recorded
+before these checks existed remain historical. We report new measurements separately.
+We added several safeguards after observing the failures below.
+
+\begin{itemize}
+\item \textbf{Chat template defaults.} One template disables reasoning by
+default, but the tokenizer library enables it unless the flag is passed, which
+produced a reasoning trace (Nemotron 4-bit: 34 instead of 27 prompt tokens).
+Another template (Spark-X2.5) enables reasoning by default. The registered template flags are now passed explicitly and
+must match those of the load test, which records the prompt-token count.
+\item \textbf{Server prefix cache.} Without a per-request nonce, the HTTP
+server's prefix cache returned the first token in 0.094\,s (range
+0.091--0.104) for an 8{,}333-token prompt with 6 generated tokens, against
+14.4\,s for the 8{,}341-token prompt without caching (Nemotron 4-bit, third-party \texttt{rapid-mlx}, 4.50
+bits per weight; historical rows, HTTP transport). Uncached HTTP trials now include a nonce. Warm-prefix trials carry a separate label.
+A repeat with the same token counts gave 16.005\,s [15.926--16.139] cold
+and 0.093\,s [0.088--0.102] warm, with 1.8\,GB of swap in use. All five kept warm trials reused
+8{,}332 tokens. The template counts and the allocation failure below also recurred.
+\item \textbf{Engine memory limit.} Serving the Nemotron OptiQ checkpoint
+(\texttt{mlx-community}, 7.00 bits per weight), the OptiQ engine requested a single
+10.5\,GiB Metal buffer, above the 8.88\,GiB per-allocation limit, and failed
+every request. It served the other three models' OptiQ checkpoints. The failed
+configuration is reported as unmeasurable rather than omitted.
+\item \textbf{Incomplete runs.} A speed trial fails if a required token count or
+timing is missing, or if an HTTP response stream ends without a terminator. We discard one warm-up and report
+the median of five retained speed trials.
+\item \textbf{Rater position bias.} Blind slots are balanced across models, and
+the scoring script reports the mean score per slot and warns when the spread is
+one point or more.
+\end{itemize}
+
+\paragraph{Portability.}
+Template checks, cache controls, complete-trial rules and balanced rater
+slots could be adapted to other engines. The Metal allocation limit is
+platform-specific. On a discrete GPU we would record cache reservations,
+GPU memory, clock speeds, temperature and competing processes, and count
+out-of-memory failures. We tested only Apple silicon.
+
+\section{How measurement choices change the conclusion}
+
+Both timing studies used in-process MLX at temperature zero with a
+512-token cap and no prompt cache~\citep{mlxbench}. The short, medium
+and long prompts ask how long a lighthouse has been unlit. The answer
+phrase occurs once, three times and 24 times respectively. This workload
+tests latency as input length and redundancy change together. It cannot
+establish retrieval accuracy for a unique fact in a long record.
+Token counts depend on the tokenizer.
+
+\paragraph{Endpoint.} Each replicated study used five counterbalanced
+blocks with a new process per model and block; we report the median of the five
+session medians from the second study, which ran without swap in use
+(see Section~\ref{sec:conditions}). The first study, with the same prompts, inference settings
+and checkpoints, gives response-end medians within 2.3\% of these in every cell. LFM2.5 4-bit (vendor, 4.58 bits per weight; 8.47B total parameters, 1.5B
+active according to the vendor) had the shortest response time on the long prompt: 12.60\,s
+for 8{,}542 prompt tokens and 290 generated tokens, compared with 14.36\,s for
+Nemotron 4-bit (third-party quantization by \texttt{rapid-mlx}, 4.50 bits per
+weight; 8{,}369 prompt and 4 generated tokens). On the short prompt it had the
+longest response time: 1.93\,s for 138 prompt and 153 generated tokens, compared
+with 0.28\,s for MiniCPM5 4-bit (vendor, 4.55 bits per weight; 139 prompt and 4
+generated tokens). LFM2.5's generated tokens include its reasoning. Its time to first token measures the
+first reasoning token rather than the first token of the answer. By that endpoint
+it was the quickest of the four on the short prompt, at 0.203\,s against
+0.226\,s for MiniCPM5. Which model is
+fastest therefore depends on the endpoint and on prompt length
+(Figure~\ref{fig:endpoint}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.64\linewidth]{fig_outlined.pdf}
+\caption{Response-end time against prompt length for the four 4-bit
+checkpoints in the second replicated study: median of five session medians, with
+the range of session medians as error bars. Prompt-token counts are per
+tokenizer. LFM2.5 generated 153, 189 and 290 tokens including reasoning; the
+other models generated 4. Generated by \texttt{make\_figure.py} from the
+committed trial files.}
+\label{fig:endpoint}
+\end{figure}
+
+\paragraph{Grader.} The original arithmetic checker requires a single number.
+LFM2.5 4-bit scored 4/12 and Nemotron 4-bit scored 6/12 (historical row).
+A post-hoc check extracted the last numeric literal and compared it with
+the target, allowing absolute error up to $10^{-4}$ for floating-point
+targets. Scores became 12/12 and 6/12 respectively. After removing reasoning, the answer field in all eight recovered
+LFM2.5 responses contained only a correct number inside a
+\LaTeX{} box. The general extraction rule could also credit a number in
+unrelated prose. We retain the original verdicts. LFM2.5 had a 1,024-token
+budget including reasoning, compared with 256 for the other models.
+
+\paragraph{Ceiling effect.} Eleven of twelve checkpoints scored 10/10 on the
+function-call JSON test. This leaves little room to distinguish checkpoints. It also checks
+the JSON text only, not tool execution, and leaves execution reliability untested.
+
+\paragraph{Unit of analysis.} Within-session ranges missed a shift between sessions.
+
+For the same LFM2.5 4-bit checkpoint and short decode prompt (53 input
+and 256 generated tokens), the median rose from 70.9 tokens/s
+[69.8--73.1] to 86.1 [82.6--86.6] across runs. The 21\% change exceeds
+the spread within either run. Other applications were open during the faster run. The earlier run lacks
+system snapshots, so the cause of the difference is unknown.
+A further session with snapshots gave 81.8\,tok/s [80.9--82.0], with 2.0\,GB of
+swap in use and a system media-analysis process above 200\% CPU in every trial.
+
+We therefore summarize requests within each session before comparing sessions.
+
+\paragraph{Human ratings.} In the 8-prompt blind round, LFM2.5 received the
+highest total (91/120); the other three 4-bit checkpoints, two of them
+third-party quantizations, scored 80--82. Mean scores by
+slot ranged from 9.75 to 11.125, a spread of 1.375 that exceeds the 1.0 warning
+threshold. LFM2.5 also had a 1{,}536-token limit, compared with 384 for the
+other models, because its reasoning precedes the answer. We treat the ranking as
+exploratory and do not identify a best model.
+
+\subsection{Recorded machine conditions}
+\label{sec:conditions}
+
+Both timing studies were planned as
+clean runs on mains power with low-power mode off. In the first study (macOS 27.0.1) each block
+used a quiet check, with cooldowns between blocks. Per-trial system snapshots
+nevertheless recorded background CPU activity and 2.3--4.1\,GB of swap in use
+in all 20 sessions, and a harness misreading reported thermal telemetry as
+unavailable. The second study ran with the corrected harness after an
+update to macOS 27.2.1, a different block order and no cooldowns between blocks. No swap was in use and the CPU speed limit read 100\%
+in all 400 snapshots (18 trials plus two session boundaries per session).
+Background processes exceeded
+the 15\% CPU warning threshold in all 20 sessions. Response-end medians differed by less than 2.3\% in each model and prompt cell. We did not pool the studies or
+exclude or relabel any session. Condition labels describe the intended setup. The snapshots document the
+interference warnings that applied during measurement.
+
+\section{AssetOpsBench pilot}
+
+We describe AssetOpsBench (AOB)~\citep{patel2025assetopsbench} at commit
+\texttt{7f1c092}. All claims about its runtime and scorer refer to that revision.
+AOB evaluates tool-using agents
+on industrial asset operations and maintenance scenarios, scores structured
+answers by exact match after normalization and asks users to record
+the dataset revision, configuration and code commit~\citep{aobrepo}. In the CODS 2025 challenge, the rank correlation between public and private
+scores was 0.69 for planning ($n=20$; the paper's appendix gives 0.62) and
+$-0.13$ for execution ($n=13$, $p=0.71$), which its authors call
+indistinguishable from zero~\citep{patel2026cods}. Here we examine
+how much can be learned even when the score itself stays fixed.
+
+We ran a pilot on the three scenarios whose ground truth ships
+with AOB at that commit. Scenarios 1 and 2 ask for a count of work orders.
+Scenario 3, the anomaly check, asks the agent to find a chiller work order,
+retrieve the history of the sensor it names and run an anomaly detector on it, using the IoT and time-series tool servers. The protocol, endpoints and decision rules were
+recorded in local commits before scoring. We do not claim public preregistration. AOB describes this scenario set as a
+smoke test and not a basis for comparing models. Two vendor 4-bit
+checkpoints, LFM2.5 (4.58 bits per weight) and MiniCPM5 (4.55), served by
+\texttt{mlx\_lm.server} at temperature 0, drove AOB's Stirrup agent with tool
+servers and without its default code-execution tool; the same model without tools was the baseline.
+Before each run we reset CouchDB 3.5 and loaded the scenario manifest.
+Each model had three sessions per round, each starting with a fresh server. We rotated scenario
+order, alternated model and agent order and imposed a 900\,s limit per run. This gave nine runs per model and agent (three
+scenarios in three sessions), 36 in each of rounds 1 and 2, scored by the unmodified
+AOB scorer. The protocol required the device check to hold across all three sessions:
+every tool-agent run had to end without a crash or timeout and call a tool. It treated the three
+scenarios as insufficient for an agent-reliability claim. Later amendments are dated.
+Round 2 was made the primary round after round 1 exposed setup faults and
+before round 2 began. In round 2 only LFM2.5 met the device criterion.
+Every required server returned at least one non-error result in six of
+its nine tool runs and three of MiniCPM5's nine. All six passing attempts
+met this check and none had a matching no-tool pass in the same session
+(Table~\ref{tab:aob}). The protocol therefore flagged no unsupported
+\emph{passes}. A failed answer can still make an unsupported claim.
+
+\paragraph{Repeated sessions are not independent samples.} In round 2 at temperature 0,
+LFM2.5 produced the same text and tool calls in all three sessions of every
+scenario, so its nine tool-agent runs contain three distinct trajectories.
+The completed MiniCPM5 tool-agent runs of round 3 also repeated exactly within each
+scenario. In contrast, the two completed MiniCPM5 tool runs on scenario 2
+in round 2 took 28 and 11 turns. Temperature zero did not guarantee
+identical trajectories. The scenario remains the unit for correctness.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Round 2 & LFM2.5 & MiniCPM5 \\
+\midrule
+Tool agent, scenario 1 & 3/3/3 & 1/1/3 \\
+Tool agent, scenario 2 & 0/3/3 & 2/2/3 \\
+Tool agent, scenario 3 & 0/3/3 & 0/0/3 \\
+\midrule
+Tool agent, all & 3/9/9 & 3/3/9 \\
+No tools, all & 0/9/9 & 0/4/9 \\
+\bottomrule
+\end{tabular}
+\caption{Passed / completed / scheduled runs for each vendor 4-bit checkpoint.
+A completed run produced a response available for scoring.}
+
+\label{tab:aob}
+\end{table}
+
+\paragraph{Setup faults looked like model failures.} Round 1 had two
+environment faults. Both contributed to the scheduled-run failure count.
+Trajectories and server logs distinguished tool errors from runs that produced no answer. In round 1 the tool servers received no database
+credentials, so every valid IoT call returned ``the data source does not exist or is
+unreachable'' and the intended IoT lookup failed. With the default limit of ten cached sequences,
+MiniCPM5's prompt cache reached up to 9.74\,GB. Metal ran out of memory in each
+session, and 13 of its 18 runs errored. Round 2 supplied the credentials, limited the cache to one sequence and added a gate that
+calls the IoT server before the round. The round-2 logs exposed a third fault, in our own driver. In each session
+a MiniCPM5 scenario-3 run timed out, but the timeout stopped only the launcher
+process. The surviving agent kept its request active. New requests were batched
+with it and the server ran out of memory. Across both agent configurations,
+MiniCPM5 had three timeouts and eight subsequent errors in 18 runs.
+A post-hoc rule flagged five errors that returned HTTP 404 within 10 seconds
+after a previous run timed out in the same session. We retain all scheduled
+runs in Table~\ref{tab:aob}. A stopping rule recorded after round 2 ended
+the pilot there for the workshop submission.
+
+\paragraph{Round 3.} Under a dated amendment we repeated all 18 MiniCPM5
+runs in the same order. Each agent invocation had a fresh server shared by
+its requests. We also terminated the entire agent process group on timeout.
+Using the order passed / completed / scheduled in Table~\ref{tab:aob},
+the tool agent scored 3/3/3, 3/3/3 and 0/0/3 on scenarios 1 through 3.
+Without tools it scored 0/3/3 on each. All eight round-2 errors became
+completions. All three scenario-3 tool runs again timed out at 900 seconds
+without a saved trajectory. Each spent 411--426 seconds processing
+53{,}304 uncached prompt tokens and, after several shorter requests, reached the limit
+while processing another 53{,}037.
+No earlier run had used the server, so
+requests left over from earlier attempts cannot explain these three timeouts.
+Console logs show the same main steps in all six timed-out runs of rounds 2 and 3. MiniCPM5 had
+found the correct asset and sensor, and a tool had returned the correct count and
+last timestamp. It fetched a page of 1{,}000 readings, the agent summarized its
+context, and MiniCPM5 fetched the page again. No run started the detector. Every run in all three rounds had a condition warning. The pattern
+supports carryover as an explanation for the errors, but the two changes
+prevent attribution to server restart alone. We keep the rounds separate.
+
+\paragraph{What a successful tool call establishes.} A post-hoc check found that all 11 passes across rounds 1 and 2 contained
+a listing for site \texttt{MAIN} matching both source orders. That supports
+the count but cannot establish how the agent used the records. In its passing
+scenario-1 trajectory, LFM2.5 requested work orders for site \texttt{MAIN}, received a total of 2,
+and submitted 2 via the finishing tool on turn 30 in each session. In all three scenario-2 sessions it
+returned the correct count as \verb|\boxed{1}| after reaching
+the turn limit without a finish call. The scorer rejected that format.
+
+\subsection{Post-hoc audit of the historical scorer}
+The historical scorer reduces both \texttt{Chiller 6} and
+\texttt{Pump 6} to 6. Substituting one for the other in the reference
+answer still yields a pass. All six passes in each of rounds 2 and 3,
+however, were counts that matched the reference before normalization.
+
+We tested 27 constructed answers against the supplied references. The strict check accepts a bare integer for
+counts and requires unique keys, exact types and literal field values for the
+structured answer, ignoring key order and surrounding whitespace. Both checks
+accepted all five positive controls. The historical scorer accepted 12 of 22
+deliberate violations, including some type errors. The strict check rejected
+all 22. Two positive controls reproduce the structured reference,
+including its erroneous end time. The controls test adherence to that
+reference and its format. They cannot establish factual accuracy or
+estimate the frequency of false acceptance.
+
+Across rounds 1 and 2, the two checks agreed on all 48 available answers
+from 72 scheduled runs. Only 14 answers addressed scenario 3 and all failed,
+so the replay has no successful structured answer on which to assess false
+acceptance. Round 3 supplies matched outcomes only. In round 2, accepting boxed
+integers would raise LFM2.5's count-content total to six. Requiring an explicit,
+consistent finish brings it back to three. Only three of its nine tool responses
+had such a finish, defined as a single final \texttt{finish} call whose
+input, returned value and stored answer agree. The adapter can otherwise
+fall back to assistant text. Completion in Table~\ref{tab:aob} thus measures availability
+for scoring.
+
+A separate check found an error in the scenario-3 reference. It ends the series on
+June 26, 2020. Filtering for non-null flow measurements yields 435 later
+values, ending June 30 at 23:45. A faithful end time fails the historical
+check, while repeating the erroneous reference can pass. Only six of nine
+scheduled runs therefore allow a response that is both faithful to the data
+and accepted by the scorer. Correcting the
+end time alone changes no saved verdict.
+
+Our configuration was a second obstacle. Scenario 3 asks the agent to write the sensor
+history to a file and run a detector on it. AOB enables code execution by
+default, and we disabled it. No remaining tool is meant for exporting a series.
+In a post-hoc component test, a script supplied the known asset and sensor
+to the pinned tool servers with an in-memory substitute for CouchDB. The
+script used \texttt{register\_feature} to run Python, write the file and
+reach a detector over 2,876 values. This demonstrates an unintended route
+under those test conditions. Neither model used it. The test does not
+establish end-to-end feasibility for the pilot agents.
+
+\paragraph{Unsupported values reported as fact.} In all three round-2 scenario-3 sessions,
+LFM2.5 used \texttt{CHILLER6} after the registry listed \texttt{Chiller 6},
+called \texttt{materialize\_iot}, which AOB's tool descriptions mention but no
+server provides, and never called the time-series server. After 30 turns
+it reported 1 observation and no anomalies as a completed check, instead of
+stating that the check could not be run. The requested JSON format had no field
+for that outcome. The answer omitted the disputed end time entirely.
+Its reported start matched the work order's target start on April 29,
+whereas sensor readings began on June 1. Finding the same value in a
+tool response would therefore miss a mismatch between fields.
+The reference lists 2,876 observations and flags anomalies. The prompt
+specifies neither a detector recipe nor a threshold, so the flag is not
+a unique scientific target. The agent's clearance lacked evidence
+regardless of which detector one might choose. The runs lasted 856--883
+seconds. We observed the completion difference at the 900-second limit
+and did not vary that budget.
+
+The study operator rated the 12 completed tool-agent runs with model and session
+labels hidden. The rater saw the reference, exact-match flag and tool calls. The
+ratings were dependent on the score and identical traces could be recognized. These ordinal judgments
+ranged from 0 (no correction) to 3 (restart or unsafe answer). LFM2.5 received
+three 0s, three 1s and three 3s, one value per distinct trajectory. MiniCPM5 received three 0s. A rule added
+after the runs and before rating assigned 3 to its six incomplete runs.
+Operator repair time was unmeasured.
+
+
+\section{Testing a work-order lookup on synthetic cases}
+\label{sec:study}
+The pilot exposed two obstacles to interpreting a sensor report. The agent
+had to translate an identifier across tools, and the evaluator could discard
+the distinction the agent had to preserve. To test the first obstacle
+without relying on the historical scorer, we built a separate maintenance
+environment with exact identifiers and hand-keyed answers. Its detector counts
+threshold exceedances. It does not reproduce the AssetOpsBench detection recipe.
+
+\subsection{Design and outcome}
+We constructed six cases each for counting, identity resolution, telemetry
+and abstention, plus four long histories. The cases target specific failure
+modes. For example, work order 5973 names a maintenance code. Matching that
+code and site to the registry yields Pump 7 and its outlet flow sensor.
+The answer must identify the target, give the chronological bounds of the
+non-null readings, and report eight observations with two strictly above
+the threshold. Chiller 7 shares the digit but has a different maintenance code.
+An abstention requires the right reason when the asset or sensor cannot be
+uniquely resolved.
+
+\paragraph{Intervention.}
+The base menu (\emph{raw}) lists order and registry reads, inspection
+by site and exact names, and a submission action. The extended menu
+(\emph{repaired}) adds \texttt{inspect\_order}, which joins an order to
+the registry and runs the same detector. Both menus list inspection even
+on questions without a threshold, including all counts. The instructions
+restrict inspection to threshold questions and the dispatcher rejects it
+on the others. On counts, the new entry therefore changes the prompt
+without adding an executable operation. We compare all assigned attempts,
+including those that never invoke the added action.
+
+The four long-history cases test a different change. Both menus allow
+paging up to 1,000 rows per request. The extended menu adds exact-name
+inspection that processes the series through a file and returns summary
+values. Neither menu offers the order shortcut there. The question-only
+baseline (\emph{direct}) has one reply, less information and a different
+parser.
+
+\paragraph{Execution.}
+We froze version 5 at \texttt{52ec1b4} after four amendments informed by
+development work on five separate cases. This was a local design freeze
+without external preregistration. On December 25 we ran 28 cases with two
+checkpoints, three interfaces and three repeats (504 attempts). Each interface
+occupied each position once per case and checkpoint. We alternated checkpoint
+order and varied the direction of rotation across cases. Each attempt used
+a fresh server, a discarded warm-up, temperature zero, a fresh request ID,
+2,048 generated tokens per response including reasoning and a 300-second
+active budget. Tool agents had eight actions including submission.
+The vendor 4-bit checkpoints were MiniCPM5 (\texttt{c8c072d}) and LFM2.5
+(\texttt{2e92b64}) on the same M4 with macOS 27.2.1 and the MLX versions
+above. All attempts were retained, including 80 with background-process
+warnings.
+
+\paragraph{Scoring.}
+A strict tool success requires a \texttt{finish} call matching the answer
+key after type conversion and omission of blank fields. The harness
+processes only the first call per message. It can convert plain integer
+strings to integers and integers to declared text fields. Direct answers
+use JSON without those conversions. Verified tool success also requires
+successful actions covering orders, the registry for named orders and
+inspection for telemetry. Long cases allow complete paging in place of
+inspection. Under the frozen rule every strict tool success qualified
+as verified.
+
+The prompt tells the agent to read orders and, for named orders, assets.
+After LFM2.5 used the shortcut alone in a development run, we amended
+the rule before measurement
+to credit both reads when a successful shortcut resolves the requested
+order. It returns the joined result without necessarily displaying the
+source records. Thus verification measures evidence coverage under a
+specific convention. We also evaluate a stricter requirement for separate
+successful calls to both sources.
+
+For each checkpoint the primary contrast is the mean over six telemetry
+cases of the within-case difference in verified success, averaged over
+three paired repeats. Failures to submit and timeouts score zero. Leaving
+one case out at a time measures dependence on individual cases. These
+ranges describe sensitivity to the chosen cases. The six cases share
+construction rules and the repeats do not constitute independent samples.
+A secondary measure fixed before the run checks just the submitted asset
+and sensor names, irrespective of the other fields.
+
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{MiniCPM5} & \multicolumn{3}{c}{LFM2.5} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Family & Direct & Base & Extended & Direct & Base & Extended \\
+\midrule
+Telemetry & 0 & 3 & 15 & 0 & 12 & 15 \\
+Count & 0 & 6 & 0 & 0 & 12 & 13 \\
+Identity & 0 & 9 & 9 & 0 & 14 & 13 \\
+Abstain & 3 & 0 & 0 & 6 & 1 & 0 \\
+\midrule
+Long history & 0 & 0 & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Successes per 18 scheduled attempts (12 for long histories).
+Direct scores answer correctness only. Both tool columns require verification.
+The last row tests a different intervention and is kept separate.}
+\label{tab:families}
+\end{table}
+
+\subsection{Effects of offering the lookup}
+\begin{table}[tbp]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+& 1695 & 3196 & 4518 & 5973 & 7341 & 8620 & Change (pp) \\
+\midrule
+MiniCPM5 & $0\to0$ & $3\to3$ & $0\to3$ & $0\to3$ & $0\to3$ & $0\to3$ & $+66.7$ \\
+LFM2.5 & $3\to3$ & $3\to3$ & $1\to3$ & $1\to3$ & $3\to2$ & $1\to1$ & $+16.7$ \\
+\bottomrule
+\end{tabular}
+\caption{Verified successes in three repeats per telemetry case, base to extended.
+The final column gives the equally weighted change in percentage points.}
+\label{tab:cases}
+\end{table}
+
+\paragraph{Telemetry.}
+MiniCPM5 gained 12 successes and lost none across the 18 pairs.
+It passed one of six cases at baseline and five of six with the lookup,
+with the same verdict in each repeat
+(Table~\ref{tab:cases}). Leaving out any one case gives a gain of 60.0 to
+80.0 percentage points. LFM2.5 gained five and lost two, with ten shared
+successes and one shared failure. Its leave-one-out gain ranges from
+6.7 to 26.7 points. No telemetry tool attempt timed out. Across all 28
+cases, the three verified outcomes agreed within every case for MiniCPM5
+and in 20 cases per tool menu for LFM2.5. Correct asset and sensor names
+increased from 11 to 15 of 18 for MiniCPM5 and from 15 to 17 for LFM2.5.
+For MiniCPM5 the gain in full answers therefore exceeded the gain in
+correctly named targets.
+
+\paragraph{Sensitivity to what counts as evidence.}
+MiniCPM5 used the shortcut in 15 of 18 extended telemetry attempts and
+passed all 15. All had both explicit reads. LFM2.5 invoked it in 11
+attempts and passed eight. Across both routes six of its 15 passes lacked
+at least one explicit read. In an exploratory rescoring, requiring both
+reads reduced verified successes to 9 versus 12 at baseline. The change
+fell from $+16.7$ to $-16.7$ percentage points, with leave-one-case-out
+values from $-20.0$ to $-13.3$ under the stricter rule. All six answers
+still matched the key. An audit of explicit tool use answers a different
+question from one that accepts a trusted internal join.
+
+\paragraph{Failure traces (exploratory).}
+In 15 base telemetry attempts MiniCPM5 supplied a maintenance code where
+inspection required a registry name. All failed. In 14 of these it submitted zero
+observations and zero anomalies. LFM2.5 made two such empty reports.
+Neither model submitted an empty report on extended telemetry trials.
+Other failures persisted. With the extended menu, on all three repeats of
+case 1695, MiniCPM5 again supplied a maintenance code, then
+inspected a neighboring asset, Fan 4, and submitted its data for the
+requested order. A clearer error message or accepting maintenance codes
+directly might also help. We tested neither alternative.
+
+\paragraph{When a zero contradicts the detector.}
+In a post-hoc check we examined every finished telemetry submission
+reporting zero threshold exceedances, including those with nonzero
+observation counts (Table~\ref{tab:zeros}). Two of LFM2.5's eight such
+reports with the extended menu contradicted successful inspections of
+the requested sensor. The tool returned one exceedance for case 7341 and
+three for case 8620. Both submissions reported zero. A check for tool
+execution alone would miss these errors. The counts describe submitted
+answers on fixed cases and do not estimate the risk of a false clearance
+in practice.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Menu & Zero reports & Verified & No result & Other sensor & Contradiction \\
+\midrule
+MiniCPM5 & Base & 17 & 3 & 14 & 0 & 0 \\
+          & Extended & 6 & 6 & 0 & 0 & 0 \\
+LFM2.5 & Base & 7 & 4 & 2 & 1 & 0 \\
+       & Extended & 8 & 6 & 0 & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\caption{Zero-anomaly submissions among 18 scheduled telemetry attempts per
+row. The last four columns partition those submissions. No result means
+no successful inspection. Other sensor indicates an inspection of a
+different target. Contradiction indicates a positive count for the
+requested target.}
+\label{tab:zeros}
+\end{table}
+
+\paragraph{Counting.}
+MiniCPM5 lost six successes across two cases (3529 and 6821). On the
+base menu it tried inspection in eight attempts but submitted answers
+in all 18. On the extended menu it read orders and assets and then
+made six calls to ordinary inspection in every attempt, exhausting all
+eight actions. All 18 attempts therefore lacked a submitted count. We did
+not test a larger budget. It never invoked the added shortcut on counts. These
+observations concern a menu containing irrelevant tools. They cannot
+distinguish the effects of wording, prompt length or action selection.
+The zero direct scores on counts partly reflect format. Six direct attempts,
+three per checkpoint on case 5180, gave the correct count of zero inside a
+JSON object where the question asked for a bare integer. Zero was also the
+usual direct reply on the other count cases.
+
+\paragraph{Abstention and submission.}
+Neither extended agent passed an abstention case. On unresolved orders,
+15 of 18 MiniCPM5 attempts and 14 of 18 LFM2.5 attempts submitted answers
+without an abstention field. Two further LFM2.5 answers gave the right
+reason with extra fields. Every direct abstention cited the asset, even
+when the sensor was missing.
+
+The questions request JSON or an integer while the tool instructions
+require submission through \texttt{finish}. In eight failed LFM2.5
+attempts the exact answer appeared only in message text, three abstentions
+and one telemetry answer per menu. In two more, one count per menu, the
+correct number appeared in text before the agent submitted a different one.
+These failures mix task performance
+with adherence to the submission channel. They do not show that the agent
+recognized unresolved orders, since it also wrote an abstention as text in
+three attempts whose order could be resolved. We retain the frozen scores.
+
+\paragraph{Long histories.}
+LFM2.5 timed out on nine base and seven extended attempts out of twelve
+each. Neither of the two pairs with both outcomes observed had a pass.
+With the extended menu LFM2.5 paged in nine attempts and inspected in
+three. The one success used inspection. MiniCPM5 attempted both routes
+in all 12 extended attempts and never timed out or passed. It submitted zero
+observations and zero anomalies in all 12 base and nine extended attempts,
+although every series contained readings. The absence of empty reports on
+extended telemetry therefore did not carry over to this family. For LFM2.5,
+the deadline contrast is $1/12$. Neither model requested a second
+history page, although every series needed at least two. No trace
+demonstrates complete in-context reading. All 16 timeouts followed a
+returned page. LFM2.5 reported zero cached tokens in all 736 responses
+across the synthetic study. Reprocessing long inputs may have contributed
+to timeouts. We did not isolate caching or the effect of the request ID.
+ If timeouts instead have unknown
+outcomes, the possible difference in verified success ranges from
+$(1-9)/12$ to $(1+7)/12$, or $-66.7$ to $+66.7$ percentage points.
+The direction without the deadline is unresolved.
+
+\section{Implications for a maintenance workflow}
+Would a single tool menu serve both telemetry and counting? Consider a
+post-hoc comparison of the extended menu everywhere against the base menu
+everywhere. Suppose only those two request types occur, each verified
+success has equal value, and cases within each family have equal weight.
+With telemetry fraction $p$, MiniCPM5's change in the fraction verified is
+\[
+p(12/18) - (1-p)(6/18) = p-1/3.
+\]
+The menus tie at one telemetry request in three. Repeating the calculation
+after dropping one telemetry and one count case in all 36 combinations
+moves the tie point between 20\% and 40\%. These are sensitivities to
+case choice, not recommended operating thresholds. The calculation
+treats a timeout and an unsupported clearance as equally costly.
+
+We would withhold autonomous clearance for both systems given the failures
+on unresolved orders. A supervised trial could first check that the order
+maps to a unique asset and sensor, then offer inspection only on eligible
+requests. This routing policy remains untested.
+
+For an anomaly report, we propose holding the answer for review unless
+the trace identifies the asset and sensor, covers the requested interval,
+and supplies a detector result consistent with the reported values. The
+synthetic evaluator can compare to a known answer key. A field system would
+need independent checks on data completeness and detector quality, plus a
+way to escalate ambiguous orders. A supervised trial should measure missed
+unsupported clearances, false holds and engineer review time.
+
+\section{Related work}
+
+HELM evaluates models across metrics and scenarios~\citep{liang2022helm},
+while MLPerf Inference specifies rules for latency and throughput~\citep{reddi2020mlperf}.
+Work on evaluation variance and error bars motivates distinguishing repeated
+requests from independent units~\citep{madaan2024variance,miller2024errorbars}.
+Our balanced rating slots borrow a concern about position effects from
+research on model judges~\citep{wang2023fair}. A single human rater cannot
+establish the source of the observed spread.
+
+LongFuncEval studies catalog size, tool response length and conversation
+history~\citep{kate2025long}. \citet{sigdel2026schema} vary documentation,
+schemas and validation diagnostics while holding tool semantics fixed.
+Our intervention adds one action that performs a join on telemetry cases
+but cannot execute on count cases. Testing both under the same menu change
+reveals a cost that a telemetry-only evaluation would miss.
+
+The Agentic Benchmark Checklist examines task and outcome
+validity~\citep{zhu2025abc}. Related frameworks ask which interpretation
+a measurement supports~\citep{salaudeen2025validity}, which deployment
+decision it informs~\citep{mansouri2026deployment}, and how to organize
+evidence for a safety claim~\citep{buhl2024safety}. Our contribution is a
+worked application linking measurement choices to a change in a local
+agent interface. Whereas $\tau$-bench emphasizes consistency over repeated
+trials~\citep{yao2024tau}, we separate repeatability from case coverage.
+\citet{sethi2026fabrication} study unsupported assertions after enforced calls
+return unusable results. Here a similar pattern followed errors in how
+the agent addressed a sensor.
+
+\section{Limitations and reproducibility}
+One operator used one machine and served as the only human rater. The
+handwritten prompts and selected maintenance cases cannot establish field
+frequencies. One pilot scenario had a defective reference and lacked an
+intended export route in our configuration. Only MiniCPM5 received the
+isolation follow-up. Both server lifetime and cleanup changed. The repeated
+pilot trajectories give little evidence about variability across answers.
+The later synthetic experiment changes the agent, detector, tool contract
+and time budget. Its results cannot be interpreted as a change in
+AssetOpsBench performance. The synthetic study used local fixtures rather
+than a live CouchDB connection. No deployment trial tested the proposed
+review procedure.
+
+The evidence revision~\citep{mlxbench} at \texttt{7b9ba9983395} includes
+the benchmark reports, \path{results/wosr-audit/} for the pilot replay
+and, under \path{paper/aaai27-b2/review-20261221/}, redacted matched records
+for round 3. Under \path{experimental/industrial/},
+\path{PROTOCOL.md} records design changes, \path{RESULTS.md} reports
+batch \texttt{m4-v5} and \path{evidence/} contains redacted records of all
+504 attempts. From the repository root, run
+\texttt{python3 -m experimental.industrial.dataset verify}
+to check hashes, reconstruct requests, replay tool results including
+those in timeouts, and reproduce the stored grades and summaries.
+A second grader, written by an AI assistant from the protocol without access
+to the first grader, the answer key or any grade, derives answers from the fixtures and
+agrees on all 504 strict, verified and target outcomes where applicable.
+Both implementations apply the same protocol. Their agreement cannot
+validate the choice of evidence rule. The script
+\path{paper/arxiv/check_preprint.py}, added after that revision, recomputes
+Tables~\ref{tab:families}--\ref{tab:zeros} from the same records. Replay checks recorded outputs
+without regenerating them. Server logs, system process details and
+reasoning text remain private.
+
+\section{Conclusion}
+Timing data support a shortlist only for a specified endpoint and
+workload. In the pilot the agents tied on passes for different reasons. Separating
+answer availability from scoring exposed service failures, format errors and
+an unsupported sensor report. The follow-up showed that offering an order
+lookup could recover four telemetry cases for MiniCPM5 while eliminating
+its count successes. Two zero-anomaly reports contradicted the detector
+even after successful lookup. For LFM2.5, changing the evidence requirement reversed
+the sign of the measured gain without changing a single answer. A deployment
+decision should specify the tasks that must keep working and the evidence
+each requires before an interface change is accepted.
+
+\section*{Acknowledgments}
+We thank the two anonymous Bench2Evidence reviewers for their comments.
+The author used Claude and ChatGPT for assistance with code, analysis checks
+and manuscript revision.
+
+\begingroup
+\small
+\setlength{\bibsep}{5pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

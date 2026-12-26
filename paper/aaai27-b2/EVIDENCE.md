@@ -87,6 +87,10 @@ changes in the paper, change it here in the same commit.
 | Evidence cards | Rungs 1 and 2 met by 12/12; speed partly met by 4; nothing above. Accuracy and deployment return "not met" on every path | `python3 evidence_card.py --all`; `evidence_card.py` |
 | OptiQ engine scope | Failed on the Nemotron checkpoint only | `P0.md`; `results/{lfm2.5-8b-a1b,minicpm5-2b,spark-x2.5-4b}/optiq-4bit-http-optiq-engine/summary.json` |
 | Bits per weight | From decimal GB rounded to two places. Byte counts in the provenance files give 4.50 for MiniCPM5 4-bit (paper 4.55), 4.57 for LFM2.5 (4.58) | `registry.py`; `results/<model>/p0/*-provenance.json` |
+| Bits per weight, byte check 2026-12-26 | Verified bytes of loaded `.safetensors` over registry parameters: 4.50 to 8.50, up to about 1% below the registry values. Excludes `optiq_vision.safetensors`, which `mlx_lm` does not load | `local_bytes` in `results/<model>/p0/*-provenance.json` |
+| LFM2.5 load tests | All three tiers failed at 32 tokens and passed at 512 | `results/lfm2.5-8b-a1b/p0/attempt1-32tok/*.json` |
+| Round-2 non-repetition | MiniCPM5 scenario 2: s1 28 turns and 49 calls, s2 11 and 11 | `results/aob-pilot-r2/minicpm5-2b/s{1,2}/trajectories/stirrup_no_code_2.json` |
+| LFM2.5 finish calls | Scenario 1 finished on turn 30 of 30 in s1 to s3. Scenario 2 never called finish | `results/aob-pilot-r2/lfm2.5-8b-a1b/s*/trajectories/stirrup_no_code_{1,2}.json` |
 | Template flag check | Gate compares template kwargs with the P0 row; P0 records the prompt-token count | `gates.py`, `p0_load.py` |
 | AOB device rung | LFM2.5 met, MiniCPM5 not met; agent reliability not met for both | `results/aob-pilot-r2/summary.md` (regenerate: `python3 aob/analyze.py results/aob-pilot-r2`), verdicts |
 
@@ -157,7 +161,7 @@ The remaining ten in-process rows in `results/COMPARE.md` also lack snapshots. T
 
 ### #46–48. Scope
 
-Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287. The WOSR audit and industrial study bring it to 326 at 3b13160, the commit the paper cites.
+Portability maps memory checks to discrete GPU measurements without claiming a CUDA run. The trace rule establishes tool coverage only. Value consistency and human interpretation remain proposed. One operator and rater, one device and three scenarios limit generalization. Round 3 repeats one checkpoint. The preflight suite passed 282 tests. Three resume tests and two redaction tests bring the revision suite to 287. The WOSR audit and industrial study bring it to 326 at ef55694, the commit the paper cites.
 
 ## Validation of the public copies
 

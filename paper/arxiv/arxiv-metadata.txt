@@ -1,0 +1,14 @@
+Title
+What Can One Benchmark Support? Evidence Gates for Deploying Local Language Models on 16 GB of Unified Memory
+
+Authors
+Imad Eddine El Mouss
+
+Abstract
+A tool that simplifies one maintenance task can interfere with another even when the agent never calls it on the second task. We examine what a benchmark of 12 quantized checkpoints on a 16 GB Apple M4 can tell us about tool use. The fastest checkpoint by time to first token on a short prompt was slowest to finish its response. In an AssetOpsBench pilot, two agents each passed three of nine attempts across three scenarios in the primary round. A cleanup fault left requests running after timeouts, and the sensor task had a faulty reference. Our configuration also removed the intended data export route. A stricter scorer rejected 12 constructed violations that the historical scorer accepted, yet changed none of 48 saved verdicts. We then tested an additional sensor lookup by work-order number in 504 attempts across 28 fixed synthetic cases. Across six telemetry cases repeated three times, MiniCPM5 rose from 3 to 15 verified successes in 18 attempts. On six counting cases its successes fell from 6 to 0 in 18. The agent never invoked the added tool on counts. Its verdicts were identical across repeats, so these changes come from four telemetry cases and two counting cases. LFM2.5 rose from 12 to 15 verified telemetry successes when the lookup's internal join counted as evidence, but fell to 9 when separate reads were required. In two attempts it reported zero anomalies despite positive detector counts for the requested sensor. The results motivate retesting tasks that cannot use a new action and specifying which records the agent must access explicitly.
+
+Primary category
+cs.AI
+
+Comments
+14 pages, 1 figure, 5 tables. Extended version of a short paper accepted at the non-archival AAAI-27 Bench2Evidence Bridge. The evaluator audit and synthetic maintenance study were added after submission. Code and evidence at https://github.com/imaddde867/mlx-model-bench

@@ -1,6 +1,7 @@
 # Industrial agent experiment on the M4
 
-Results of the measured batch are in [RESULTS.md](RESULTS.md) (draft).
+Results of the measured batch are in [RESULTS.md](RESULTS.md) (draft). The redacted
+record of every attempt is in [evidence/](evidence/README.md).
 
 Read the [prospective protocol](PROTOCOL.md) before smoke testing. The
 [upstream pipeline check](PIPELINE.md) is a separate experiment. It uses
