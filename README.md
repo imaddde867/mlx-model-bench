@@ -9,6 +9,24 @@ prompt-token count and generation length, because none of those numbers mean any
 without them. What the study can and cannot conclude is written down in
 [`MODELS.md`](MODELS.md#what-this-roster-cannot-tell-you).
 
+## Paper and agent studies
+
+- [Extended preprint](paper/arxiv/README.md), "What Can One Benchmark Support?" (December 2026):
+  what this benchmark and two agent studies can and cannot support, with its build and check
+  commands. The short paper accepted at the AAAI-27 Bench2Evidence Bridge stays at tag
+  `aaai27-b2-submission`.
+- [Synthetic maintenance study](experimental/industrial/RESULTS.md): 504 attempts on 28 fixed
+  cases, with a [redacted record of each](experimental/industrial/evidence/README.md). These are
+  not AssetOpsBench scores or deployment evidence.
+- [AssetOpsBench pilot](aob/PROTOCOL.md) and its [scorer audit](aob/WOSR-AUDIT.md).
+
+Recheck both studies from a clone with Python 3.12 and no model server:
+
+```bash
+python3 -m experimental.industrial.dataset verify
+PYTHONPATH=. python3 paper/arxiv/check_preprint.py
+```
+
 ## Which model should I try?
 
 For this **10-core Apple M4 / 16 GB Mac**, start with the plain **4-bit**

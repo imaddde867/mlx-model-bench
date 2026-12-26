@@ -341,7 +341,9 @@ any claim about real plants or a live AssetOpsBench system.
   study cases were not run before then.
 - Questions ask the model to return JSON, while the tool arms must submit through
   finish. In 8 failed LFM2.5-8B-A1B attempts the exact correct answer appeared only as
-  message text: 3 raw and 3 repaired in abstain, 1 raw and 1 repaired in telemetry.
+  message text: 3 raw and 3 repaired in abstain, 1 raw and 1 repaired in telemetry. In
+  two more (count, 1 raw and 1 repaired) the right number appeared in text before a
+  different one was submitted.
 - The comparison is between whole interfaces. The extra tool also changes the prompt.
 - The detector is a simple threshold on synthetic records. The live CouchDB route was
   never tested.
