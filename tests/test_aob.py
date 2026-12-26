@@ -326,6 +326,13 @@ class TestAnalysis(unittest.TestCase):
 class RunKillsProcessGroupTest(unittest.TestCase):
     """A timeout must kill the agent that `uv run` started, not only `uv` (issue #44)."""
 
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        # run() appends to driver.LOGS, which otherwise is the private round-1 log.
+        self.addCleanup(setattr, driver, "LOGS", driver.LOGS)
+        driver.LOGS = Path(tmp.name)
+
     def test_timeout_kills_grandchild(self):
         import os
         import subprocess
