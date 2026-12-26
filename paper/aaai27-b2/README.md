@@ -37,6 +37,6 @@ Keep the camera-ready version separate.
 - Build and bundle: `bash paper/aaai27-b2/make_arxiv.sh` writes `build/main.pdf` and
   `build/arxiv-src.tar.gz` (ships `main.bbl`, since arXiv does not run BibTeX). It refuses to
   bundle while a `[PENDING: ...]` placeholder remains; `--allow-pending` builds a preview only.
-- arXiv comments field: `5 pages, 1 figure, 2 tables. Accepted at the AAAI-27 Bridge Program B2
+- arXiv comments field: `6 pages, 1 figure, 2 tables. Accepted at the AAAI-27 Bridge Program B2
   (From Agent Benchmarks to Deployment Evidence), non-archival.` Leave journal-ref empty.
 - Primary category cs.AI (cross-list cs.LG). First cs submission needs a personal endorser.

@@ -50,7 +50,7 @@ round, for different reasons. LFM2.5 returned an answer every time, lost three r
 answer format, and reported no anomalies for a chiller sensor whose history it never
 retrieved. MiniCPM5 finished only three runs. With a fresh server per run and full
 cleanup after timeouts it finished and passed six, and its three anomaly checks still
-timed out. Six was the most either agent could pass, because the reference answer for the
+timed out. Six was the most either agent could pass with correct answers, because the reference answer for the
 anomaly check was wrong. Our setup also offered no intended way to complete that check.
 LFM2.5's repeated sessions were identical, so these are case studies and not pass rates.
 In the benchmark, LFM2.5 had the shortest response time of four 4-bit checkpoints
@@ -76,7 +76,8 @@ Nemotron~3.5 Bolt E4B (7.46B parameters), MiniCPM5-2B (2.52B), Spark-X2.5-4B
 (4.11B) and LFM2.5-8B-A1B (8.47B total by tensor count; the vendor
 states 8.3B total and 1.5B active). Each model was tested at three quantization tiers (plain 4-bit, mixed
 4/8-bit OptiQ and 8-bit) with \texttt{mlx}~0.32.4 and \texttt{mlx-lm}~0.32.2.
-Bits per weight, computed from rounded file sizes, range from 4.50 to 8.53. Checkpoints were published by model
+Bits per weight are registry values computed from rounded file sizes and range from 4.50 to
+8.53. The verified bytes of the loaded weights give values up to about 1\% lower. Checkpoints were published by model
 vendors, a community organization or individual third parties, and the published
 comparison table lists the publisher and bits per weight of each. The study measured latency,
 memory, accuracy on 30 auto-graded prompts, blind human ratings on 8 prompts,
@@ -99,7 +100,7 @@ Anomaly triage also requires a detector result for the specified sensor.
 Claim & Evidence sought & Evidence available in this study \\
 \midrule
 Checkpoint identity & Hub revision and weight hashes & 12/12 verified. Earlier baseline measurements predate these checks. \\
-Runs on the device & Load, sanity answer, deterministic output & 12/12 passed in process. One serving configuration failed. \\
+Runs on the device & Load, sanity answer, deterministic output & 12/12 passed in process, three (LFM2.5) only after the token limit was raised from 32 to 512. One serving configuration failed. \\
 Speed and memory & Replicated sessions, conditions, stated endpoint & Four plain 4-bit checkpoints. All 20 sessions in each study had condition warnings. \\
 Task accuracy & Held-out representative tasks and grader audit & 12 checkpoints on 30 hand-written prompts. Representativeness untested. \\
 Assistant quality & Multiple raters, bias checks, equal budgets & Four checkpoints, eight prompts, one rater. Slot-spread warning triggered. \\
@@ -279,7 +280,8 @@ answers by exact match after normalization and asks users to record
 the dataset revision, configuration and code commit~\citep{aobrepo}. Its CODS
 2025 retrospective~\citep{patel2026cods} reports a rank correlation between public
 and private scores of 0.69 for planning ($n=20$), and of $-0.13$ for execution
-($n=13$, $p=0.71$), which it calls indistinguishable from zero. Changing
+($n=13$, $p=0.71$), which it calls indistinguishable from zero. Its appendix gives 0.62
+for planning. Changing
 the scaling of one term in the composite score would exchange the top two
 teams. In ladder terms, a leaderboard position supports a claim about the
 public tasks under one scoring rule.
@@ -308,7 +310,9 @@ before round 2 began. Table~\ref{tab:aob} gives its results.
 LFM2.5 produced the same text and tool calls in all three sessions of every
 scenario, so its nine tool-agent runs contain three distinct trajectories.
 The completed MiniCPM5 tool-agent runs of round 3 also repeated exactly within each
-scenario. The sessions test whether a run completes again.
+scenario. MiniCPM5's two completed scenario-2 tool runs in round 2 did not repeat: one took 28 turns and
+the other 11. Temperature 0 therefore did not guarantee repetition.
+The sessions test whether a run completes again.
 They do not show how answers vary, and the scenario is the unit for correctness.
 
 \begin{table}[t]
@@ -354,12 +358,12 @@ Using the order passed / completed / scheduled in Table~\ref{tab:aob},
 the tool agent scored 3/3/3, 3/3/3 and 0/0/3 on scenarios 1 through 3.
 Without tools it scored 0/3/3 on each. All eight round-2 errors became
 completions. All three scenario-3 tool runs again timed out at 900 seconds
-without a saved trajectory. Each spent about seven minutes processing
+without a saved trajectory. Each spent about seven minutes (411 to 426\,s) processing
 53{,}304 uncached prompt tokens and, after several shorter requests, reached the limit
 while processing another 53{,}037.
 No earlier run had used the server, so
 requests left over from one cannot explain these three timeouts.
-Console logs show the same course in all six timed-out runs of rounds 2 and 3. MiniCPM5 had
+Console logs show the same main steps in all six timed-out runs of rounds 2 and 3. MiniCPM5 had
 found the correct asset and sensor, and a tool had returned the correct count and
 last timestamp. It fetched a page of 1{,}000 readings, the agent summarized its
 context, and MiniCPM5 fetched the page again. No run started the detector. Every run in all three rounds had a condition warning. The pattern
@@ -371,9 +375,10 @@ and all five round-1 passes, each required server returned at least one
 non-error result. This automated check leaves the asset identity and the link
 between the returned data and the answer unverified. In its passing
 scenario-1 trajectory, LFM2.5 requested work orders for site \texttt{MAIN}, received a total of 2,
-and submitted 2 via the finishing tool. In all three scenario-2 sessions it
+and submitted 2 via the finishing tool. All three of its passing sessions did so on the last of
+30 allowed turns. In all three scenario-2 sessions it
 returned the correct count as \texttt{\textbackslash boxed\{1\}} after reaching
-the turn limit. The scorer rejected that format.
+the turn limit without calling the finishing tool. The scorer rejected that format.
 
 The scorer can also hide errors. It reduces both \texttt{Chiller 6} and
 \texttt{Pump 6} to the number 6, so a match can miss a wrong asset.
@@ -383,7 +388,7 @@ the reference answers exactly before normalization.
 A later audit found an error in the scenario-3 reference. It ends the series on
 June 26, but the last recorded value for that sensor is on June 30. The scorer
 rejects the later time, so no answer with the correct end time could pass
-scenario 3, and a tool agent could pass at most six of nine runs. Correcting the
+scenario 3, and a tool agent answering correctly could pass at most six of nine runs. Correcting the
 end time alone changes no saved verdict.
 
 Our configuration was a second obstacle. Scenario 3 asks the agent to write the sensor
@@ -407,8 +412,8 @@ runs took 856 to 883\,s of the 900\,s limit, so the difference in completion
 between the models on this scenario depends on that limit.
 
 The study operator rated the 12 completed tool-agent runs with model and session
-labels hidden. The reference answer and an exact-match flag were visible, so the
-ratings are not independent of the score. These ordinal judgments
+labels hidden. The reference answer, an exact-match flag and all tool calls were visible, so the
+ratings are not independent of the score, and LFM2.5's identical runs were recognizable as repeats. These ordinal judgments
 ranged from 0 (no correction) to 3 (restart or unsafe answer). LFM2.5 received
 three 0s, three 1s and three 3s, one value per distinct trajectory. MiniCPM5 received three 0s. A rule added
 after the runs and before rating assigned 3 to its six incomplete runs.
